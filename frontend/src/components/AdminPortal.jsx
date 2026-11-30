@@ -50,7 +50,7 @@ function AdminPortal() {
     if (isAuthenticated) {
       loadData();
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, activeMenu]);
 
   const loadData = async () => {
     try {
