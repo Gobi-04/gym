@@ -62,7 +62,7 @@
   font-weight: 800;
   line-height: 1.13;
   letter-spacing: -2px;
-  margin-bottom: 20px;
+  margin-top: 0;
 }
 
 .hero-content h1 span {
@@ -72,7 +72,7 @@
 
 .hero-description {
   color: #999999;
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1.5;
   font-weight: 400;
   margin-bottom: 25px;
@@ -82,11 +82,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  height: 35px;
-  padding: 26px 15px 26px 25px;
+  gap: 10px;
+  height: 40px;
+  width:fit-content;
+  padding: 5px 20px ;
   border: 1px solid #b5e900;
-  border-radius: 40px;
+  border-radius: 5px;
   color: #f5f5e9;
   font-size: 16px;
   font-weight: 700;
