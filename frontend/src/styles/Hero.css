@@ -2,7 +2,7 @@
 .hero-section {
   width: 100%;
   min-height: 100vh;
-  padding-top: 50px;
+  padding-top: 72px;
   background: #050505;
   overflow: hidden;
   position: relative;
@@ -14,7 +14,7 @@
   width: 100%;
   max-width: 100%;
   flex: 1;
-  min-height: calc(100vh - 50px);
+  min-height: calc(100vh - 72px);
   margin: 0 auto;
   padding: 0 3% 0 7.5%;
   display: grid;
@@ -114,7 +114,7 @@
 /* HERO RIGHT */
 
 .hero-image-area {
-  height: calc(100vh - 50px);
+  height: calc(100vh - 72px);
   min-height: 560px;
   width: 100%;
   position: relative;
@@ -213,7 +213,7 @@
   }
 
   .hero-image-area {
-    height: calc(100vh - 50px);
+    height: calc(100vh - 72px);
     min-height: 480px;
   }
 
