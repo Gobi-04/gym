@@ -1824,6 +1824,142 @@
   border-color: #555;
 }
 
+/* WEEKLY PER-DAY WATER BREAKDOWN */
+.water-weekly-breakdown {
+  background: rgba(0, 229, 255, 0.03);
+  border: 1px solid rgba(0, 229, 255, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.water-weekly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.water-weekly-title {
+  font-size: 9px;
+  font-weight: 800;
+  color: #7b94a2;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.water-weekly-total {
+  font-size: 11px;
+  font-weight: 800;
+  color: #00e5ff;
+}
+
+.water-weekly-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.water-reset-week-btn {
+  background: transparent;
+  border: 1px solid #303c42;
+  color: #8c9ba5;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.water-reset-week-btn:hover {
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.water-weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.water-week-day-pill {
+  background: #141a1e;
+  border: 1px solid #243037;
+  border-radius: 6px;
+  padding: 6px 6px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.water-week-day-pill:hover {
+  border-color: #00e5ff;
+  transform: translateY(-1px);
+}
+
+.water-week-day-pill.active {
+  background: rgba(0, 229, 255, 0.14);
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.22);
+}
+
+.week-day-name {
+  font-size: 9px;
+  font-weight: 700;
+  color: #8c9ba5;
+  text-transform: uppercase;
+}
+
+.water-week-day-pill.active .week-day-name {
+  color: #00e5ff;
+}
+
+.week-day-val {
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.water-week-day-pill.goal-met .week-day-val {
+  color: #c5ff16;
+}
+
+.week-day-mini-track {
+  width: 100%;
+  height: 3px;
+  background: #1d262c;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.week-day-mini-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #0099cc, #00e5ff);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.water-week-day-pill.goal-met .week-day-mini-fill {
+  background: #c5ff16;
+}
+
+@media (max-width: 650px) {
+  .water-weekly-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .water-tip-text {
   font-size: 11px;
   color: #7b94a2;

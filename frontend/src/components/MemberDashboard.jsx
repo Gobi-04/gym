@@ -290,20 +290,59 @@ const handleCycleOption = (mealKey, totalOptions) => {
   });
 };
 
-// Daily Water Intake Tracking with date-aware localStorage
-const getTodayDateStr = () => new Date().toISOString().slice(0, 10);
+// Weekly Per-Day Water Intake Tracking with week-aware localStorage
+const EMPTY_WEEKLY_WATER = {
+  Mon: 0,
+  Tue: 0,
+  Wed: 0,
+  Thu: 0,
+  Fri: 0,
+  Sat: 0,
+  Sun: 0,
+};
 
-const [waterIntake, setWaterIntake] = useState(() => {
+const getLocalDateStr = (date = new Date()) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+};
+
+const getWeekStartStr = () => {
+  const now = new Date();
+  const dayOfWeek = now.getDay(); // 0 (Sun) - 6 (Sat)
+  const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  const monday = new Date(now);
+  monday.setDate(now.getDate() + diffToMon);
+  return getLocalDateStr(monday);
+};
+
+const [waterIntakeByDay, setWaterIntakeByDay] = useState(() => {
+  const currentWeek = getWeekStartStr();
   try {
-    const saved = JSON.parse(localStorage.getItem("fitguide-water-tracker") || "{}");
-    if (saved && saved.date === getTodayDateStr() && typeof saved.amount === "number") {
-      return saved.amount;
+    localStorage.removeItem("fitguide-water-tracker");
+    const savedWeekly = JSON.parse(
+      localStorage.getItem("fitguide-water-tracker-weekly") || "{}"
+    );
+    if (
+      savedWeekly &&
+      savedWeekly.weekStart === currentWeek &&
+      savedWeekly.days &&
+      typeof savedWeekly.days === "object"
+    ) {
+      return { ...EMPTY_WEEKLY_WATER, ...savedWeekly.days };
     }
   } catch {
     // fallback
   }
-  return 1500;
+  return { ...EMPTY_WEEKLY_WATER };
 });
+
+const waterIntake = waterIntakeByDay[activeDietDay] || 0;
+const weeklyTotalWater = Object.values(waterIntakeByDay).reduce(
+  (sum, val) => sum + (Number(val) || 0),
+  0
+);
 
 const defaultWaterTarget =
   selectedGoal === "bulking"
@@ -321,9 +360,22 @@ const [isEditingTarget, setIsEditingTarget] = useState(false);
 const [customTargetInput, setCustomTargetInput] = useState(waterTarget);
 
 const [isEditingIntake, setIsEditingIntake] = useState(false);
-const [directIntakeInput, setDirectIntakeInput] = useState(1500);
+const [directIntakeInput, setDirectIntakeInput] = useState(0);
 
 const [customAddInput, setCustomAddInput] = useState("");
+
+const updateDayWater = (dayKey, computeNext) => {
+  setWaterIntakeByDay((prev) => {
+    const currentVal = prev[dayKey] || 0;
+    const nextVal = Math.max(0, Math.min(computeNext(currentVal), 10000));
+    const nextDays = { ...EMPTY_WEEKLY_WATER, ...prev, [dayKey]: nextVal };
+    localStorage.setItem(
+      "fitguide-water-tracker-weekly",
+      JSON.stringify({ weekStart: getWeekStartStr(), days: nextDays })
+    );
+    return nextDays;
+  });
+};
 
 const handleSaveTarget = (newTarget) => {
   if (!newTarget || isNaN(newTarget) || newTarget < 500) return;
@@ -338,12 +390,8 @@ const handleSaveTarget = (newTarget) => {
 const handleSetExactIntake = (amount) => {
   if (isNaN(amount) || amount < 0) return;
   const clamped = Math.min(Math.max(amount, 0), 10000);
-  setWaterIntake(clamped);
+  updateDayWater(activeDietDay, () => clamped);
   setDirectIntakeInput(clamped);
-  localStorage.setItem(
-    "fitguide-water-tracker",
-    JSON.stringify({ date: getTodayDateStr(), amount: clamped })
-  );
   setIsEditingIntake(false);
 };
 
@@ -355,30 +403,24 @@ const handleAddCustomAmount = () => {
 };
 
 const handleAddWater = (delta) => {
-  setWaterIntake((prev) => {
-    const nextVal = Math.max(0, Math.min(prev + delta, 10000));
-    localStorage.setItem(
-      "fitguide-water-tracker",
-      JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
-    );
-    return nextVal;
-  });
+  updateDayWater(activeDietDay, (curr) => curr + delta);
 };
 
 const handleSetGlasses = (glassCount) => {
-  const nextVal = glassCount * 250;
-  setWaterIntake(nextVal);
-  localStorage.setItem(
-    "fitguide-water-tracker",
-    JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
-  );
+  updateDayWater(activeDietDay, () => glassCount * 250);
 };
 
 const handleResetWater = () => {
-  setWaterIntake(0);
+  updateDayWater(activeDietDay, () => 0);
+};
+
+const handleResetWeekWater = () => {
+  const resetDays = { ...EMPTY_WEEKLY_WATER };
+  setWaterIntakeByDay(resetDays);
+  setDirectIntakeInput(0);
   localStorage.setItem(
-    "fitguide-water-tracker",
-    JSON.stringify({ date: getTodayDateStr(), amount: 0 })
+    "fitguide-water-tracker-weekly",
+    JSON.stringify({ weekStart: getWeekStartStr(), days: resetDays })
   );
 };
 
@@ -1120,7 +1162,10 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                       ? "day-card active-day"
                       : "day-card"
                   }
-                  onClick={() => setActiveDietDay(day)}
+                  onClick={() => {
+                    setActiveDietDay(day);
+                    setDirectIntakeInput(waterIntakeByDay[day] || 0);
+                  }}
                 >
                   <strong>{day}</strong>
                   <span>{label}</span>
@@ -1170,7 +1215,9 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                     <FiDroplet />
                   </div>
                   <div>
-                    <span className="water-badge">DAILY HYDRATION TRACKER</span>
+                    <span className="water-badge">
+                      {activeDietDay.toUpperCase()} HYDRATION TRACKER
+                    </span>
                     <div className="water-header-with-actions">
                       <h3>
                         {(waterIntake / 1000).toFixed(2)}L{" "}
@@ -1194,10 +1241,11 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                           type="button"
                           className={`water-tool-btn ${isEditingIntake ? "active" : ""}`}
                           onClick={() => {
+                            setDirectIntakeInput(waterIntake);
                             setIsEditingIntake(!isEditingIntake);
                             setIsEditingTarget(false);
                           }}
-                          title="Manually set current consumed amount"
+                          title={`Manually set ${activeDietDay} consumed amount`}
                         >
                           <FiSliders /> Set Intake
                         </button>
@@ -1273,7 +1321,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                 <div className="water-custom-editor-drawer">
                   <div className="custom-drawer-header">
                     <span className="drawer-title">
-                      <FiSliders /> Manually Set Current Consumed Water:
+                      <FiSliders /> Manually Set {activeDietDay} Consumed Water:
                     </span>
                     <button
                       type="button"
@@ -1401,10 +1449,68 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                     type="button"
                     className="water-btn reset-btn"
                     onClick={handleResetWater}
-                    title="Reset today's hydration"
+                    title={`Reset ${activeDietDay} hydration`}
                   >
-                    <FiRotateCcw /> Reset
+                    <FiRotateCcw /> Reset {activeDietDay}
                   </button>
+                </div>
+              </div>
+
+              {/* WEEKLY PER-DAY HYDRATION SUMMARY */}
+              <div className="water-weekly-breakdown">
+                <div className="water-weekly-header">
+                  <span className="water-weekly-title">
+                    WEEKLY LOG (PER DAY SEPARATE)
+                  </span>
+                  <div className="water-weekly-right">
+                    <span className="water-weekly-total">
+                      Weekly Total: {(weeklyTotalWater / 1000).toFixed(2)}L
+                    </span>
+                    {weeklyTotalWater > 0 && (
+                      <button
+                        type="button"
+                        className="water-reset-week-btn"
+                        onClick={handleResetWeekWater}
+                        title="Reset water intake for all 7 days"
+                      >
+                        <FiRotateCcw /> Reset Week
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="water-weekly-grid">
+                  {days.map(([day]) => {
+                    const dayAmt = waterIntakeByDay[day] || 0;
+                    const dayPct = Math.min(
+                      Math.round((dayAmt / waterTarget) * 100),
+                      100
+                    );
+                    return (
+                      <button
+                        key={day}
+                        type="button"
+                        className={`water-week-day-pill ${
+                          activeDietDay === day ? "active" : ""
+                        } ${dayPct >= 100 ? "goal-met" : ""}`}
+                        onClick={() => {
+                          setActiveDietDay(day);
+                          setDirectIntakeInput(dayAmt);
+                        }}
+                        title={`${day}: ${(dayAmt / 1000).toFixed(2)}L (${dayPct}%)`}
+                      >
+                        <span className="week-day-name">{day}</span>
+                        <strong className="week-day-val">
+                          {(dayAmt / 1000).toFixed(2)}L
+                        </strong>
+                        <span className="week-day-mini-track">
+                          <span
+                            className="week-day-mini-fill"
+                            style={{ width: `${dayPct}%` }}
+                          />
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
