@@ -3,6 +3,7 @@ import {
   FiGrid,
   FiUsers,
   FiCreditCard,
+  FiMessageSquare,
   FiActivity,
   FiCoffee,
   FiSettings,
@@ -43,6 +44,14 @@ function AdminSidebar({ activeMenu, onSelectMenu, onLogout }) {
         >
           <FiCreditCard />
           <span>Membership &amp; Payments</span>
+        </button>
+
+        <button
+          className={`admin-menu-btn ${activeMenu === "Customer Enquiries" ? "active" : ""}`}
+          onClick={() => onSelectMenu("Customer Enquiries")}
+        >
+          <FiMessageSquare />
+          <span>Customer Enquiries</span>
         </button>
 
         <button
