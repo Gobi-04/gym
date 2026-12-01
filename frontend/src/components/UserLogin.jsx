@@ -68,13 +68,39 @@ function UserLogin({ onSwitchToSignup }) {
         return;
       }
     } catch (err) {
-      if (
-        err.message.includes("Incorrect password") ||
-        err.message.includes("No account found")
-      ) {
+      if (err.message.includes("Incorrect password")) {
         setLoginError(err.message);
         setIsLoading(false);
         return;
+      }
+      if (err.message.includes("No account found")) {
+        const localMatch = findUser(loginData.login);
+        if (localMatch && localMatch.password === loginData.password) {
+          try {
+            const regRes = await api.register({
+              name: localMatch.name,
+              email: localMatch.email,
+              phone: localMatch.phone,
+              password: localMatch.password,
+              plan: localMatch.plan || "Monthly - 1 Month",
+              amount: localMatch.amount || 2499,
+              paymentMethod: localMatch.paymentMethod || "UPI",
+            });
+            if (regRes?.user) {
+              localStorage.setItem("fitguideCurrentUser", JSON.stringify(regRes.user));
+              setLoginError("");
+              setIsLoading(false);
+              navigate("/dashboard");
+              return;
+            }
+          } catch {
+            // fall through to local login
+          }
+        } else {
+          setLoginError(err.message);
+          setIsLoading(false);
+          return;
+        }
       }
       console.warn("Backend not available, trying local storage:", err.message);
     }
