@@ -83,7 +83,7 @@ function UserLogin({ onSwitchToSignup }) {
               phone: localMatch.phone,
               password: localMatch.password,
               plan: localMatch.plan || "Monthly - 1 Month",
-              amount: localMatch.amount || 2499,
+              amount: localMatch.amount || 1499,
               paymentMethod: localMatch.paymentMethod || "UPI",
             });
             if (regRes?.user) {

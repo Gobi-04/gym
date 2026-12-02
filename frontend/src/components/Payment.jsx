@@ -148,7 +148,7 @@ function Payment({ initialTab = "signup" }) {
         phone: formData.phone,
         password: formData.password,
         plan: chosenPlan?.name || "Monthly Starter",
-        amount: chosenPlan ? parseFloat(chosenPlan.price.replace(/[^\d.]/g, "")) : 1500,
+        amount: chosenPlan ? parseFloat(chosenPlan.price.replace(/[^\d.]/g, "")) : 1499,
         paymentMethod: paymentMethod,
       });
       if (res?.user) {
@@ -166,7 +166,7 @@ function Payment({ initialTab = "signup" }) {
       phone: formData.phone,
       password: formData.password,
       plan: chosenPlan?.name || "Monthly Starter",
-      amount: chosenPlan ? parseFloat(chosenPlan.price.replace(/[^\d.]/g, "")) : 1500,
+      amount: chosenPlan ? parseFloat(chosenPlan.price.replace(/[^\d.]/g, "")) : 1499,
       paymentMethod: paymentMethod,
     };
 
@@ -231,7 +231,7 @@ function Payment({ initialTab = "signup" }) {
               phone: localMatch.phone,
               password: localMatch.password,
               plan: localMatch.plan || "Monthly - 1 Month",
-              amount: localMatch.amount || 2499,
+              amount: localMatch.amount || 1499,
               paymentMethod: localMatch.paymentMethod || "UPI",
             });
             if (regRes?.user) {
@@ -285,9 +285,10 @@ function Payment({ initialTab = "signup" }) {
   };
 
   const plans = [
-    { id: "monthly", name: "Monthly", duration: "1 Month", price: "₹1,500" },
-    { id: "quarterly", name: "Quarterly", duration: "3 Months", price: "₹4,000" },
-    { id: "annual", name: "Annual", duration: "12 Month", price: "₹14,000" },
+    { id: "monthly", name: "Monthly", duration: "1 Month", price: "₹1,499" },
+    { id: "quarterly", name: "Quarterly", duration: "3 Months", price: "₹3,999" },
+    { id: "half-yearly", name: "Half-Yearly", duration: "6 Months", price: "₹6,999" },
+    { id: "annual", name: "Annual", duration: "12 Months", price: "₹11,999" },
   ];
   const chosenPlan = plans.find((plan) => plan.id === selectedPlan);
 
@@ -307,17 +308,7 @@ function Payment({ initialTab = "signup" }) {
         )}
 
         {activeTab === "signup" && currentStep === 1 && (
-          <>
-            <h1 className="gym-heading">JOIN UNISEX GYM</h1>
-
-            <div className="steps">
-              <button type="button" className="step active" onClick={() => setCurrentStep(1)}>1. Account</button>
-              {/* Plan pill lock: Continue button advances to Plan step */}
-              <button type="button" className="step" disabled>2. Plan</button>
-              <div className="step">3. Payment</div>
-              <div className="step">4. Done</div>
-            </div>
-          </>
+          <h1 className="gym-heading">JOIN UNISEX GYM</h1>
         )}
 
         {/* Form Card */}
@@ -456,6 +447,16 @@ function Payment({ initialTab = "signup" }) {
                   Create Account (Sign Up)
                 </button>
               </div>
+
+              {activeTab === "signup" && (
+                <div className="steps account-steps">
+                  <button type="button" className="step active" onClick={() => setCurrentStep(1)}>1. Account</button>
+                  {/* Plan pill lock: Continue button advances to Plan step */}
+                  <button type="button" className="step" disabled>2. Plan</button>
+                  <div className="step">3. Payment</div>
+                  <div className="step">4. Done</div>
+                </div>
+              )}
 
               {activeTab === "signup" ? (
                 <>

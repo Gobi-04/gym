@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import "../styles/MemberDashboard.css";
 
 const membershipPackages = [
-  { name: "1 Month", price: "₹1,500", badge: "1 Month" },
-  { name: "3 Months", price: "₹4,000", badge: "3 Months" },
-  { name: "6 Months", price: "₹7,500", badge: "6 Months" },
-  { name: "12 Months", price: "₹14,000", badge: "12 Months" },
+  { name: "1 Month", price: "₹1,499", badge: "1 Month" },
+  { name: "3 Months", price: "₹3,999", badge: "3 Months" },
+  { name: "6 Months", price: "₹6,999", badge: "6 Months" },
+  { name: "12 Months", price: "₹11,999", badge: "12 Months" },
 ];
 
 function MembershipPayments({ currentUser }) {
@@ -24,14 +24,23 @@ function MembershipPayments({ currentUser }) {
   const isAnnual =
     userPlanName.toLowerCase().includes("annual") ||
     userPlanName.toLowerCase().includes("12");
+  const isHalfYearly =
+    userPlanName.toLowerCase().includes("half") ||
+    userPlanName.toLowerCase().includes("6");
   const isQuarterly =
     userPlanName.toLowerCase().includes("quarterly") ||
     userPlanName.toLowerCase().includes("3");
 
-  const durationStr = isAnnual ? "12 Months" : isQuarterly ? "3 Months" : "1 Month";
+  const durationStr = isAnnual
+    ? "12 Months"
+    : isHalfYearly
+    ? "6 Months"
+    : isQuarterly
+    ? "3 Months"
+    : "1 Month";
   const feeAmount =
     currentUser?.amount ||
-    (isAnnual ? 11999 : isQuarterly ? 4499 : 1499);
+    (isAnnual ? 11999 : isHalfYearly ? 6999 : isQuarterly ? 3999 : 1499);
   const gstAmount = Math.round(feeAmount * 0.18);
   const totalAmount = feeAmount + gstAmount;
 
@@ -45,6 +54,8 @@ function MembershipPayments({ currentUser }) {
   const expiryDateObj = new Date();
   if (isAnnual) {
     expiryDateObj.setFullYear(expiryDateObj.getFullYear() + 1);
+  } else if (isHalfYearly) {
+    expiryDateObj.setMonth(expiryDateObj.getMonth() + 6);
   } else if (isQuarterly) {
     expiryDateObj.setMonth(expiryDateObj.getMonth() + 3);
   } else {

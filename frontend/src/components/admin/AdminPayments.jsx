@@ -18,7 +18,8 @@ const defaultPlans = [
     id: "monthly",
     name: "Monthly - 1 Month",
     duration: "1 Month",
-    price: 2499,
+    duration_months: 1,
+    price: 1499,
     description:
       "Full gym access, goal-based weekly workouts, and personalized diet schedule for 30 days.",
   },
@@ -26,15 +27,26 @@ const defaultPlans = [
     id: "quarterly",
     name: "Quarterly - 3 Months",
     duration: "3 Months",
-    price: 6499,
+    duration_months: 3,
+    price: 3999,
     description:
       "90-day structured transformation cycle with workout & meal plan synchronization.",
+  },
+  {
+    id: "half-yearly",
+    name: "Half-Yearly - 6 Months",
+    duration: "6 Months",
+    duration_months: 6,
+    price: 6999,
+    description:
+      "180-day guided transformation program with workout progression and nutrition coaching.",
   },
   {
     id: "annual",
     name: "Annual - 12 Months",
     duration: "12 Months",
-    price: 19999,
+    duration_months: 12,
+    price: 11999,
     description:
       "Complete 12-month performance membership with full workout and nutrition portal access.",
   },
@@ -70,16 +82,19 @@ const normalizeTransaction = (p, idx = 0) => {
   };
 };
 
-const normalizePlan = (plan, idx = 0) => ({
-  dbId: typeof plan.id === "number" ? plan.id : null,
-  id: plan.id || `plan-${idx}`,
-  name: plan.name,
-  duration: plan.duration_months
-    ? `${plan.duration_months} ${Number(plan.duration_months) === 1 ? "Month" : "Months"}`
-    : plan.duration || "1 Month",
-  price: Number(plan.price || 0),
-  description: plan.description || plan.features || "",
-});
+const normalizePlan = (plan, idx = 0) => {
+  const monthsMatch = String(plan.duration || plan.name || "").match(/\d+/);
+  const durationMonths = Number(plan.duration_months || (monthsMatch ? monthsMatch[0] : 1));
+  return {
+    dbId: typeof plan.id === "number" ? plan.id : null,
+    id: plan.id || `plan-${idx}`,
+    name: plan.name,
+    duration: `${durationMonths} ${durationMonths === 1 ? "Month" : "Months"}`,
+    duration_months: durationMonths,
+    price: Number(plan.price || 0),
+    description: plan.description || plan.features || "",
+  };
+};
 
 function AdminPayments({ members: propMembers = [], payments: propPayments = [] }) {
   // Plan Configurations State
@@ -109,7 +124,16 @@ function AdminPayments({ members: propMembers = [], payments: propPayments = [] 
       if (cancelled) return;
 
       if (plansRes.status === "fulfilled" && Array.isArray(plansRes.value) && plansRes.value.length > 0) {
-        setPlans(plansRes.value.map(normalizePlan));
+        const fetched = plansRes.value.map(normalizePlan);
+        const merged = [...fetched];
+        defaultPlans.forEach((def) => {
+          const exists = merged.some(
+            (p) => p.duration_months === def.duration_months || p.name.toLowerCase() === def.name.toLowerCase()
+          );
+          if (!exists) merged.push(def);
+        });
+        merged.sort((a, b) => (a.duration_months || 0) - (b.duration_months || 0));
+        setPlans(merged);
       }
       if (paymentsRes.status === "fulfilled" && Array.isArray(paymentsRes.value)) {
         setTransactions(paymentsRes.value.map(normalizeTransaction));
@@ -147,7 +171,7 @@ function AdminPayments({ members: propMembers = [], payments: propPayments = [] 
         const key = p.name.toLowerCase().split(/[-– ]/)[0];
         return planName.toLowerCase() === p.name.toLowerCase() || (key && planName.toLowerCase().includes(key));
       });
-      const planPrice = matchedPlan ? matchedPlan.price : 2499;
+      const planPrice = matchedPlan ? matchedPlan.price : 1499;
       const numericId = typeof m.id === "number" ? m.id : idx + 1;
 
       return {
@@ -247,6 +271,24 @@ function AdminPayments({ members: propMembers = [], payments: propPayments = [] 
           price: Number(editingPlan.price),
           description: editingPlan.description,
         });
+      } catch {
+        // already updated in UI
+      }
+    } else {
+      try {
+        const created = await api.createAdminPlan({
+          name: editingPlan.name,
+          price: Number(editingPlan.price),
+          duration_months: editingPlan.duration_months || 6,
+          description: editingPlan.description,
+        });
+        if (created?.planId) {
+          setPlans((prev) =>
+            prev.map((p) =>
+              p.id === editingPlan.id ? { ...p, dbId: created.planId } : p
+            )
+          );
+        }
       } catch {
         // already updated in UI
       }
