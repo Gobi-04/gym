@@ -105,6 +105,123 @@ const initialMeals = {
   },
 };
 
+
+// Each food gets its own image URL based on its name
+// const getFoodImage = (foodName) => {
+//   const images = {
+//     "Egg White & Spinach Omelette":
+//       "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400",
+//     "Grilled Chicken with Brown Rice":
+//       "https://images.unsplash.com/photo-1547592180-85f173990554?w=400",
+//     "Baked Salmon with Broccoli":
+//       "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400",
+//   };
+//   return images[foodName] || "https://loremflickr.com/400/300/food";
+// };
+
+// const weeklyMenu = {
+//   "Non-Vegetarian": {
+//     Mon: [
+//       ["Breakfast", "08:00 AM", "28g Protein", "Egg White & Spinach Omelette", "4 egg whites, 1 whole egg, spinach and 1 toast"],
+//       ["Lunch", "01:00 PM", "42g Protein", "Grilled Chicken with Brown Rice", "150g grilled chicken, brown rice and vegetables"],
+//       ["Dinner", "07:30 PM", "35g Protein", "Baked Salmon with Broccoli", "150g salmon and steamed broccoli"],
+//     ],
+//     Tue: [
+//       ["Breakfast", "08:00 AM", "24g Protein", "Scrambled Eggs with Avocado Toast", "3 eggs, 1 toast and half avocado"],
+//       ["Lunch", "01:00 PM", "38g Protein", "Tuna Salad Bowl", "150g tuna and mixed green vegetables"],
+//       ["Dinner", "07:30 PM", "32g Protein", "Chicken Vegetable Soup", "150g chicken and mixed vegetables"],
+//     ],
+//     Wed: [
+//       ["Breakfast", "08:00 AM", "30g Protein", "Boiled Eggs with Oats", "3 boiled eggs and 1 cup oats"],
+//       ["Lunch", "01:00 PM", "40g Protein", "Chicken Breast with Quinoa", "150g chicken and 1 cup quinoa"],
+//       ["Dinner", "07:30 PM", "34g Protein", "Grilled Fish with Vegetables", "150g grilled fish and vegetables"],
+//     ],
+//     Thu: [
+//       ["Breakfast", "08:00 AM", "26g Protein", "Chicken Omelette", "2 eggs, 80g chicken and vegetables"],
+//       ["Lunch", "01:00 PM", "42g Protein", "Chicken Rice Bowl", "150g chicken, rice and dal"],
+//       ["Dinner", "07:30 PM", "32g Protein", "Egg Curry with Chapati", "3 eggs and 2 whole wheat chapatis"],
+//     ],
+//     Fri: [
+//       ["Breakfast", "08:00 AM", "25g Protein", "Greek Yogurt with Eggs", "200g Greek yogurt and 2 boiled eggs"],
+//       ["Lunch", "01:00 PM", "40g Protein", "Grilled Chicken Salad", "150g chicken and fresh salad"],
+//       ["Dinner", "07:30 PM", "35g Protein", "Fish Curry with Brown Rice", "150g fish curry and brown rice"],
+//     ],
+//     Sat: [
+//       ["Breakfast", "08:00 AM", "28g Protein", "Egg Sandwich", "3 eggs and 2 whole wheat bread slices"],
+//       ["Lunch", "01:00 PM", "42g Protein", "Chicken Quinoa Bowl", "150g chicken, quinoa and vegetables"],
+//       ["Dinner", "07:30 PM", "30g Protein", "Chicken Soup with Toast", "150g chicken soup and 1 toast"],
+//     ],
+//     Sun: [
+//       ["Breakfast", "08:00 AM", "26g Protein", "Vegetable Egg Scramble", "3 eggs and mixed vegetables"],
+//       ["Lunch", "01:00 PM", "40g Protein", "Homemade Chicken Biryani", "150g chicken and moderate rice portion"],
+//       ["Dinner", "07:30 PM", "32g Protein", "Grilled Fish with Sweet Potato", "150g fish and 1 medium sweet potato"],
+//     ],
+//   },
+
+//   Vegetarian: {
+//     Mon: [
+//       ["Breakfast", "08:00 AM", "22g Protein", "Paneer Bhurji with Roti", "100g paneer and 2 whole wheat rotis"],
+//       ["Lunch", "01:00 PM", "28g Protein", "Soya Chunks Brown Rice Bowl", "1 cup soya chunks, brown rice and dal"],
+//       ["Dinner", "07:30 PM", "20g Protein", "Tofu Vegetable Stir Fry", "150g tofu and mixed vegetables"],
+//     ],
+//     Tue: [
+//       ["Breakfast", "08:00 AM", "20g Protein", "Oats with Greek Yogurt", "1 cup oats and 200g Greek yogurt"],
+//       ["Lunch", "01:00 PM", "30g Protein", "Paneer Vegetable Rice", "100g paneer, rice and vegetables"],
+//       ["Dinner", "07:30 PM", "22g Protein", "Dal with Whole Wheat Chapati", "1 cup dal and 2 chapatis"],
+//     ],
+//     Wed: [
+//       ["Breakfast", "08:00 AM", "24g Protein", "Moong Dal Chilla", "2 moong dal chillas with paneer filling"],
+//       ["Lunch", "01:00 PM", "28g Protein", "Chickpea Salad Bowl", "1 cup chickpeas and mixed vegetables"],
+//       ["Dinner", "07:30 PM", "22g Protein", "Tofu Quinoa Bowl", "150g tofu and 1 cup quinoa"],
+//     ],
+//     Thu: [
+//       ["Breakfast", "08:00 AM", "20g Protein", "Paneer Sandwich", "100g paneer and 2 whole wheat bread slices"],
+//       ["Lunch", "01:00 PM", "30g Protein", "Soya Chunk Curry with Rice", "1 cup soya chunks and rice"],
+//       ["Dinner", "07:30 PM", "22g Protein", "Vegetable Dal Khichdi", "1 cup dal and vegetable khichdi"],
+//     ],
+//     Fri: [
+//       ["Breakfast", "08:00 AM", "22g Protein", "Greek Yogurt Fruit Bowl", "200g Greek yogurt, fruits and nuts"],
+//       ["Lunch", "01:00 PM", "28g Protein", "Rajma Brown Rice Bowl", "1 cup rajma and brown rice"],
+//       ["Dinner", "07:30 PM", "24g Protein", "Grilled Paneer with Vegetables", "120g paneer and vegetables"],
+//     ],
+//     Sat: [
+//       ["Breakfast", "08:00 AM", "20g Protein", "Peanut Butter Banana Oats", "Oats, peanut butter and banana"],
+//       ["Lunch", "01:00 PM", "30g Protein", "Paneer Peas Curry with Roti", "100g paneer, peas and 2 rotis"],
+//       ["Dinner", "07:30 PM", "22g Protein", "Tofu Vegetable Soup", "150g tofu and vegetable soup"],
+//     ],
+//     Sun: [
+//       ["Breakfast", "08:00 AM", "22g Protein", "Idli with Sambar and Sprouts", "3 idlis, sambar and sprouts"],
+//       ["Lunch", "01:00 PM", "28g Protein", "Vegetable Soya Pulao", "Soya chunks, rice and vegetables"],
+//       ["Dinner", "07:30 PM", "24g Protein", "Paneer Tikka with Salad", "120g paneer tikka and fresh salad"],
+//     ],
+//   },
+// };
+
+// // Generate the initialMeals object automatically
+// const initialMeals = Object.fromEntries(
+//   FITNESS_GOALS.map((goal) => [
+//     goal,
+//     Object.fromEntries(
+//       DIET_TYPES.map((diet) => [
+//         diet,
+//         Object.fromEntries(
+//           DAYS.map((day) => [
+//             day,
+//             weeklyMenu[diet][day].map((meal, index) => ({
+//               id: `${goal.toLowerCase().replaceAll(" ", "-")}-${diet === "Vegetarian" ? "v" : "nv"}-${day.toLowerCase()}-${index + 1}`,
+//               type: meal[0],
+//               time: meal[1],
+//               protein: meal[2],
+//               name: meal[3],
+//               portion: `Portion: ${meal[4]}.`,
+//               image: getFoodImage(meal[3]),
+//             })),
+//           ])
+//         ),
+//       ])
+//     ),
+//   ])
+// );
 /* ─────────────────────────────────────────────
    EDIT MEAL MODAL
 ───────────────────────────────────────────── */
