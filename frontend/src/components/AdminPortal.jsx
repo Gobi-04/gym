@@ -4,6 +4,7 @@ import AdminSidebar from "./admin/AdminSidebar";
 import AdminOverview from "./admin/AdminOverview";
 import AdminMembers from "./admin/AdminMembers";
 import AdminPayments from "./admin/AdminPayments";
+import AdminEnquiries from "./admin/AdminEnquiries";
 import AdminWorkouts from "./admin/AdminWorkouts";
 import AdminDiet from "./admin/AdminDiet";
 import AdminSettings from "./admin/AdminSettings";
@@ -144,6 +145,8 @@ function AdminPortal() {
           {activeMenu === "Membership & Payments" && (
             <AdminPayments members={members} payments={payments} />
           )}
+
+          {activeMenu === "Customer Enquiries" && <AdminEnquiries />}
 
           {activeMenu === "Workout Management" && <AdminWorkouts />}
 

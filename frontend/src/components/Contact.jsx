@@ -22,6 +22,8 @@ function Contact() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState('');
 
   const handleChange = (e) => {
     setFormData({
@@ -30,15 +32,32 @@ function Contact() {
     });
 
     setSubmitted(false);
+    setSubmitMessage('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
 
     try {
       await api.submitContact(formData);
+      setSubmitMessage('Thank you! Your enquiry has been submitted to our team.');
     } catch (err) {
-      console.warn('Backend not reachable, inquiry logged locally:', err.message);
+      console.warn('Backend not reachable, saving enquiry locally:', err.message);
+      try {
+        const existing = JSON.parse(localStorage.getItem('fitguideEnquiries') || '[]');
+        existing.unshift({
+          id: Date.now(),
+          ...formData,
+          created_at: new Date().toISOString(),
+        });
+        localStorage.setItem('fitguideEnquiries', JSON.stringify(existing));
+      } catch {
+        // ignore storage errors
+      }
+      setSubmitMessage('Enquiry saved! (Start backend server to sync with Admin Portal)');
+    } finally {
+      setSubmitting(false);
     }
 
     setSubmitted(true);
@@ -148,14 +167,13 @@ function Contact() {
 
               </div>
 
-              <button type="submit" className="contact-submit">
-                SUBMIT
+              <button type="submit" className="contact-submit" disabled={submitting}>
+                {submitting ? 'SUBMITTING...' : 'SUBMIT'}
               </button>
 
               {submitted && (
                 <p className="success-message">
-                  Your form is validated successfully.
-                  Backend submission is not connected yet.
+                  {submitMessage}
                 </p>
               )}
 
