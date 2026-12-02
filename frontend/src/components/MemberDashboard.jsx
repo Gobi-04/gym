@@ -267,6 +267,7 @@ const [workoutTiming, setWorkoutTiming] = useState(() => {
 });
 
 const [selectedMealOptions, setSelectedMealOptions] = useState({});
+const [hoveredMealOptions, setHoveredMealOptions] = useState({});
 
 const handleWorkoutTimingChange = (timing) => {
   setWorkoutTiming(timing);
@@ -275,6 +276,13 @@ const handleWorkoutTimingChange = (timing) => {
 
 const handleSelectMealOption = (mealKey, optionIndex) => {
   setSelectedMealOptions((prev) => ({
+    ...prev,
+    [mealKey]: optionIndex,
+  }));
+};
+
+const handleHoverMealOption = (mealKey, optionIndex) => {
+  setHoveredMealOptions((prev) => ({
     ...prev,
     [mealKey]: optionIndex,
   }));
@@ -322,7 +330,7 @@ const [waterIntakeByDay, setWaterIntakeByDay] = useState(() => {
   try {
     localStorage.removeItem("fitguide-water-tracker");
     const savedWeekly = JSON.parse(
-      localStorage.getItem("fitguide-water-tracker-weekly") || "{}"
+      localStorage.getItem("fitguide-water-daily-v2") || "{}"
     );
     if (
       savedWeekly &&
@@ -338,12 +346,6 @@ const [waterIntakeByDay, setWaterIntakeByDay] = useState(() => {
   return { ...EMPTY_WEEKLY_WATER };
 });
 
-const waterIntake = waterIntakeByDay[activeDietDay] || 0;
-const weeklyTotalWater = Object.values(waterIntakeByDay).reduce(
-  (sum, val) => sum + (Number(val) || 0),
-  0
-);
-
 const defaultWaterTarget =
   selectedGoal === "bulking"
     ? 3500
@@ -351,18 +353,49 @@ const defaultWaterTarget =
     ? 4000
     : 3000;
 
-const [waterTarget, setWaterTarget] = useState(() => {
-  const saved = parseInt(localStorage.getItem("fitguide-water-target"), 10);
-  return saved && !isNaN(saved) && saved >= 500 ? saved : defaultWaterTarget;
+const buildDefaultTargets = (baseTarget) => ({
+  Mon: baseTarget,
+  Tue: baseTarget,
+  Wed: baseTarget,
+  Thu: baseTarget,
+  Fri: baseTarget,
+  Sat: baseTarget,
+  Sun: baseTarget,
 });
+
+const [waterTargetByDay, setWaterTargetByDay] = useState(() => {
+  try {
+    const savedTargets = JSON.parse(
+      localStorage.getItem("fitguide-water-target-daily") || "{}"
+    );
+    if (savedTargets && typeof savedTargets === "object") {
+      return { ...buildDefaultTargets(defaultWaterTarget), ...savedTargets };
+    }
+  } catch {
+    // fallback
+  }
+  return buildDefaultTargets(defaultWaterTarget);
+});
+
+const waterIntake = waterIntakeByDay[activeDietDay] || 0;
+const waterTarget = waterTargetByDay[activeDietDay] || defaultWaterTarget;
 
 const [isEditingTarget, setIsEditingTarget] = useState(false);
 const [customTargetInput, setCustomTargetInput] = useState(waterTarget);
 
 const [isEditingIntake, setIsEditingIntake] = useState(false);
-const [directIntakeInput, setDirectIntakeInput] = useState(0);
+const [directIntakeInput, setDirectIntakeInput] = useState(waterIntake);
 
 const [customAddInput, setCustomAddInput] = useState("");
+
+const handleSelectDietDay = (day) => {
+  setActiveDietDay(day);
+  setDirectIntakeInput(waterIntakeByDay[day] || 0);
+  setCustomTargetInput(waterTargetByDay[day] || defaultWaterTarget);
+  setCustomAddInput("");
+  setIsEditingIntake(false);
+  setIsEditingTarget(false);
+};
 
 const updateDayWater = (dayKey, computeNext) => {
   setWaterIntakeByDay((prev) => {
@@ -370,7 +403,7 @@ const updateDayWater = (dayKey, computeNext) => {
     const nextVal = Math.max(0, Math.min(computeNext(currentVal), 10000));
     const nextDays = { ...EMPTY_WEEKLY_WATER, ...prev, [dayKey]: nextVal };
     localStorage.setItem(
-      "fitguide-water-tracker-weekly",
+      "fitguide-water-daily-v2",
       JSON.stringify({ weekStart: getWeekStartStr(), days: nextDays })
     );
     return nextDays;
@@ -380,10 +413,19 @@ const updateDayWater = (dayKey, computeNext) => {
 const handleSaveTarget = (newTarget) => {
   if (!newTarget || isNaN(newTarget) || newTarget < 500) return;
   const clamped = Math.min(Math.max(newTarget, 500), 10000);
-  setWaterTarget(clamped);
+  setWaterTargetByDay((prev) => {
+    const nextTargets = {
+      ...buildDefaultTargets(defaultWaterTarget),
+      ...prev,
+      [activeDietDay]: clamped,
+    };
+    localStorage.setItem(
+      "fitguide-water-target-daily",
+      JSON.stringify(nextTargets)
+    );
+    return nextTargets;
+  });
   setCustomTargetInput(clamped);
-  localStorage.setItem("fitguide-water-target", clamped);
-  localStorage.setItem("fitguide-water-target-custom", "true");
   setIsEditingTarget(false);
 };
 
@@ -412,16 +454,6 @@ const handleSetGlasses = (glassCount) => {
 
 const handleResetWater = () => {
   updateDayWater(activeDietDay, () => 0);
-};
-
-const handleResetWeekWater = () => {
-  const resetDays = { ...EMPTY_WEEKLY_WATER };
-  setWaterIntakeByDay(resetDays);
-  setDirectIntakeInput(0);
-  localStorage.setItem(
-    "fitguide-water-tracker-weekly",
-    JSON.stringify({ weekStart: getWeekStartStr(), days: resetDays })
-  );
 };
 
 const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 100);
@@ -1053,9 +1085,6 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
 <div className="diet-plan-header">
   <div>
     <h1>MY DIET PLAN</h1>
-    <p className="diet-plan-description">
-      Personalized daily nutrition based on the fitness goal you selected during onboarding.
-    </p>
   </div>
 </div>
 
@@ -1071,13 +1100,6 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
           ? "🔥 Fat Loss & Calorie Deficit"
           : "🏋️ Strength & Peak Performance"}
       </h2>
-      <p>
-        {selectedGoal === "bulking"
-          ? "Your daily meals are calibrated in a clean calorie surplus with high protein to build lean muscle mass."
-          : selectedGoal === "weightLoss"
-          ? "Your daily meals are structured in a controlled calorie deficit with high fiber to burn fat and preserve lean muscle."
-          : "Your daily meals are packed with dense whole foods and clean carbs to maximize compound lift power."}
-      </p>
     </div>
     <button
       type="button"
@@ -1121,7 +1143,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
 
     <div className="diet-control-block">
       <h3>Workout Training Window</h3>
-      <div className="diet-toggle-row">
+      <div className="diet-toggle-row diet-toggle-row-inline">
         <button
           type="button"
           className={
@@ -1131,7 +1153,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
           }
           onClick={() => handleWorkoutTimingChange("evening")}
         >
-          <FiMoon style={{ marginRight: 6 }} /> Evening Workout (4:30 PM Pre / 7:00 PM Post)
+          <FiMoon style={{ marginRight: 6 }} /> Evening Workout
         </button>
 
         <button
@@ -1143,7 +1165,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
           }
           onClick={() => handleWorkoutTimingChange("morning")}
         >
-          <FiSun style={{ marginRight: 6 }} /> Morning Workout (6:15 AM Pre / 8:15 AM Post)
+          <FiSun style={{ marginRight: 6 }} /> Morning Workout
         </button>
       </div>
     </div>
@@ -1151,63 +1173,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
 </div>
 
 
-            {/* WEEKLY DIET DAYS */}
-            <div className="weekly-schedule">
-              {days.map(([day, label]) => (
-                <button
-                  type="button"
-                  key={day}
-                  className={
-                    activeDietDay === day
-                      ? "day-card active-day"
-                      : "day-card"
-                  }
-                  onClick={() => {
-                    setActiveDietDay(day);
-                    setDirectIntakeInput(waterIntakeByDay[day] || 0);
-                  }}
-                >
-                  <strong>{day}</strong>
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
-
-            {/* SUNDAY RECOVERY NOTE */}
-            {activeDietDay === "Sun" && (
-              <div className="rest-message" style={{ margin: "1rem 0" }}>
-                <FiCoffee />
-                <h2>Sunday: Rest &amp; Nutrition Recovery</h2>
-                <p>
-                  Hydration and cellular recovery day. Drink 3–4 liters of water, maintain steady protein intake, and allow your digestive system and muscles to recharge.
-                </p>
-              </div>
-            )}
-
-            <div className="diet-focus-card">
-              <div className="calendar-icon diet-icon">
-                <FiCoffee />
-              </div>
-
-              <div className="focus-details diet-focus-details">
-                <small>
-  {activeDietDay.toUpperCase()} SCHEDULE &bull;{" "}
-  {selectedGoal === "bulking"
-    ? "BULKING PLAN"
-    : selectedGoal === "weightLoss"
-    ? "WEIGHT LOSS PLAN"
-    : "STRENGTH TRAINING PLAN"}
-  {" / "}
-  {currentDietPlan.label.toUpperCase()}
-</small>
-
-<h2>{currentDietPlan.focus}</h2>
-              </div>
-
-              <span className="diet-plan-note">{currentDietPlan.description}</span>
-            </div>
-
-            {/* DAILY WATER & HYDRATION TRACKER */}
+            {/* DAILY WATER & HYDRATION TRACKER (ABOVE WEEK PANEL) */}
             <div className="water-tracker-card">
               <div className="water-tracker-top">
                 <div className="water-title-wrap">
@@ -1230,10 +1196,11 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                           type="button"
                           className={`water-tool-btn ${isEditingTarget ? "active" : ""}`}
                           onClick={() => {
+                            setCustomTargetInput(waterTarget);
                             setIsEditingTarget(!isEditingTarget);
                             setIsEditingIntake(false);
                           }}
-                          title="Set custom daily target goal"
+                          title={`Set custom water target goal for ${activeDietDay}`}
                         >
                           <FiEdit2 /> Set Goal
                         </button>
@@ -1267,7 +1234,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                 <div className="water-custom-editor-drawer">
                   <div className="custom-drawer-header">
                     <span className="drawer-title">
-                      <FiEdit2 /> Customize Daily Water Target Goal:
+                      <FiEdit2 /> Customize {activeDietDay} Water Target Goal:
                     </span>
                     <button
                       type="button"
@@ -1291,7 +1258,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                     ))}
                   </div>
                   <div className="custom-input-flex">
-                    <span className="input-prompt">Or enter custom target:</span>
+                    <span className="input-prompt">Or enter custom target for {activeDietDay}:</span>
                     <div className="input-with-button">
                       <input
                         type="number"
@@ -1332,7 +1299,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                     </button>
                   </div>
                   <div className="custom-input-flex">
-                    <span className="input-prompt">Enter current total volume:</span>
+                    <span className="input-prompt">Enter {activeDietDay} volume:</span>
                     <div className="input-with-button">
                       <input
                         type="number"
@@ -1375,7 +1342,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                     type="button"
                     className={`glass-indicator ${idx < Math.floor(waterIntake / 250) ? "filled" : ""}`}
                     onClick={() => handleSetGlasses(idx + 1)}
-                    title={`Glass ${idx + 1} (250ml) - Click to set`}
+                    title={`Glass ${idx + 1} (250ml) - Click to set for ${activeDietDay}`}
                   >
                     <FiDroplet />
                     <span>{idx + 1}</span>
@@ -1440,7 +1407,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                       type="button"
                       className="water-btn minus-btn"
                       onClick={() => handleAddWater(-250)}
-                      title="Remove 250ml"
+                      title={`Remove 250ml from ${activeDietDay}`}
                     >
                       <FiMinus /> 250ml
                     </button>
@@ -1456,73 +1423,71 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                 </div>
               </div>
 
-              {/* WEEKLY PER-DAY HYDRATION SUMMARY */}
-              <div className="water-weekly-breakdown">
-                <div className="water-weekly-header">
-                  <span className="water-weekly-title">
-                    WEEKLY LOG (PER DAY SEPARATE)
-                  </span>
-                  <div className="water-weekly-right">
-                    <span className="water-weekly-total">
-                      Weekly Total: {(weeklyTotalWater / 1000).toFixed(2)}L
-                    </span>
-                    {weeklyTotalWater > 0 && (
-                      <button
-                        type="button"
-                        className="water-reset-week-btn"
-                        onClick={handleResetWeekWater}
-                        title="Reset water intake for all 7 days"
-                      >
-                        <FiRotateCcw /> Reset Week
-                      </button>
-                    )}
-                  </div>
-                </div>
-                <div className="water-weekly-grid">
-                  {days.map(([day]) => {
-                    const dayAmt = waterIntakeByDay[day] || 0;
-                    const dayPct = Math.min(
-                      Math.round((dayAmt / waterTarget) * 100),
-                      100
-                    );
-                    return (
-                      <button
-                        key={day}
-                        type="button"
-                        className={`water-week-day-pill ${
-                          activeDietDay === day ? "active" : ""
-                        } ${dayPct >= 100 ? "goal-met" : ""}`}
-                        onClick={() => {
-                          setActiveDietDay(day);
-                          setDirectIntakeInput(dayAmt);
-                        }}
-                        title={`${day}: ${(dayAmt / 1000).toFixed(2)}L (${dayPct}%)`}
-                      >
-                        <span className="week-day-name">{day}</span>
-                        <strong className="week-day-val">
-                          {(dayAmt / 1000).toFixed(2)}L
-                        </strong>
-                        <span className="week-day-mini-track">
-                          <span
-                            className="week-day-mini-fill"
-                            style={{ width: `${dayPct}%` }}
-                          />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               <p className="water-tip-text">
                 {waterPercentage >= 100
-                  ? "🏆 Hydration goal achieved! Muscle cells are fully saturated for optimal nutrient delivery & recovery."
+                  ? `🏆 ${activeDietDay} hydration goal achieved! Muscle cells are fully saturated for optimal nutrient delivery & recovery.`
                   : waterPercentage >= 65
                   ? "💪 Great hydration pace! Sustained cellular volume prevents fatigue and optimizes muscle pumps."
                   : waterPercentage >= 35
                   ? "⚡ Keep hydrating! Sip water consistently between meals and peri-workout windows."
-                  : "💧 Tip: Drink at least 500ml before your training session to maintain high vascular output."}
+                  : `💧 Tip: Log ${activeDietDay}'s water separately — sip at least 500ml before your training session.`}
               </p>
+            </div>
+
+            {/* WEEKLY DIET DAYS */}
+            <div className="weekly-schedule">
+              {days.map(([day, label]) => (
+                <button
+                  type="button"
+                  key={day}
+                  className={
+                    activeDietDay === day
+                      ? "day-card active-day"
+                      : "day-card"
+                  }
+                  onClick={() => handleSelectDietDay(day)}
+                >
+                  <strong>{day}</strong>
+                  <span>{label}</span>
+                  <small className="day-water-mini">
+                    💧 {((waterIntakeByDay[day] || 0) / 1000).toFixed(2)}L
+                  </small>
+                </button>
+              ))}
+            </div>
+
+            {/* SUNDAY RECOVERY NOTE */}
+            {activeDietDay === "Sun" && (
+              <div className="rest-message" style={{ margin: "1rem 0" }}>
+                <FiCoffee />
+                <h2>Sunday: Rest &amp; Nutrition Recovery</h2>
+                <p>
+                  Hydration and cellular recovery day. Drink 3–4 liters of water, maintain steady protein intake, and allow your digestive system and muscles to recharge.
+                </p>
+              </div>
+            )}
+
+            <div className="diet-focus-card">
+              <div className="calendar-icon diet-icon">
+                <FiCoffee />
+              </div>
+
+              <div className="focus-details diet-focus-details">
+                <small>
+  {activeDietDay.toUpperCase()} SCHEDULE &bull;{" "}
+  {selectedGoal === "bulking"
+    ? "BULKING PLAN"
+    : selectedGoal === "weightLoss"
+    ? "WEIGHT LOSS PLAN"
+    : "STRENGTH TRAINING PLAN"}
+  {" / "}
+  {currentDietPlan.label.toUpperCase()}
+</small>
+
+<h2>{currentDietPlan.focus}</h2>
+              </div>
+
+              <span className="diet-plan-note">{currentDietPlan.description}</span>
             </div>
 
             <div className="diet-grid">
@@ -1534,8 +1499,12 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                   : [];
                 const mealKey = `${activeDietDay}-${meal.id}`;
                 const activeOptIdx = selectedMealOptions[mealKey] || 0;
+                const previewOptIdx =
+                  hoveredMealOptions[mealKey] !== undefined
+                    ? hoveredMealOptions[mealKey]
+                    : activeOptIdx;
                 const activeMealData =
-                  dynamicOptions.length > 0 ? dynamicOptions[activeOptIdx] || meal : meal;
+                  dynamicOptions.length > 0 ? dynamicOptions[previewOptIdx] || meal : meal;
                 const synergy = dailyWorkoutSynergy[activeDietDay];
 
                 return (
@@ -1558,6 +1527,10 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                           ✨ {activeMealData.badge}
                         </span>
                       )}
+                      {hoveredMealOptions[mealKey] !== undefined &&
+                        hoveredMealOptions[mealKey] !== activeOptIdx && (
+                          <span className="diet-preview-badge">Previewing Option</span>
+                        )}
                     </div>
 
                     <div className="diet-card-body">
@@ -1565,7 +1538,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                         <div className="dynamic-options-bar">
                           <div className="dynamic-options-header">
                             <span className="dynamic-options-label">
-                              <FiZap /> DIFFERENT OPTIONS:
+                              <FiZap /> DIFFERENT OPTIONS (HOVER TO PREVIEW):
                             </span>
                             <button
                               type="button"
@@ -1579,14 +1552,20 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                             </button>
                           </div>
 
-                          <div className="option-pill-group">
+                          <div
+                            className="option-pill-group"
+                            onMouseLeave={() => handleHoverMealOption(mealKey, undefined)}
+                          >
                             {dynamicOptions.map((opt, oIdx) => (
                               <button
                                 key={opt.id || oIdx}
                                 type="button"
                                 className={`option-pill ${
                                   activeOptIdx === oIdx ? "active" : ""
+                                } ${
+                                  hoveredMealOptions[mealKey] === oIdx ? "hovered-preview" : ""
                                 }`}
+                                onMouseEnter={() => handleHoverMealOption(mealKey, oIdx)}
                                 onClick={() => handleSelectMealOption(mealKey, oIdx)}
                               >
                                 <span>{opt.icon}</span> {opt.label}
