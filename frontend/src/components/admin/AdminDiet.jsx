@@ -38,72 +38,119 @@ const hydrationDefaults = {
   },
 };
 
+
+
+const createWeeklyMeals = (prefix, weeklyData) =>
+  Object.fromEntries(
+    Object.entries(weeklyData).map(([day, meals]) => [
+      day,
+      meals.map(([type, time, protein, name, portion], index) => ({
+        id: `${prefix}-${day.toLowerCase()}-${index + 1}`,
+        type,
+        time,
+        protein,
+        name,
+        portion,
+        image: "",
+      })),
+    ])
+  );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const initialMeals = {
   "Fat Loss": {
-    "Non-Vegetarian": {
-      Mon: [
-        { id: "fl-nv-mon-1", type: "Breakfast", time: "08:00 AM", protein: "28g Protein", name: "Egg White & Spinach Omelette with Multigrain Toast", portion: "Portion: 4 egg whites + 1 whole egg, 1 cup spinach, 1 slice toasted multigrain bread.", image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=200&q=80" },
-        { id: "fl-nv-mon-2", type: "Lunch",     time: "01:15 PM", protein: "42g Protein", name: "Grilled Herb Chicken Breast & Quinoa Salad Bowl",   portion: "Portion: 160g grilled chicken breast, 100g cooked quinoa, 150g charred greens.", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" },
-        { id: "fl-nv-mon-3", type: "Dinner",    time: "07:30 PM", protein: "35g Protein", name: "Baked Salmon with Steamed Broccoli & Brown Rice",   portion: "Portion: 150g salmon fillet, 1 cup brown rice, 200g broccoli florets.", image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=200&q=80" },
-      ],
+    "Non-Vegetarian":  createWeeklyMeals("fl-nv",{
+       Mon: [
+      ["Breakfast", "08:00 AM", "28g Protein", "Egg White Spinach Omelette", "4 egg whites, 1 whole egg, spinach and 1 toast."],
+      ["Lunch", "01:00 PM", "42g Protein", "Grilled Chicken Rice Bowl", "150g grilled chicken, 1 cup brown rice and vegetables."],
+      ["Dinner", "07:30 PM", "35g Protein", "Baked Fish with Broccoli", "150g fish, broccoli and 1 small portion brown rice."],
+    ],
       Tue: [
-        { id: "fl-nv-tue-1", type: "Breakfast", time: "08:00 AM", protein: "24g Protein", name: "Scrambled Eggs with Avocado Toast", portion: "Portion: 3 eggs, 1 slice whole wheat toast, half avocado.", image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=200&q=80" },
-        { id: "fl-nv-tue-2", type: "Lunch",     time: "01:00 PM", protein: "38g Protein", name: "Tuna Salad with Mixed Greens",                      portion: "Portion: 150g canned tuna, 100g mixed greens, olive oil dressing.", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-    Vegetarian: {
-      Mon: [
-        { id: "fl-v-mon-1", type: "Breakfast", time: "08:00 AM", protein: "22g Protein", name: "Paneer Bhurji with Whole Wheat Roti",    portion: "Portion: 100g paneer, 2 rotis, 1 cup veggies.",                           image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=200&q=80" },
-        { id: "fl-v-mon-2", type: "Lunch",     time: "01:00 PM", protein: "28g Protein", name: "Soya Chunks & Brown Rice Bowl",         portion: "Portion: 1 cup soya chunks, 1 cup brown rice, dal.",                     image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=200&q=80" },
-        { id: "fl-v-mon-3", type: "Dinner",    time: "07:30 PM", protein: "20g Protein", name: "Tofu Stir-Fry with Quinoa",             portion: "Portion: 150g tofu, 1 cup quinoa, mixed vegetables.",                    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-  },
-  "Muscle Building": {
-    "Non-Vegetarian": {
-      Mon: [
-        { id: "mb-nv-mon-1", type: "Breakfast", time: "08:00 AM", protein: "36g Protein", name: "Chicken & Egg Power Breakfast",        portion: "Portion: 3 whole eggs + 4 egg whites + 2 whole wheat toast.",            image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=200&q=80" },
-        { id: "mb-nv-mon-2", type: "Lunch",     time: "12:30 PM", protein: "45g Protein", name: "Chicken Rice Bowl",                   portion: "Portion: 150g grilled chicken + 1 cup steamed rice + dal.",              image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=200&q=80" },
-        { id: "mb-nv-mon-3", type: "Dinner",    time: "07:00 PM", protein: "40g Protein", name: "Salmon & Quinoa Plate",               portion: "Portion: 150g salmon + quinoa + roasted veggies.",                       image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-    Vegetarian: {
-      Mon: [
-        { id: "mb-v-mon-1", type: "Breakfast", time: "08:00 AM", protein: "24g Protein", name: "Paneer Oats Bowl",                     portion: "Portion: Oats + Paneer + Chia Seeds + Banana.",                         image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=200&q=80" },
-        { id: "mb-v-mon-2", type: "Lunch",     time: "12:30 PM", protein: "30g Protein", name: "Soya Chunks Rice Bowl",                portion: "Portion: 1 cup soya chunks + brown rice + lentils.",                     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" },
-        { id: "mb-v-mon-3", type: "Dinner",    time: "07:00 PM", protein: "26g Protein", name: "Tofu & Veggie Stir-Fry",              portion: "Portion: Tofu + mixed veggies + quinoa + olive oil.",                    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-  },
-  "Strength Training": {
-    "Non-Vegetarian": {
-      Mon: [
-        { id: "st-nv-mon-1", type: "Breakfast", time: "07:30 AM", protein: "40g Protein", name: "High-Protein Omelette & Sweet Potato", portion: "Portion: 5 eggs, 1 medium sweet potato, spinach.",                       image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=200&q=80" },
-        { id: "st-nv-mon-2", type: "Lunch",     time: "01:00 PM", protein: "50g Protein", name: "Beef & Rice Performance Bowl",         portion: "Portion: 180g lean beef, 1.5 cups rice, greens.",                       image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-    Vegetarian: {
-      Mon: [
-        { id: "st-v-mon-1", type: "Breakfast", time: "07:30 AM", protein: "32g Protein", name: "Greek Yogurt Parfait with Nuts",       portion: "Portion: 200g Greek yogurt, mixed nuts, 1 banana.",                     image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=200&q=80" },
-        { id: "st-v-mon-2", type: "Lunch",     time: "01:00 PM", protein: "35g Protein", name: "Chickpea & Paneer Masala Rice",        portion: "Portion: 1 cup chickpeas, 100g paneer, 1 cup brown rice.",              image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-  },
-  "Weight Loss": {
-    "Non-Vegetarian": {
-      Mon: [
-        { id: "wl-nv-mon-1", type: "Breakfast", time: "08:00 AM", protein: "20g Protein", name: "Boiled Eggs with Fruit Bowl",          portion: "Portion: 2 boiled eggs, 1 cup mixed fruits.",                           image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=200&q=80" },
-        { id: "wl-nv-mon-2", type: "Lunch",     time: "01:00 PM", protein: "30g Protein", name: "Grilled Chicken Salad",                portion: "Portion: 120g chicken, 200g salad, light dressing.",                    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-    Vegetarian: {
-      Mon: [
-        { id: "wl-v-mon-1", type: "Breakfast", time: "08:00 AM", protein: "15g Protein", name: "Oats with Chia Seeds & Berries",       portion: "Portion: 1 cup oats, 2 tbsp chia seeds, 1 cup berries.",               image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=200&q=80" },
-        { id: "wl-v-mon-2", type: "Lunch",     time: "01:00 PM", protein: "22g Protein", name: "Dal Soup with Vegetable Khichdi",      portion: "Portion: 1 cup dal, 1 cup vegetable khichdi.",                          image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=200&q=80" },
-      ],
-    },
-  },
-};
+      ["Breakfast", "08:00 AM", "24g Protein", "Scrambled Eggs with Toast", "3 eggs, 2 whole wheat toast slices."],
+      ["Lunch", "01:00 PM", "38g Protein", "Chicken Salad Bowl", "150g chicken, cucumber, tomato and mixed greens."],
+      ["Dinner", "07:30 PM", "32g Protein", "Chicken Vegetable Soup", "120g chicken, mixed vegetables and 1 small roti."],
+    ],
+     Wed: [
+      ["Breakfast", "08:00 AM", "25g Protein", "Boiled Eggs and Oats", "3 boiled eggs and 1 bowl oats."],
+      ["Lunch", "01:00 PM", "40g Protein", "Grilled Fish with Rice", "150g grilled fish, 1 cup rice and vegetables."],
+      ["Dinner", "07:30 PM", "30g Protein", "Chicken Stir Fry", "120g chicken and mixed vegetables."],
+    ],
+    Thu: [
+      ["Breakfast", "08:00 AM", "26g Protein", "Chicken Omelette", "2 eggs, 80g shredded chicken and vegetables."],
+      ["Lunch", "01:00 PM", "40g Protein", "Chicken Brown Rice Bowl", "150g chicken, brown rice and salad."],
+      ["Dinner", "07:30 PM", "32g Protein", "Fish Curry with Roti", "150g fish curry and 2 small whole wheat rotis."],
+    ],
+    Fri: [
+      ["Breakfast", "08:00 AM", "24g Protein", "Egg and Vegetable Sandwich", "2 eggs, whole wheat bread and vegetables."],
+      ["Lunch", "01:00 PM", "42g Protein", "Grilled Chicken Quinoa Bowl", "150g chicken, quinoa and steamed vegetables."],
+      ["Dinner", "07:30 PM", "30g Protein", "Chicken Soup with Salad", "120g chicken soup and fresh vegetable salad."],
+    ],
+    Sat: [
+      ["Breakfast", "08:00 AM", "25g Protein", "Boiled Eggs with Oats", "3 eggs and 1 bowl oats."],
+      ["Lunch", "01:00 PM", "40g Protein", "Fish Rice Bowl", "150g fish, 1 cup rice and vegetables."],
+      ["Dinner", "07:30 PM", "32g Protein", "Grilled Chicken Salad", "150g grilled chicken and mixed salad."],
+    ],
+     Sun: [
+      ["Breakfast", "08:00 AM", "26g Protein", "Chicken Egg Sandwich", "2 eggs, 80g chicken and whole wheat bread."],
+      ["Lunch", "01:00 PM", "40g Protein", "Homemade Chicken Rice", "150g chicken, 1 cup rice and vegetables."],
+      ["Dinner", "07:30 PM", "30g Protein", "Steamed Fish and Vegetables", "150g steamed fish and mixed vegetables."],
+    ],
+  }),
+ Vegetarian: createWeeklyMeals("fl-v", {
+    Mon: [
+      ["Breakfast", "08:00 AM", "22g Protein", "Paneer Bhurji with Roti", "100g paneer and 2 whole wheat rotis."],
+      ["Lunch", "01:00 PM", "28g Protein", "Soya Chunks Rice Bowl", "1 cup soya chunks, brown rice and vegetables."],
+      ["Dinner", "07:30 PM", "20g Protein", "Tofu Vegetable Stir Fry", "150g tofu and mixed vegetables."],
+    ],
+    Tue: [
+      ["Breakfast", "08:00 AM", "20g Protein", "Greek Yogurt Oats Bowl", "200g Greek yogurt, oats and chia seeds."],
+      ["Lunch", "01:00 PM", "28g Protein", "Paneer Brown Rice Bowl", "100g paneer, brown rice and vegetables."],
+      ["Dinner", "07:30 PM", "22g Protein", "Dal with Whole Wheat Roti", "1 cup dal and 2 whole wheat rotis."],
+    ],
+    Wed: [
+      ["Breakfast", "08:00 AM", "22g Protein", "Moong Dal Chilla", "2 moong dal chillas with paneer filling."],
+      ["Lunch", "01:00 PM", "25g Protein", "Chickpea Salad Bowl", "1 cup chickpeas, cucumber, tomato and curd."],
+      ["Dinner", "07:30 PM", "20g Protein", "Tofu Brown Rice Bowl", "150g tofu, brown rice and vegetables."],
+    ],
+    Thu: [
+      ["Breakfast", "08:00 AM", "20g Protein", "Paneer Sandwich", "100g paneer and 2 whole wheat bread slices."],
+      ["Lunch", "01:00 PM", "28g Protein", "Soya Vegetable Pulao", "1 cup soya chunks, rice and vegetables."],
+      ["Dinner", "07:30 PM", "22g Protein", "Palak Paneer with Roti", "100g paneer palak and 2 small rotis."],
+    ],
+    Fri: [
+      ["Breakfast", "08:00 AM", "20g Protein", "Oats and Greek Yogurt", "Oats, 200g Greek yogurt and nuts."],
+      ["Lunch", "01:00 PM", "26g Protein", "Rajma Brown Rice Bowl", "1 cup rajma, brown rice and salad."],
+      ["Dinner", "07:30 PM", "22g Protein", "Paneer Vegetable Stir Fry", "120g paneer and mixed vegetables."],
+    ],
+    Sat: [
+      ["Breakfast", "08:00 AM", "22g Protein", "Besan Chilla with Curd", "2 besan chillas and 1 bowl curd."],
+      ["Lunch", "01:00 PM", "28g Protein", "Soya Chunk Curry with Roti", "1 cup soya chunks and 2 whole wheat rotis."],
+      ["Dinner", "07:30 PM", "20g Protein", "Tofu Vegetable Soup", "150g tofu and mixed vegetable soup."],
+    ],
+    Sun: [
+      ["Breakfast", "08:00 AM", "22g Protein", "Paneer Oats Bowl", "100g paneer, oats and vegetables."],
+      ["Lunch", "01:00 PM", "26g Protein", "Chickpea Brown Rice Bowl", "1 cup chickpeas, brown rice and salad."],
+      ["Dinner", "07:30 PM", "22g Protein", "Dal Paneer with Roti", "Dal, 80g paneer and 2 small rotis."],
+    ],
+  }),
+  }
+}
+  
+       
+  
+   
 
 
 // Each food gets its own image URL based on its name
@@ -197,7 +244,7 @@ const initialMeals = {
 //   },
 // };
 
-// // Generate the initialMeals object automatically
+// Generate the initialMeals object automatically
 // const initialMeals = Object.fromEntries(
 //   FITNESS_GOALS.map((goal) => [
 //     goal,
@@ -225,80 +272,357 @@ const initialMeals = {
 /* ─────────────────────────────────────────────
    EDIT MEAL MODAL
 ───────────────────────────────────────────── */
+
 function EditMealModal({ meal, onSave, onClose }) {
   const [form, setForm] = useState({ ...meal });
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select a valid image");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      alert("Image size should be below 2MB");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      setForm((prev) => ({
+        ...prev,
+        image: reader.result,
+      }));
+    };
+
+    reader.readAsDataURL(file);
+  };
 
   return (
     <div className="adiet-modal-backdrop" onClick={onClose}>
-      <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="adiet-modal"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="adiet-modal-header">
           <h3>Edit {meal.type}</h3>
-          <button className="adiet-modal-close" onClick={onClose}><FiX /></button>
+
+          <button
+            className="adiet-modal-close"
+            onClick={onClose}
+          >
+            <FiX />
+          </button>
         </div>
+
         <div className="adiet-modal-body">
           <label>Meal Name</label>
-          <input name="name" value={form.name} onChange={handleChange} />
+          <input
+            name="name"
+            value={form.name || ""}
+            onChange={handleChange}
+          />
+
           <label>Time</label>
-          <input name="time" value={form.time} onChange={handleChange} placeholder="08:00 AM" />
+          <input
+            name="time"
+            value={form.time || ""}
+            onChange={handleChange}
+          />
+
           <label>Protein</label>
-          <input name="protein" value={form.protein} onChange={handleChange} placeholder="28g Protein" />
+          <input
+            name="protein"
+            value={form.protein || ""}
+            onChange={handleChange}
+          />
+
           <label>Portion / Description</label>
-          <textarea name="portion" value={form.portion} onChange={handleChange} rows={3} />
-          <label>Image URL</label>
-          <input name="image" value={form.image} onChange={handleChange} />
-          {form.image && <img src={form.image} alt="preview" className="adiet-img-preview" />}
+          <textarea
+            name="portion"
+            value={form.portion || ""}
+            onChange={handleChange}
+            rows={3}
+          />
+
+          <label>Upload Meal Image</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+          />
+
+          {form.image && (
+            <img
+              src={form.image}
+              alt="Meal Preview"
+              className="adiet-img-preview"
+            />
+          )}
         </div>
+
         <div className="adiet-modal-footer">
-          <button className="adiet-btn-cancel" onClick={onClose}><FiX /> Cancel</button>
-          <button className="adiet-btn-save" onClick={() => onSave(form)}><FiCheck /> Save Changes</button>
+          <button
+            className="adiet-btn-cancel"
+            onClick={onClose}
+          >
+            <FiX /> Cancel
+          </button>
+
+          <button
+            className="adiet-btn-save"
+            onClick={() => onSave(form)}
+          >
+            <FiSave /> Save Changes
+          </button>
         </div>
       </div>
     </div>
   );
 }
 
+
 /* ─────────────────────────────────────────────
    ADD MEAL MODAL
 ───────────────────────────────────────────── */
+// function AddMealModal({ onSave, onClose }) {
+//   const [form, setForm] = useState({
+//     type: "Breakfast", time: "", protein: "", name: "", portion: "", image: "",
+//   });
+//   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+
+
+// const handleImageUpload = (e) => {
+//   const file = e.target.files[0];
+
+//   if (!file) return;
+
+//   if (!file.type.startsWith("image/")) {
+//     alert("Please select a valid image");
+//     return;
+//   }
+
+//   if (file.size > 2 * 1024 * 1024) {
+//     alert("Image size should be below 2MB");
+//     return;
+//   }
+
+//   const reader = new FileReader();
+
+//   reader.onloadend = () => {
+//     setForm((prev) => ({
+//       ...prev,
+//       image: reader.result,
+//     }));
+//   };
+
+//   reader.readAsDataURL(file);
+// };
+
+
+
 function AddMealModal({ onSave, onClose }) {
   const [form, setForm] = useState({
-    type: "Breakfast", time: "", protein: "", name: "", portion: "", image: "",
+    type: "Breakfast",
+    time: "",
+    protein: "",
+    name: "",
+    portion: "",
+    image: "",
   });
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  // Image upload function
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select a valid image");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      alert("Image size should be below 2MB");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      setForm((prev) => ({
+        ...prev,
+        image: reader.result,
+      }));
+    };
+
+    reader.readAsDataURL(file);
+  };
 
   return (
     <div className="adiet-modal-backdrop" onClick={onClose}>
       <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
         <div className="adiet-modal-header">
           <h3>Add New Meal</h3>
-          <button className="adiet-modal-close" onClick={onClose}><FiX /></button>
+          <button className="adiet-modal-close" onClick={onClose}>
+            <FiX />
+          </button>
         </div>
+
         <div className="adiet-modal-body">
           <label>Meal Type</label>
           <select name="type" value={form.type} onChange={handleChange}>
-            {MEAL_TYPES.map((t) => <option key={t}>{t}</option>)}
+            {MEAL_TYPES.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
           </select>
+
           <label>Meal Name</label>
-          <input name="name" value={form.name} onChange={handleChange} placeholder="e.g. Chicken Rice Bowl" />
+          <input
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            placeholder="e.g. Chicken Rice Bowl"
+          />
+
           <label>Time</label>
-          <input name="time" value={form.time} onChange={handleChange} placeholder="08:00 AM" />
+          <input
+            name="time"
+            value={form.time}
+            onChange={handleChange}
+            placeholder="08:00 AM"
+          />
+
           <label>Protein</label>
-          <input name="protein" value={form.protein} onChange={handleChange} placeholder="28g Protein" />
+          <input
+            name="protein"
+            value={form.protein}
+            onChange={handleChange}
+            placeholder="28g Protein"
+          />
+
           <label>Portion / Description</label>
-          <textarea name="portion" value={form.portion} onChange={handleChange} rows={3} />
-          <label>Image URL</label>
-          <input name="image" value={form.image} onChange={handleChange} />
-          {form.image && <img src={form.image} alt="preview" className="adiet-img-preview" />}
+          <textarea
+            name="portion"
+            value={form.portion}
+            onChange={handleChange}
+            rows={3}
+          />
+
+          <label>Upload Meal Image</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+          />
+
+          {form.image && (
+            <img
+              src={form.image}
+              alt="Meal Preview"
+              className="adiet-img-preview"
+            />
+          )}
         </div>
+
         <div className="adiet-modal-footer">
-          <button className="adiet-btn-cancel" onClick={onClose}><FiX /> Cancel</button>
-          <button className="adiet-btn-save" onClick={() => onSave(form)}><FiCheck /> Add Meal</button>
+          <button className="adiet-btn-cancel" onClick={onClose}>
+            <FiX /> Cancel
+          </button>
+
+          <button
+            className="adiet-btn-save"
+            onClick={() => onSave(form)}
+          >
+            <FiCheck /> Add Meal
+          </button>
         </div>
       </div>
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//   return (
+//     <div className="adiet-modal-backdrop" onClick={onClose}>
+//       <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
+//         <div className="adiet-modal-header">
+//           <h3>Add New Meal</h3>
+//           <button className="adiet-modal-close" onClick={onClose}><FiX /></button>
+//         </div>
+//         <div className="adiet-modal-body">
+//           <label>Meal Type</label>
+//           <select name="type" value={form.type} onChange={handleChange}>
+//             {MEAL_TYPES.map((t) => <option key={t}>{t}</option>)}
+//           </select>
+//           <label>Meal Name</label>
+//           <input name="name" value={form.name} onChange={handleChange} placeholder="e.g. Chicken Rice Bowl" />
+//           <label>Time</label>
+//           <input name="time" value={form.time} onChange={handleChange} placeholder="08:00 AM" />
+//           <label>Protein</label>
+//           <input name="protein" value={form.protein} onChange={handleChange} placeholder="28g Protein" />
+//           <label>Portion / Description</label>
+//           <textarea name="portion" value={form.portion} onChange={handleChange} rows={3} />
+//           <label>Image URL</label>
+//           <input name="image" value={form.image} onChange={handleChange} />
+//           {form.image && <img src={form.image} alt="preview" className="adiet-img-preview" />}
+//         </div>
+        // <div className="adiet-modal-footer">
+        //   <button className="adiet-btn-cancel" onClick={onClose}><FiX /> Cancel</button>
+        //   <button className="adiet-btn-save" onClick={() => onSave(form)}><FiCheck /> Add Meal</button>
+        // </div>
+//       </div>
+//     </div>
+//   );
+// }
+// return(
+//   <>
+
+// <label>Upload Meal Image</label>
+
+// <input
+//   type="file"
+//   accept="image/*"
+//   onChange={handleImageUpload}
+// />
+
+// {form.image && (
+//   <img
+//     src={form.image}
+//     alt="Meal Preview"
+//     className="adiet-img-preview"
+//   />
+// )}
+
+//   </>
+// )
+// }
 
 /* ─────────────────────────────────────────────
    MAIN COMPONENT

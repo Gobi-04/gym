@@ -571,3 +571,42 @@
   .adiet-filter-card { flex-direction: column; gap: 20px; }
   .adiet-page-header { flex-direction: column; }
 }
+
+
+
+
+/* Image Upload Input */
+ .adiet-modal-body input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background: #1a1a1a;
+  border: 1px dashed #555;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+} 
+
+.adiet-modal-body input[type="file"]::file-selector-button {
+  background: #c5ff16;
+  color: #000;   
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-right: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Image Preview */
+.adiet-img-preview {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 15px;
+  border: 1px solid #333;
+}
