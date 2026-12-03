@@ -37,7 +37,7 @@ function Reviews() {
       <div className="reviews-container">
 
         <div className="reviews-heading">
-          <p>Public Reviews</p>
+          <p>PUBLIC REVIEWS</p>
 
           <h2>
             REAL <span>MEMBERS</span> REAL <span>RESULTS</span>

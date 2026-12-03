@@ -7,7 +7,7 @@ const defaultWorkouts = [
     id: 1,
     title: "Flat Barbell Bench Press",
     image:
-      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900",
+      "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=900",
     sets: 3,
     reps: "10 - 12 Reps",
     duration: "10 Minutes",
@@ -43,7 +43,7 @@ const defaultWorkouts = [
     id: 3,
     title: "Standing Cable Fly",
     image:
-      "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=900",
+      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900",
     sets: 3,
     reps: "10 - 12 Reps",
     duration: "10 Minutes",
@@ -61,7 +61,7 @@ const defaultWorkouts = [
     id: 4,
     title: "Seated Dumbbell Shoulder Press",
     image:
-      "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=900",
+      "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=900",
     sets: 3,
     reps: "10 - 12 Reps",
     duration: "10 Minutes",
@@ -79,7 +79,7 @@ const defaultWorkouts = [
     id: 5,
     title: "Triceps Rope Pushdown",
     image:
-      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900",
+      "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=900",
     sets: 3,
     reps: "12 - 15 Reps",
     duration: "8 Minutes",
@@ -97,7 +97,7 @@ const defaultWorkouts = [
     id: 6,
     title: "Parallel Bar Dips",
     image:
-      "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900",
+      "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=900",
     sets: 3,
     reps: "10 - 12 Reps",
     duration: "10 Minutes",

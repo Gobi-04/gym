@@ -86,7 +86,7 @@ function Coaches() {
     <section className="coaches-section" id="coaches">
       <div className="coaches-container">
         <div className="coaches-heading">
-          <p>Coaches</p>
+          <p>COACHES</p>
 
           <h2>
             LEARN FROM THE <span>BEST</span>
