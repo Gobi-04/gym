@@ -4,17 +4,16 @@ import {
   FiCreditCard,
   FiCheckCircle,
   FiAlertTriangle,
-  FiActivity,
-  FiCoffee,
   FiClock,
 } from "react-icons/fi";
 import { api } from "../../services/api";
 import "../../styles/AdminOverview.css";
 
 const DEFAULT_PLANS = [
-  { name: "Monthly - 1 Month", price: 2499, duration_months: 1 },
-  { name: "Quarterly - 3 Months", price: 6499, duration_months: 3 },
-  { name: "Annual - 12 Months", price: 19999, duration_months: 12 },
+  { name: "Monthly - 1 Month", price: 1499, duration_months: 1 },
+  { name: "Quarterly - 3 Months", price: 3999, duration_months: 3 },
+  { name: "Half-Yearly - 6 Months", price: 6999, duration_months: 6 },
+  { name: "Annual - 12 Months", price: 11999, duration_months: 12 },
 ];
 
 const formatDate = (value) => {
@@ -247,33 +246,6 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
             renewals, and verified payments.
           </p>
         </div>
-
-        <div className="admin-quick-pills">
-          <button
-            className="admin-pill-btn"
-            onClick={() => onNavigateMenu("Member Management")}
-          >
-            <FiUsers /> Member Management
-          </button>
-          <button
-            className="admin-pill-btn"
-            onClick={() => onNavigateMenu("Membership & Payments")}
-          >
-            <FiCreditCard /> Membership &amp; Payments
-          </button>
-          <button
-            className="admin-pill-btn"
-            onClick={() => onNavigateMenu("Workout Management")}
-          >
-            <FiActivity /> Workout Management
-          </button>
-          <button
-            className="admin-pill-btn"
-            onClick={() => onNavigateMenu("Diet Plan Management")}
-          >
-            <FiCoffee /> Diet Plan Management
-          </button>
-        </div>
       </div>
 
       {/* 4 STATS CARDS DECK */}
@@ -454,7 +426,7 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
       </div>
 
       {/* DUAL PANELS ROW 2 (Recent Registrations & Recent Payment Transactions) */}
-      <div className="admin-panels-row" style={{ marginTop: "24px" }}>
+      <div className="admin-panels-row admin-panels-equal">
         {/* LEFT PANEL: Recent Member Registrations */}
         <div className="admin-panel">
           <div className="admin-panel-header">

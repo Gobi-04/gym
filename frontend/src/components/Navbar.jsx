@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import gymLogo from '../assets/gym-logo.png';
 import '../styles/Navbar.css';
 
 function Navbar() {
@@ -9,7 +10,7 @@ function Navbar() {
       <div className="navbar-inner">
 
         <a href="#home" className="brand">
-          <img src="src/assets/gym-logo.png" alt="FitFlex Logo" />
+          <img src={gymLogo} alt="FitGuide Logo" />
         </a>
 
         <nav className="nav-links">
@@ -28,6 +29,7 @@ function Navbar() {
         </div>
 
       </div>
+      <hr className="navbar-hr" />
     </header>
   );
 }
