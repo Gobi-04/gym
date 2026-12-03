@@ -595,6 +595,42 @@ function MemberDashboard() {
   const latestReceipt = paymentHistory[0];
   const [viewReceipt, setViewReceipt] = useState(null);
 
+  // ---------- DASHBOARD OVERVIEW (calorie + BMI calculator) ----------
+  const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const [dashHeight, setDashHeight] = useState(() => localStorage.getItem("fitguide-height") || "170");
+  const [dashWeight, setDashWeight] = useState(() => localStorage.getItem("fitguide-weight") || "70");
+  const [dashDay, setDashDay] = useState(() => SHORT_DAYS[new Date().getDay()]);
+
+  const handleDashHeight = (e) => {
+    setDashHeight(e.target.value);
+    localStorage.setItem("fitguide-height", e.target.value);
+  };
+
+  const handleDashWeight = (e) => {
+    setDashWeight(e.target.value);
+    localStorage.setItem("fitguide-weight", e.target.value);
+  };
+
+  // Estimate: adult aged 25, light activity (Mifflin-St Jeor x 1.375)
+  const dashH = parseFloat(dashHeight);
+  const dashW = parseFloat(dashWeight);
+  const dashValid = dashH >= 50 && dashH <= 272 && dashW >= 10 && dashW <= 500;
+  const dashBmiValue = dashValid ? dashW / Math.pow(dashH / 100, 2) : null;
+  const dashBmi = dashBmiValue ? dashBmiValue.toFixed(1) : null;
+  const dashBmiLabel = !dashBmiValue
+    ? "Enter values"
+    : dashBmiValue < 18.5
+      ? "Underweight"
+      : dashBmiValue < 25
+        ? "Healthy"
+        : dashBmiValue < 30
+          ? "Overweight"
+          : "Obese";
+  const dashCalories = dashValid
+    ? Math.round(((10 * dashW + 6.25 * dashH - 5 * 25 + 5) * 1.375) / 10) * 10
+    : null;
+  const dashFocus = weeklyPlan[dashDay];
+
   const menuItems = [
     { name: "Dashboard", icon: <FiGrid /> },
     { name: "My Workouts", icon: <FiActivity /> },
@@ -1691,6 +1727,105 @@ function MemberDashboard() {
                 ))}
               </div>
             </div>
+          </section>
+
+        ) : activeMenu === "Dashboard" ? (
+
+          /* DASHBOARD OVERVIEW (calorie + BMI calculator, weekly strip) */
+          <section className="dashboard-overview">
+            <h1>Dashboard</h1>
+            <p className="overview-description">
+              Enter your height and weight to see how many calories you need each day.
+            </p>
+
+            <div className="calorie-card">
+              <div className="calorie-inputs">
+                <label className="calorie-field">
+                  <span>Height</span>
+                  <div className="calorie-input-wrap">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="50"
+                      max="272"
+                      value={dashHeight}
+                      onChange={handleDashHeight}
+                      aria-label="Height in centimetres"
+                    />
+                    <em>cm</em>
+                  </div>
+                </label>
+
+                <label className="calorie-field">
+                  <span>Weight</span>
+                  <div className="calorie-input-wrap">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="10"
+                      max="500"
+                      value={dashWeight}
+                      onChange={handleDashWeight}
+                      aria-label="Weight in kilograms"
+                    />
+                    <em>kg</em>
+                  </div>
+                </label>
+              </div>
+
+              <div className="bmi-box">
+                <span>BMI</span>
+                <strong>{dashBmi ?? "--"}</strong>
+                <small>{dashBmiLabel}</small>
+              </div>
+
+              <div className="kcal-box">
+                <span>You need per day</span>
+                <strong>
+                  {dashCalories !== null ? dashCalories.toLocaleString("en-IN") : "--"}
+                  <small> kcal</small>
+                </strong>
+              </div>
+            </div>
+
+            <p className="calorie-note">
+              Estimate to maintain your weight, based on an adult aged 25 with light
+              activity. To lose fat eat about 400 kcal less; to gain muscle eat about
+              300 kcal more.
+            </p>
+
+            <div className="weekly-schedule">
+              {days.map(([day, label]) => (
+                <button
+                  type="button"
+                  key={day}
+                  className={dashDay === day ? "day-card active-day" : "day-card"}
+                  onClick={() => setDashDay(day)}
+                >
+                  <strong>{day}</strong>
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+
+            {dashFocus && (
+              <div className="focus-card overview-focus">
+                <div className="calendar-icon">
+                  <FiCalendar />
+                </div>
+
+                <div className="focus-details">
+                  <small>{dashDay.toUpperCase()} FOCUS</small>
+                  <h2>{dashFocus.focus}</h2>
+                </div>
+
+                <span className="exercise-count">
+                  {dashFocus.exercises.length === 0
+                    ? "Rest Day"
+                    : `${dashFocus.exercises.length} Exercises Assigned`}
+                </span>
+              </div>
+            )}
           </section>
 
         ) : (
