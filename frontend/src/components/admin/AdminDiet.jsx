@@ -9,6 +9,49 @@ import {
   FiCheck,
   FiDroplet,
 } from "react-icons/fi";
+
+import monB from "../../assets/meals/monB.jpg";
+import monL from "../../assets/meals/monL (2).jpg";
+import monD from "../../assets/meals/monD.jpg";
+import tueNB from "../../assets/meals/tueNB.jpg";
+import tueNL from "../../assets/meals/tueNL.jpg";
+import tueND from "../../assets/meals/tueND.jpg";
+import wedNB from "../../assets/meals/wedNB.jpg";
+import wedNL from "../../assets/meals/wedNL.jpg";
+import wedND from "../../assets/meals/wedND.jpg";
+import thuNB from "../../assets/meals/thuNB.jpg";
+import thuNL from "../../assets/meals/thuNL.jpg";
+import thuND from "../../assets/meals/thuND.jpg";
+import friNB from "../../assets/meals/friNB.jpg";
+import friNL from "../../assets/meals/friNL.jpg";
+import friND from "../../assets/meals/friND.jpg";
+import satNB from "../../assets/meals/satNB.jpg";
+import satNL from "../../assets/meals/satNL.jpg";
+import satND from "../../assets/meals/satND.jpg";
+import sunNB from "../../assets/meals/sunNB.jpg";
+import sunNL from "../../assets/meals/sunNL.jpg";
+import sunND from "../../assets/meals/sunND.jpg";
+import monVB from "../../assets/meals/monVB.jpg";
+import monVL from "../../assets/meals/monVL.jpg";
+import monLD from "../../assets/meals/monLD.jpg";
+import tueVB from "../../assets/meals/tueVB.jpg";
+import tueVL from "../../assets/meals/tueVL (2).jpg";
+import tueVD from "../../assets/meals/tueVD.jpg";
+import wedVB from "../../assets/meals/wedVB.jpg";
+import wedVL from "../../assets/meals/wedVL.jpg";
+import wedVD from "../../assets/meals/wedVD.jpg";
+import thuVB from "../../assets/meals/thuVB.jpg";
+import thuVL from "../../assets/meals/thuVL.jpg";
+import thuVD from "../../assets/meals/thuVD.jpg";
+import friVB from "../../assets/meals/friVB.jpg";
+import friVL from "../../assets/meals/friVL.jpg";
+import friVD from "../../assets/meals/friVD.jpg";
+import satVB from "../../assets/meals/satVB.jpg";
+import satVL from "../../assets/meals/satVL.jpg";
+import satVD from "../../assets/meals/satVD.jpg";
+import sunVB from "../../assets/meals/sunVB.jpg";
+import sunVL from "../../assets/meals/sunVL.jpg";
+import sunVD from "../../assets/meals/sunVD.jpg";
 import "../../styles/AdminDiet.css";
 
 /* ─────────────────────────────────────────────
@@ -44,22 +87,91 @@ const createWeeklyMeals = (prefix, weeklyData) =>
   Object.fromEntries(
     Object.entries(weeklyData).map(([day, meals]) => [
       day,
-      meals.map(([type, time, protein, name, portion], index) => ({
-        id: `${prefix}-${day.toLowerCase()}-${index + 1}`,
-        type,
-        time,
-        protein,
-        name,
-        portion,
-        image: "",
-      })),
+      meals.map(([type, time, protein, name, portion], index) => {
+        let image = "";
+
+        if (prefix === "fl-nv" && day === "Mon") {
+          if (type === "Breakfast") image = monB;
+          if (type === "Lunch") image = monL;
+          if (type === "Dinner") image = monD;
+        }
+        if (prefix === "fl-nv" && day === "Tue") {
+  if (type === "Breakfast") image = tueNB;
+  if (type === "Lunch") image = tueNL;
+  if (type === "Dinner") image = tueND;
+}
+if (prefix === "fl-nv" && day === "Wed") {
+  if (type === "Breakfast") image = wedNB;
+  if (type === "Lunch") image = wedNL;
+  if (type === "Dinner") image = wedND;
+}
+if (prefix === "fl-nv" && day === "Thu") {
+  if (type === "Breakfast") image = thuNB;
+  if (type === "Lunch") image = thuNL;
+  if (type === "Dinner") image = thuND;
+}
+if (prefix === "fl-nv" && day === "Fri") {
+  if (type === "Breakfast") image = friNB;
+  if (type === "Lunch") image = friNL;
+  if (type === "Dinner") image = friND;
+}
+if (prefix === "fl-nv" && day === "Sat") {
+  if (type === "Breakfast") image = satNB;
+  if (type === "Lunch") image = satNL;
+  if (type === "Dinner") image = satND;
+}
+if (prefix === "fl-nv" && day === "Sun") {
+  if (type === "Breakfast") image = sunNB;
+  if (type === "Lunch") image = sunNL;
+  if (type === "Dinner") image = sunND;
+}
+if (prefix === "fl-v" && day === "Mon") {
+  if (type === "Breakfast") image = monVB;
+  if (type === "Lunch") image = monVL;
+  if (type === "Dinner") image = monLD;
+}
+if (prefix === "fl-v" && day === "Tue") {
+  if (type === "Breakfast") image = tueVB;
+  if (type === "Lunch") image = tueVL;
+  if (type === "Dinner") image = tueVD;
+}
+if (prefix === "fl-v" && day === "Wed") {
+  if (type === "Breakfast") image = wedVB;
+  if (type === "Lunch") image = wedVL;
+  if (type === "Dinner") image = wedVD;
+}
+if (prefix === "fl-v" && day === "Thu") {
+  if (type === "Breakfast") image = thuVB;
+  if (type === "Lunch") image = thuVL;
+  if (type === "Dinner") image = thuVD;
+}
+if (prefix === "fl-v" && day === "Fri") {
+  if (type === "Breakfast") image = friVB;
+  if (type === "Lunch") image = friVL;
+  if (type === "Dinner") image = friVD;
+}
+if (prefix === "fl-v" && day === "Sat") {
+  if (type === "Breakfast") image = satVB;
+  if (type === "Lunch") image = satVL;
+  if (type === "Dinner") image = satVD;
+}
+if (prefix === "fl-v" && day === "Sun") {
+  if (type === "Breakfast") image = sunVB;
+  if (type === "Lunch") image = sunVL;
+  if (type === "Dinner") image = sunVD;
+}
+        return {
+          id: `${prefix}-${day.toLowerCase()}-${index + 1}`,
+          type,
+          time,
+          protein,
+          name,
+          portion,
+          image,
+        };
+      }),
     ])
   );
-
-
-
-
-
 
 
 
