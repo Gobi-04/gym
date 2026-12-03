@@ -122,92 +122,92 @@ const weeklyPlan = {
         "Hold the barbell slightly wider than shoulder width.",
         "Lower the bar slowly towards your chest.",
         "Push the bar upward until your arms are extended.",
-      ]),
+      ],"public/images/mon/bench-Press.jpeg",),
       ex(102, "Incline Dumbbell Press", "/videos/mon/incline-press.mp4", "Upper Chest", [
         "Set the bench at an incline angle.",
         "Hold one dumbbell in each hand.",
         "Lower the dumbbells towards your upper chest.",
         "Push both dumbbells upward with control.",
-      ]),
+      ],"public/images/mon/incline-press.jpeg"),
       ex(103, "Standing Cable Fly", "/videos/mon/cable-fly.mp4", "Chest", [
         "Stand between the cable machine handles.",
         "Hold both handles with your arms open.",
         "Bring your hands together in front of your chest.",
         "Slowly return to the starting position.",
-      ]),
+      ],"public/images/mon/seated Dumbbell shoulder press.jpeg"),
       ex(104, "Seated Dumbbell Shoulder Press", "/videos/mon/shoulder-press.mp4", "Shoulders", [
         "Sit upright with back support and dumbbells at shoulder height.",
         "Press the weights upward until arms are almost fully extended.",
         "Pause briefly at the top without banging the weights together.",
         "Lower under control back to ear level.",
-      ]),
+      ],"public/images/mon/standing Cable Fly.jpeg"),
       ex(105, "Triceps Rope Pushdown", "/videos/mon/triceps-pushdown.mp4", "Triceps", [
         "Attach a rope to a high cable pulley.",
         "Keep elbows tucked tightly to your sides.",
         "Push downward and spread the rope apart at the bottom.",
         "Return slowly to 90-degree elbow flexion.",
-      ]),
+      ],"public/images/mon/Triceps Rope Pushdown.jpeg"),
       ex(106, "Parallel Bar Dips", "/videos/mon/dips.mp4", "Chest & Triceps", [
         "Grip the parallel bars and push yourself up to the starting position.",
         "Lean forward slightly to target the chest.",
         "Lower your body until elbows reach a 90-degree bend.",
         "Drive back up using your chest and triceps.",
-      ]),
+      ],"public/images/mon/parallel Bar Dips.jpeg"),
     ],
   },
   Tue: {
     focus: "Back & Biceps Strength",
     exercises: [
-      ex(201, "Lat Pulldown", "/videos/tue/lat-pulldown.mp4", "Back"),
-      ex(202, "Seated Cable Row", "/videos/tue/cable-row.mp4", "Back"),
-      ex(203, "Barbell Row", "/videos/tue/barbell-row.mp4", "Back"),
-      ex(204, "Dumbbell Curl", "/videos/tue/dumbbell-curl.mp4", "Biceps"),
-      ex(205, "Hammer Curl", "/videos/tue/hammer-curl.mp4", "Biceps"),
-      ex(206, "Face Pull", "/videos/tue/face-pull.mp4", "Rear Delts"),
+      ex(201, "Lat Pulldown", "/videos/tue/lat-pulldown.mp4", "Back",[],"public/images/tue/lat pulldown.jpeg"),
+      ex(202, "Seated Cable Row", "/videos/tue/cable-row.mp4", "Back",[],"public/images/tue/Seated Cable Row.jpeg"),
+      ex(203, "Barbell Row", "/videos/tue/barbell-row.mp4", "Back",[],"public/images/tue/Barbell Row.jpeg"),
+      ex(204, "Dumbbell Curl", "/videos/tue/dumbbell-curl.mp4", "Biceps",[],"public/images/tue/Dumbbell Curl Biceps.jpeg"),
+      ex(205, "Hammer Curl", "/videos/tue/hammer-curl.mp4", "Biceps",[],"public/images/tue/Hammer Curl Biceps.jpeg"),
+      ex(206, "Face Pull", "/videos/tue/face-pull.mp4", "Rear Delts",[],"public/images/tue/Face Pull Rear Delts.jpeg"),
     ],
   },
   Wed: {
     focus: "Legs & Core",
     exercises: [
-      ex(301, "Barbell Squat", "/videos/wed/squat.mp4", "Legs"),
-      ex(302, "Leg Press", "/videos/wed/leg-press.mp4", "Legs"),
-      ex(303, "Romanian Deadlift", "/videos/wed/rdl.mp4", "Hamstrings"),
-      ex(304, "Leg Extension", "/videos/wed/leg-extension.mp4", "Quads"),
-      ex(305, "Calf Raise", "/videos/wed/calf-raise.mp4", "Calves"),
-      ex(306, "Plank", "/videos/wed/plank.mp4", "Core"),
+      ex(301, "Barbell Squat", "/videos/wed/squat.mp4", "Legs",[],"public/images/wed/Barbell Squat Legs.jpeg"),
+      ex(302, "Leg Press", "/videos/wed/leg-press.mp4", "Legs",[],"public/images/wed/Leg Press Legs.jpeg"),
+      ex(303, "Romanian Deadlift", "/videos/wed/rdl.mp4", "Hamstrings",[],"public/images/wed/Leg Press legs.jpeg"),
+      ex(304, "Leg Extension", "/videos/wed/leg-extension.mp4", "Quads",[],"public/images/wed/Leg Extension Quads.jpeg"),
+      ex(305, "Calf Raise", "/videos/wed/calf-raise.mp4", "Calves",[],"public/images/wed/Calf Raise Calves.jpeg"),
+      ex(306, "Plank", "/videos/wed/plank.mp4", "Core",[],"public/images/wed/plank.jpeg"),
     ],
   },
   Thu: {
     focus: "Shoulders & Arms",
     exercises: [
-      ex(401, "Overhead Press", "/videos/thu/overhead-press.mp4", "Shoulders"),
-      ex(402, "Lateral Raise", "/videos/thu/lateral-raise.mp4", "Shoulders"),
-      ex(403, "Front Raise", "/videos/thu/front-raise.mp4", "Shoulders"),
-      ex(404, "Skull Crusher", "/videos/thu/skull-crusher.mp4", "Triceps"),
-      ex(405, "Barbell Curl", "/videos/thu/barbell-curl.mp4", "Biceps"),
-      ex(406, "Shrugs", "/videos/thu/shrugs.mp4", "Traps"),
+      ex(401, "Overhead Press", "/videos/thu/overhead-press.mp4", "Shoulders",[],"public/images/thu/Overhead Press.jpeg"),
+      ex(402, "Lateral Raise", "/videos/thu/lateral-raise.mp4", "Shoulders",[],"public/images/thu/Lateral Raise.jpeg"),
+      ex(403, "Front Raise", "/videos/thu/front-raise.mp4", "Shoulders",[],"public/images/thu/Front Raise.jpeg"),
+      ex(404, "Skull Crusher", "/videos/thu/skull-crusher.mp4", "Triceps",[],"public/images/thu/Skull Crusher.jpeg"),
+      ex(405, "Barbell Curl", "/videos/thu/barbell-curl.mp4", "Biceps",[],"public/images/thu/Barbell Curl.jpeg"),
+      ex(406, "Shrugs", "/videos/thu/shrugs.mp4", "Traps",[],"public/images/thu/Shrugs Traps.jpeg"),
     ],
   },
   Fri: {
     focus: "Full Body Conditioning",
     exercises: [
-      ex(501, "Deadlift", "/videos/fri/deadlift.mp4", "Full Body"),
-      ex(502, "Push Ups", "/videos/fri/push-ups.mp4", "Chest"),
-      ex(503, "Pull Ups", "/videos/fri/pull-ups.mp4", "Back"),
-      ex(504, "Walking Lunges", "/videos/fri/lunges.mp4", "Legs"),
-      ex(505, "Kettlebell Swing", "/videos/fri/kb-swing.mp4", "Full Body"),
-      ex(506, "Burpees", "/videos/fri/burpees.mp4", "Full Body"),
+      ex(501, "Deadlift", "/videos/fri/deadlift.mp4", "Full Body",[],"public/images/fri/Deadlift.jpeg"),
+      ex(502, "Push Ups", "/videos/fri/push-ups.mp4", "Chest",[],"public/images/fri/Push Ups.jpeg"),
+      ex(503, "Pull Ups", "/videos/fri/pull-ups.mp4", "Back",[],"public/images/fri/Pull Ups.jpeg"),
+      ex(504, "Walking Lunges", "/videos/fri/lunges.mp4", "Legs",[],"public/images/fri/Walking Lunges.jpeg"),
+      ex(505, "Kettlebell Swing", "/videos/fri/kb-swing.mp4", "Full Body",[],"public/images/fri/Kettlebell Swing.jpeg"),
+      ex(506, "Burpees", "/videos/fri/burpees.mp4", "Full Body",[],"public/images/fri/Burpees.jpeg"),
     ],
   },
   Sat: {
     focus: "Cardio & Mobility",
     exercises: [
-      ex(601, "Treadmill Run", "/videos/sat/treadmill.mp4", "Cardio"),
-      ex(602, "Rowing Machine", "/videos/sat/rowing.mp4", "Cardio"),
-      ex(603, "Jump Rope", "/videos/sat/jump-rope.mp4", "Cardio"),
-      ex(604, "Mountain Climbers", "/videos/sat/mountain-climbers.mp4", "Core"),
-      ex(605, "Hip Mobility Flow", "/videos/sat/hip-mobility.mp4", "Mobility"),
-      ex(606, "Full Body Stretch", "/videos/sat/stretch.mp4", "Mobility"),
+      ex(601, "Treadmill Run", "/videos/sat/treadmill.mp4", "Cardio",[],"public/images/sat/Treadmill Run.jpeg"),
+      ex(602, "Rowing Machine", "/videos/sat/rowing.mp4", "Cardio",[],"public/images/sat/Rowing Machine.jpeg"),
+      ex(603, "Jump Rope", "/videos/sat/jump-rope.mp4", "Cardio",[],"public/images/sat/Jump Rope.jpeg"),
+      ex(604, "Mountain Climbers", "/videos/sat/mountain-climbers.mp4", "Core",[],"public/images/sat/Mountain Climbers	.jpeg"),
+      ex(605, "Hip Mobility Flow", "/videos/sat/hip-mobility.mp4", "Mobility",[],"public/images/sat/Hip Mobility Flow.jpeg"),
+      ex(606, "Full Body Stretch", "/videos/sat/stretch.mp4", "Mobility",[],"public/images/sat/Full Body Stretch	.jpeg"),
     ],
   },
   Sun: { focus: "Recovery & Rest", exercises: [] },
@@ -991,9 +991,9 @@ function MemberDashboard() {
                           {/* Preview play aagum pothu label and play button hide */}
                           {hoverId !== workout.id && (
                             <>
-                              <span className="demo-label">
+                              {/* <span className="demo-label">
                                 DEMO VIDEO
-                              </span>
+                              </span> */}
 
                               <button
                                 className="play-button"
