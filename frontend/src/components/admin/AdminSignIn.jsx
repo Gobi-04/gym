@@ -11,10 +11,10 @@ import "../../styles/AdminSignIn.css";
 
 function AdminSignIn({ onLoginSuccess }) {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("admin@fitguide.club");
-  const [password, setPassword] = useState("FitGuide@2026");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -33,7 +33,7 @@ function AdminSignIn({ onLoginSuccess }) {
       setIsLoading(false);
       onLoginSuccess();
     } else {
-      setLoginError("Invalid credentials. Please use demo credentials.");
+      setLoginError("Invalid email or password. Please try again.");
       setIsLoading(false);
     }
   };
@@ -68,7 +68,7 @@ function AdminSignIn({ onLoginSuccess }) {
         <div className="admin-signin-card">
           {loginError && <div className="admin-error-box">{loginError}</div>}
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} autoComplete="off">
             <div className="admin-form-group">
               <label>Email Address</label>
               <div className="admin-input-box">
@@ -77,7 +77,8 @@ function AdminSignIn({ onLoginSuccess }) {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@fitguide.club"
+                  placeholder="Enter admin email"
+                  autoComplete="off"
                   required
                 />
               </div>
@@ -92,6 +93,7 @@ function AdminSignIn({ onLoginSuccess }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
+                  autoComplete="new-password"
                   required
                 />
                 <button
@@ -133,15 +135,6 @@ function AdminSignIn({ onLoginSuccess }) {
               {isLoading ? "Signing in..." : "Login to Dashboard"}{" "}
               <FiArrowRight />
             </button>
-
-            <div className="admin-demo-box">
-              <span>
-                Demo Admin: <strong>admin@fitguide.club</strong>
-              </span>
-              <span>
-                <strong>FitGuide@2026</strong>
-              </span>
-            </div>
           </form>
         </div>
       </main>
