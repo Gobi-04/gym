@@ -40,9 +40,8 @@ const getEmbedUrl = (url, { muted = false } = {}) => {
   const yt = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
   if (!yt) return null;
   const id = yt[1];
-  return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0${
-    muted ? `&mute=1&controls=0&loop=1&playlist=${id}` : ""
-  }`;
+  return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0${muted ? `&mute=1&controls=0&loop=1&playlist=${id}` : ""
+    }`;
 };
 
 // Full player: YouTube link in an iframe, anything else (mp4/webm) in a <video> tag.
@@ -105,11 +104,11 @@ const ex = (id, title, videoUrl, muscle, steps = [], image = DEFAULT_IMG) => ({
   steps: steps.length
     ? steps
     : [
-        "Set up with correct posture.",
-        "Perform the movement slowly.",
-        "Control the return.",
-        "Repeat for all reps.",
-      ],
+      "Set up with correct posture.",
+      "Perform the movement slowly.",
+      "Control the return.",
+      "Repeat for all reps.",
+    ],
 });
 
 // 👇 Titles, video paths, muscles ellam unga videos ku match aagura mathiri maathunga
@@ -226,7 +225,7 @@ const days = [
 
 function MemberDashboard() {
   const navigate = useNavigate();
-  const [activeMenu, setActiveMenu] = useState("My Workouts");
+  const [activeMenu, setActiveMenu] = useState("Dashboard");
   const [activeDay, setActiveDay] = useState("Mon");
   const [activeDietDay, setActiveDietDay] = useState("Mon");
   const [selectedWorkout, setSelectedWorkout] = useState(null);
@@ -235,228 +234,154 @@ function MemberDashboard() {
   const [playingId, setPlayingId] = useState(null); // full video playing inside a card
   const [hoverId, setHoverId] = useState(null); // card currently under the mouse (preview)
   const [detailPlaying, setDetailPlaying] = useState(false); // video on detail page
- const [selectedGoal, setSelectedGoal] = useState(() => {
-  const saved = localStorage.getItem("fitguide-goal");
-  if (["bulking", "weightLoss", "strength"].includes(saved)) {
-    return saved;
-  }
-
-  try {
-    const user = JSON.parse(localStorage.getItem("fitguideCurrentUser") || "{}");
-    const raw = user?.fitnessProfile?.goal || user?.goal;
-    if (raw === "muscle-building") return "bulking";
-    if (raw === "fat-loss") return "weightLoss";
-    if (["bulking", "weightLoss", "strength"].includes(raw)) return raw;
-  } catch {
-    // ignore
-  }
-
-  return "bulking";
-});
-
-const [selectedDiet, setSelectedDiet] = useState(() => {
-  const saved = localStorage.getItem("fitguide-diet");
-
-  return ["vegetarian", "non-vegetarian"].includes(saved)
-    ? saved
-    : "vegetarian";
-});
-
-const [workoutTiming, setWorkoutTiming] = useState(() => {
-  return localStorage.getItem("fitguide-workout-timing") || "evening";
-});
-
-const [selectedMealOptions, setSelectedMealOptions] = useState({});
-const [hoveredMealOptions, setHoveredMealOptions] = useState({});
-
-const handleWorkoutTimingChange = (timing) => {
-  setWorkoutTiming(timing);
-  localStorage.setItem("fitguide-workout-timing", timing);
-};
-
-const handleSelectMealOption = (mealKey, optionIndex) => {
-  setSelectedMealOptions((prev) => ({
-    ...prev,
-    [mealKey]: optionIndex,
-  }));
-};
-
-const handleHoverMealOption = (mealKey, optionIndex) => {
-  setHoveredMealOptions((prev) => ({
-    ...prev,
-    [mealKey]: optionIndex,
-  }));
-};
-
-const handleCycleOption = (mealKey, totalOptions) => {
-  setSelectedMealOptions((prev) => {
-    const current = prev[mealKey] || 0;
-    return {
-      ...prev,
-      [mealKey]: (current + 1) % totalOptions,
-    };
-  });
-};
-
-// Weekly Per-Day Water Intake Tracking with week-aware localStorage
-const EMPTY_WEEKLY_WATER = {
-  Mon: 0,
-  Tue: 0,
-  Wed: 0,
-  Thu: 0,
-  Fri: 0,
-  Sat: 0,
-  Sun: 0,
-};
-
-const getLocalDateStr = (date = new Date()) => {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-};
-
-const getWeekStartStr = () => {
-  const now = new Date();
-  const dayOfWeek = now.getDay(); // 0 (Sun) - 6 (Sat)
-  const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-  const monday = new Date(now);
-  monday.setDate(now.getDate() + diffToMon);
-  return getLocalDateStr(monday);
-};
-
-const [waterIntakeByDay, setWaterIntakeByDay] = useState(() => {
-  const currentWeek = getWeekStartStr();
-  try {
-    localStorage.removeItem("fitguide-water-tracker");
-    const savedWeekly = JSON.parse(
-      localStorage.getItem("fitguide-water-daily-v2") || "{}"
-    );
-    if (
-      savedWeekly &&
-      savedWeekly.weekStart === currentWeek &&
-      savedWeekly.days &&
-      typeof savedWeekly.days === "object"
-    ) {
-      return { ...EMPTY_WEEKLY_WATER, ...savedWeekly.days };
+  const [selectedGoal, setSelectedGoal] = useState(() => {
+    const saved = localStorage.getItem("fitguide-goal");
+    if (["bulking", "weightLoss", "strength"].includes(saved)) {
+      return saved;
     }
-  } catch {
-    // fallback
-  }
-  return { ...EMPTY_WEEKLY_WATER };
-});
 
-const defaultWaterTarget =
-  selectedGoal === "bulking"
-    ? 3500
-    : selectedGoal === "strength"
-    ? 4000
-    : 3000;
-
-const buildDefaultTargets = (baseTarget) => ({
-  Mon: baseTarget,
-  Tue: baseTarget,
-  Wed: baseTarget,
-  Thu: baseTarget,
-  Fri: baseTarget,
-  Sat: baseTarget,
-  Sun: baseTarget,
-});
-
-const [waterTargetByDay, setWaterTargetByDay] = useState(() => {
-  try {
-    const savedTargets = JSON.parse(
-      localStorage.getItem("fitguide-water-target-daily") || "{}"
-    );
-    if (savedTargets && typeof savedTargets === "object") {
-      return { ...buildDefaultTargets(defaultWaterTarget), ...savedTargets };
+    try {
+      const user = JSON.parse(localStorage.getItem("fitguideCurrentUser") || "{}");
+      const raw = user?.fitnessProfile?.goal || user?.goal;
+      if (raw === "muscle-building") return "bulking";
+      if (raw === "fat-loss") return "weightLoss";
+      if (["bulking", "weightLoss", "strength"].includes(raw)) return raw;
+    } catch {
+      // ignore
     }
-  } catch {
-    // fallback
-  }
-  return buildDefaultTargets(defaultWaterTarget);
-});
 
-const waterIntake = waterIntakeByDay[activeDietDay] || 0;
-const waterTarget = waterTargetByDay[activeDietDay] || defaultWaterTarget;
-
-const [isEditingTarget, setIsEditingTarget] = useState(false);
-const [customTargetInput, setCustomTargetInput] = useState(waterTarget);
-
-const [isEditingIntake, setIsEditingIntake] = useState(false);
-const [directIntakeInput, setDirectIntakeInput] = useState(waterIntake);
-
-const [customAddInput, setCustomAddInput] = useState("");
-
-const handleSelectDietDay = (day) => {
-  setActiveDietDay(day);
-  setDirectIntakeInput(waterIntakeByDay[day] || 0);
-  setCustomTargetInput(waterTargetByDay[day] || defaultWaterTarget);
-  setCustomAddInput("");
-  setIsEditingIntake(false);
-  setIsEditingTarget(false);
-};
-
-const updateDayWater = (dayKey, computeNext) => {
-  setWaterIntakeByDay((prev) => {
-    const currentVal = prev[dayKey] || 0;
-    const nextVal = Math.max(0, Math.min(computeNext(currentVal), 10000));
-    const nextDays = { ...EMPTY_WEEKLY_WATER, ...prev, [dayKey]: nextVal };
-    localStorage.setItem(
-      "fitguide-water-daily-v2",
-      JSON.stringify({ weekStart: getWeekStartStr(), days: nextDays })
-    );
-    return nextDays;
+    return "bulking";
   });
-};
 
-const handleSaveTarget = (newTarget) => {
-  if (!newTarget || isNaN(newTarget) || newTarget < 500) return;
-  const clamped = Math.min(Math.max(newTarget, 500), 10000);
-  setWaterTargetByDay((prev) => {
-    const nextTargets = {
-      ...buildDefaultTargets(defaultWaterTarget),
+  const [selectedDiet, setSelectedDiet] = useState(() => {
+    const saved = localStorage.getItem("fitguide-diet");
+
+    return ["vegetarian", "non-vegetarian"].includes(saved)
+      ? saved
+      : "vegetarian";
+  });
+
+  const [workoutTiming, setWorkoutTiming] = useState(() => {
+    return localStorage.getItem("fitguide-workout-timing") || "evening";
+  });
+
+  const [selectedMealOptions, setSelectedMealOptions] = useState({});
+
+  const handleWorkoutTimingChange = (timing) => {
+    setWorkoutTiming(timing);
+    localStorage.setItem("fitguide-workout-timing", timing);
+  };
+
+  const handleSelectMealOption = (mealKey, optionIndex) => {
+    setSelectedMealOptions((prev) => ({
       ...prev,
-      [activeDietDay]: clamped,
-    };
-    localStorage.setItem(
-      "fitguide-water-target-daily",
-      JSON.stringify(nextTargets)
-    );
-    return nextTargets;
+      [mealKey]: optionIndex,
+    }));
+  };
+
+  const handleCycleOption = (mealKey, totalOptions) => {
+    setSelectedMealOptions((prev) => {
+      const current = prev[mealKey] || 0;
+      return {
+        ...prev,
+        [mealKey]: (current + 1) % totalOptions,
+      };
+    });
+  };
+
+  // Daily Water Intake Tracking with date-aware localStorage
+  const getTodayDateStr = () => new Date().toISOString().slice(0, 10);
+
+  const [waterIntake, setWaterIntake] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("fitguide-water-tracker") || "{}");
+      if (saved && saved.date === getTodayDateStr() && typeof saved.amount === "number") {
+        return saved.amount;
+      }
+    } catch {
+      // fallback
+    }
+    return 1500;
   });
-  setCustomTargetInput(clamped);
-  setIsEditingTarget(false);
-};
 
-const handleSetExactIntake = (amount) => {
-  if (isNaN(amount) || amount < 0) return;
-  const clamped = Math.min(Math.max(amount, 0), 10000);
-  updateDayWater(activeDietDay, () => clamped);
-  setDirectIntakeInput(clamped);
-  setIsEditingIntake(false);
-};
+  const defaultWaterTarget =
+    selectedGoal === "bulking"
+      ? 3500
+      : selectedGoal === "strength"
+        ? 4000
+        : 3000;
 
-const handleAddCustomAmount = () => {
-  const parsed = parseInt(customAddInput, 10);
-  if (!parsed || isNaN(parsed) || parsed <= 0) return;
-  handleAddWater(parsed);
-  setCustomAddInput("");
-};
+  const [waterTarget, setWaterTarget] = useState(() => {
+    const saved = parseInt(localStorage.getItem("fitguide-water-target"), 10);
+    return saved && !isNaN(saved) && saved >= 500 ? saved : defaultWaterTarget;
+  });
 
-const handleAddWater = (delta) => {
-  updateDayWater(activeDietDay, (curr) => curr + delta);
-};
+  const [isEditingTarget, setIsEditingTarget] = useState(false);
+  const [customTargetInput, setCustomTargetInput] = useState(waterTarget);
 
-const handleSetGlasses = (glassCount) => {
-  updateDayWater(activeDietDay, () => glassCount * 250);
-};
+  const [isEditingIntake, setIsEditingIntake] = useState(false);
+  const [directIntakeInput, setDirectIntakeInput] = useState(1500);
 
-const handleResetWater = () => {
-  updateDayWater(activeDietDay, () => 0);
-};
+  const [customAddInput, setCustomAddInput] = useState("");
 
-const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 100);
+  const handleSaveTarget = (newTarget) => {
+    if (!newTarget || isNaN(newTarget) || newTarget < 500) return;
+    const clamped = Math.min(Math.max(newTarget, 500), 10000);
+    setWaterTarget(clamped);
+    setCustomTargetInput(clamped);
+    localStorage.setItem("fitguide-water-target", clamped);
+    localStorage.setItem("fitguide-water-target-custom", "true");
+    setIsEditingTarget(false);
+  };
+
+  const handleSetExactIntake = (amount) => {
+    if (isNaN(amount) || amount < 0) return;
+    const clamped = Math.min(Math.max(amount, 0), 10000);
+    setWaterIntake(clamped);
+    setDirectIntakeInput(clamped);
+    localStorage.setItem(
+      "fitguide-water-tracker",
+      JSON.stringify({ date: getTodayDateStr(), amount: clamped })
+    );
+    setIsEditingIntake(false);
+  };
+
+  const handleAddCustomAmount = () => {
+    const parsed = parseInt(customAddInput, 10);
+    if (!parsed || isNaN(parsed) || parsed <= 0) return;
+    handleAddWater(parsed);
+    setCustomAddInput("");
+  };
+
+  const handleAddWater = (delta) => {
+    setWaterIntake((prev) => {
+      const nextVal = Math.max(0, Math.min(prev + delta, 10000));
+      localStorage.setItem(
+        "fitguide-water-tracker",
+        JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
+      );
+      return nextVal;
+    });
+  };
+
+  const handleSetGlasses = (glassCount) => {
+    const nextVal = glassCount * 250;
+    setWaterIntake(nextVal);
+    localStorage.setItem(
+      "fitguide-water-tracker",
+      JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
+    );
+  };
+
+  const handleResetWater = () => {
+    setWaterIntake(0);
+    localStorage.setItem(
+      "fitguide-water-tracker",
+      JSON.stringify({ date: getTodayDateStr(), amount: 0 })
+    );
+  };
+
+  const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 100);
 
   // Current logged in user
   const [currentUser, setCurrentUser] = useState(() => {
@@ -487,8 +412,8 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                 fresh.fitnessProfile.goal === "muscle-building"
                   ? "bulking"
                   : fresh.fitnessProfile.goal === "fat-loss"
-                  ? "weightLoss"
-                  : fresh.fitnessProfile.goal;
+                    ? "weightLoss"
+                    : fresh.fitnessProfile.goal;
               if (["bulking", "weightLoss", "strength"].includes(mappedGoal)) {
                 setSelectedGoal(mappedGoal);
                 localStorage.setItem("fitguide-goal", mappedGoal);
@@ -503,7 +428,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
             }
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }
   }, []);
 
@@ -511,7 +436,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
     setSelectedGoal(goalId);
     localStorage.setItem("fitguide-goal", goalId);
     if (currentUser?.id && typeof currentUser.id === "number") {
-      api.updateFitnessProfile(currentUser.id, goalId, selectedDiet).catch(() => {});
+      api.updateFitnessProfile(currentUser.id, goalId, selectedDiet).catch(() => { });
     }
   };
 
@@ -519,7 +444,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
     setSelectedDiet(dietType);
     localStorage.setItem("fitguide-diet", dietType);
     if (currentUser?.id && typeof currentUser.id === "number") {
-      api.updateFitnessProfile(currentUser.id, selectedGoal, dietType).catch(() => {});
+      api.updateFitnessProfile(currentUser.id, selectedGoal, dietType).catch(() => { });
     }
   };
 
@@ -558,10 +483,10 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
   const durationStr = isAnnual
     ? "12 Months"
     : isHalfYearly
-    ? "6 Months"
-    : isQuarterly
-    ? "3 Months"
-    : "1 Month";
+      ? "6 Months"
+      : isQuarterly
+        ? "3 Months"
+        : "1 Month";
   const feeAmount =
     currentUser?.amount ||
     (isAnnual ? 11999 : isHalfYearly ? 6999 : isQuarterly ? 3999 : 1499);
@@ -680,6 +605,42 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
 
   const latestReceipt = paymentHistory[0];
   const [viewReceipt, setViewReceipt] = useState(null);
+
+  // ---------- DASHBOARD OVERVIEW (calorie + BMI calculator) ----------
+  const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const [dashHeight, setDashHeight] = useState(() => localStorage.getItem("fitguide-height") || "170");
+  const [dashWeight, setDashWeight] = useState(() => localStorage.getItem("fitguide-weight") || "70");
+  const [dashDay, setDashDay] = useState(() => SHORT_DAYS[new Date().getDay()]);
+
+  const handleDashHeight = (e) => {
+    setDashHeight(e.target.value);
+    localStorage.setItem("fitguide-height", e.target.value);
+  };
+
+  const handleDashWeight = (e) => {
+    setDashWeight(e.target.value);
+    localStorage.setItem("fitguide-weight", e.target.value);
+  };
+
+  // Estimate: adult aged 25, light activity (Mifflin-St Jeor x 1.375)
+  const dashH = parseFloat(dashHeight);
+  const dashW = parseFloat(dashWeight);
+  const dashValid = dashH >= 50 && dashH <= 272 && dashW >= 10 && dashW <= 500;
+  const dashBmiValue = dashValid ? dashW / Math.pow(dashH / 100, 2) : null;
+  const dashBmi = dashBmiValue ? dashBmiValue.toFixed(1) : null;
+  const dashBmiLabel = !dashBmiValue
+    ? "Enter values"
+    : dashBmiValue < 18.5
+      ? "Underweight"
+      : dashBmiValue < 25
+        ? "Healthy"
+        : dashBmiValue < 30
+          ? "Overweight"
+          : "Obese";
+  const dashCalories = dashValid
+    ? Math.round(((10 * dashW + 6.25 * dashH - 5 * 25 + 5) * 1.375) / 10) * 10
+    : null;
+  const dashFocus = weeklyPlan[dashDay];
 
   const menuItems = [
     { name: "Dashboard", icon: <FiGrid /> },
@@ -1092,99 +1053,162 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
 
           <section className="diet-plan-content">
             <span className="section-label">MEMBER PORTAL</span>
-            
-<div className="diet-plan-header">
-  <div>
-    <h1>MY DIET PLAN</h1>
-  </div>
-</div>
 
-{/* ASSIGNED GOAL SUMMARY (FROM ONBOARDING / LOGIN) */}
-<div className="diet-selection-section">
-  <div className="assigned-goal-card">
-    <div className="assigned-goal-info">
-      <span className="assigned-label">ASSIGNED FITNESS GOAL</span>
-      <h2>
-        {selectedGoal === "bulking"
-          ? "💪 Muscle Building & Hypertrophy"
-          : selectedGoal === "weightLoss"
-          ? "🔥 Fat Loss & Calorie Deficit"
-          : "🏋️ Strength & Peak Performance"}
-      </h2>
-    </div>
-    <button
-      type="button"
-      className="change-goal-link"
-      onClick={() => navigate("/onboarding")}
-    >
-      Change Goal ↗
-    </button>
-  </div>
+            <div className="diet-plan-header">
+              <div>
+                <h1>MY DIET PLAN</h1>
+                <p className="diet-plan-description">
+                  Personalized daily nutrition based on the fitness goal you selected during onboarding.
+                </p>
+              </div>
+            </div>
 
-  {/* FOOD PREFERENCE & WORKOUT TIMING */}
-  <div className="diet-controls-flex">
-    <div className="diet-control-block">
-      <h3>Select Food Preference</h3>
-      <div className="diet-toggle-row">
-        <button
-          type="button"
-          className={
-            selectedDiet === "vegetarian"
-              ? "diet-toggle active"
-              : "diet-toggle"
-          }
-          onClick={() => handleDietChange("vegetarian")}
-        >
-          🌱 Vegetarian
-        </button>
+            {/* ASSIGNED GOAL SUMMARY (FROM ONBOARDING / LOGIN) */}
+            <div className="diet-selection-section">
+              <div className="assigned-goal-card">
+                <div className="assigned-goal-info">
+                  <span className="assigned-label">ASSIGNED FITNESS GOAL</span>
+                  <h2>
+                    {selectedGoal === "bulking"
+                      ? "💪 Muscle Building & Hypertrophy"
+                      : selectedGoal === "weightLoss"
+                        ? "🔥 Fat Loss & Calorie Deficit"
+                        : "🏋️ Strength & Peak Performance"}
+                  </h2>
+                  <p>
+                    {selectedGoal === "bulking"
+                      ? "Your daily meals are calibrated in a clean calorie surplus with high protein to build lean muscle mass."
+                      : selectedGoal === "weightLoss"
+                        ? "Your daily meals are structured in a controlled calorie deficit with high fiber to burn fat and preserve lean muscle."
+                        : "Your daily meals are packed with dense whole foods and clean carbs to maximize compound lift power."}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="change-goal-link"
+                  onClick={() => navigate("/onboarding")}
+                >
+                  Change Goal ↗
+                </button>
+              </div>
 
-        <button
-          type="button"
-          className={
-            selectedDiet === "non-vegetarian"
-              ? "diet-toggle active"
-              : "diet-toggle"
-          }
-          onClick={() => handleDietChange("non-vegetarian")}
-        >
-          🍗 Non-Vegetarian
-        </button>
-      </div>
-    </div>
+              {/* FOOD PREFERENCE & WORKOUT TIMING */}
+              <div className="diet-controls-flex">
+                <div className="diet-control-block">
+                  <h3>Select Food Preference</h3>
+                  <div className="diet-toggle-row">
+                    <button
+                      type="button"
+                      className={
+                        selectedDiet === "vegetarian"
+                          ? "diet-toggle active"
+                          : "diet-toggle"
+                      }
+                      onClick={() => handleDietChange("vegetarian")}
+                    >
+                      🌱 Vegetarian
+                    </button>
 
-    <div className="diet-control-block">
-      <h3>Workout Training Window</h3>
-      <div className="diet-toggle-row diet-toggle-row-inline">
-        <button
-          type="button"
-          className={
-            workoutTiming === "evening"
-              ? "diet-toggle active"
-              : "diet-toggle"
-          }
-          onClick={() => handleWorkoutTimingChange("evening")}
-        >
-          <FiMoon style={{ marginRight: 6 }} /> Evening Workout
-        </button>
+                    <button
+                      type="button"
+                      className={
+                        selectedDiet === "non-vegetarian"
+                          ? "diet-toggle active"
+                          : "diet-toggle"
+                      }
+                      onClick={() => handleDietChange("non-vegetarian")}
+                    >
+                      🍗 Non-Vegetarian
+                    </button>
+                  </div>
+                </div>
 
-        <button
-          type="button"
-          className={
-            workoutTiming === "morning"
-              ? "diet-toggle active"
-              : "diet-toggle"
-          }
-          onClick={() => handleWorkoutTimingChange("morning")}
-        >
-          <FiSun style={{ marginRight: 6 }} /> Morning Workout
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
+                <div className="diet-control-block">
+                  <h3>Workout Training Window</h3>
+                  <div className="diet-toggle-row">
+                    <button
+                      type="button"
+                      className={
+                        workoutTiming === "evening"
+                          ? "diet-toggle active"
+                          : "diet-toggle"
+                      }
+                      onClick={() => handleWorkoutTimingChange("evening")}
+                    >
+                      <FiMoon style={{ marginRight: 6 }} /> Evening Workout (4:30 PM Pre / 7:00 PM Post)
+                    </button>
+
+                    <button
+                      type="button"
+                      className={
+                        workoutTiming === "morning"
+                          ? "diet-toggle active"
+                          : "diet-toggle"
+                      }
+                      onClick={() => handleWorkoutTimingChange("morning")}
+                    >
+                      <FiSun style={{ marginRight: 6 }} /> Morning Workout (6:15 AM Pre / 8:15 AM Post)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
 
 
-            {/* DAILY WATER & HYDRATION TRACKER (ABOVE WEEK PANEL) */}
+            {/* WEEKLY DIET DAYS */}
+            <div className="weekly-schedule">
+              {days.map(([day, label]) => (
+                <button
+                  type="button"
+                  key={day}
+                  className={
+                    activeDietDay === day
+                      ? "day-card active-day"
+                      : "day-card"
+                  }
+                  onClick={() => setActiveDietDay(day)}
+                >
+                  <strong>{day}</strong>
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* SUNDAY RECOVERY NOTE */}
+            {activeDietDay === "Sun" && (
+              <div className="rest-message" style={{ margin: "1rem 0" }}>
+                <FiCoffee />
+                <h2>Sunday: Rest &amp; Nutrition Recovery</h2>
+                <p>
+                  Hydration and cellular recovery day. Drink 3–4 liters of water, maintain steady protein intake, and allow your digestive system and muscles to recharge.
+                </p>
+              </div>
+            )}
+
+            <div className="diet-focus-card">
+              <div className="calendar-icon diet-icon">
+                <FiCoffee />
+              </div>
+
+              <div className="focus-details diet-focus-details">
+                <small>
+                  {activeDietDay.toUpperCase()} SCHEDULE &bull;{" "}
+                  {selectedGoal === "bulking"
+                    ? "BULKING PLAN"
+                    : selectedGoal === "weightLoss"
+                      ? "WEIGHT LOSS PLAN"
+                      : "STRENGTH TRAINING PLAN"}
+                  {" / "}
+                  {currentDietPlan.label.toUpperCase()}
+                </small>
+
+                <h2>{currentDietPlan.focus}</h2>
+              </div>
+
+              <span className="diet-plan-note">{currentDietPlan.description}</span>
+            </div>
+
+            {/* DAILY WATER & HYDRATION TRACKER */}
             <div className="water-tracker-card">
               <div className="water-tracker-top">
                 <div className="water-title-wrap">
@@ -1438,10 +1462,10 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                 {waterPercentage >= 100
                   ? `🏆 ${activeDietDay} hydration goal achieved! Muscle cells are fully saturated for optimal nutrient delivery & recovery.`
                   : waterPercentage >= 65
-                  ? "💪 Great hydration pace! Sustained cellular volume prevents fatigue and optimizes muscle pumps."
-                  : waterPercentage >= 35
-                  ? "⚡ Keep hydrating! Sip water consistently between meals and peri-workout windows."
-                  : `💧 Tip: Log ${activeDietDay}'s water separately — sip at least 500ml before your training session.`}
+                    ? "💪 Great hydration pace! Sustained cellular volume prevents fatigue and optimizes muscle pumps."
+                    : waterPercentage >= 35
+                      ? "⚡ Keep hydrating! Sip water consistently between meals and peri-workout windows."
+                      : "💧 Tip: Drink at least 500ml before your training session to maintain high vascular output."}
               </p>
             </div>
 
@@ -1485,17 +1509,17 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
 
               <div className="focus-details diet-focus-details">
                 <small>
-  {activeDietDay.toUpperCase()} SCHEDULE &bull;{" "}
-  {selectedGoal === "bulking"
-    ? "BULKING PLAN"
-    : selectedGoal === "weightLoss"
-    ? "WEIGHT LOSS PLAN"
-    : "STRENGTH TRAINING PLAN"}
-  {" / "}
-  {currentDietPlan.label.toUpperCase()}
-</small>
+                  {activeDietDay.toUpperCase()} SCHEDULE &bull;{" "}
+                  {selectedGoal === "bulking"
+                    ? "BULKING PLAN"
+                    : selectedGoal === "weightLoss"
+                      ? "WEIGHT LOSS PLAN"
+                      : "STRENGTH TRAINING PLAN"}
+                  {" / "}
+                  {currentDietPlan.label.toUpperCase()}
+                </small>
 
-<h2>{currentDietPlan.focus}</h2>
+                <h2>{currentDietPlan.focus}</h2>
               </div>
 
               <span className="diet-plan-note">{currentDietPlan.description}</span>
@@ -1571,12 +1595,8 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                               <button
                                 key={opt.id || oIdx}
                                 type="button"
-                                className={`option-pill ${
-                                  activeOptIdx === oIdx ? "active" : ""
-                                } ${
-                                  hoveredMealOptions[mealKey] === oIdx ? "hovered-preview" : ""
-                                }`}
-                                onMouseEnter={() => handleHoverMealOption(mealKey, oIdx)}
+                                className={`option-pill ${activeOptIdx === oIdx ? "active" : ""
+                                  }`}
                                 onClick={() => handleSelectMealOption(mealKey, oIdx)}
                               >
                                 <span>{opt.icon}</span> {opt.label}
@@ -1606,8 +1626,8 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                               {meal.mealType === "Breakfast"
                                 ? "High Bioavailability"
                                 : meal.mealType === "Lunch"
-                                ? "Sustained Glycogen"
-                                : "Nocturnal Amino Recovery"}
+                                  ? "Sustained Glycogen"
+                                  : "Nocturnal Amino Recovery"}
                             </span>
                           </div>
                         </div>
@@ -1652,8 +1672,8 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                             {meal.mealType === "Breakfast"
                               ? "Restores overnight glycogen, balances morning cortisol, and primes muscle protein synthesis."
                               : meal.mealType === "Lunch"
-                              ? "Stabilizes blood glucose and powers mid-day physical stamina with dense complex grains and lean proteins."
-                              : "Supplies essential amino acids, zinc, and healthy fats for continuous tissue reconstruction during sleep."}
+                                ? "Stabilizes blood glucose and powers mid-day physical stamina with dense complex grains and lean proteins."
+                                : "Supplies essential amino acids, zinc, and healthy fats for continuous tissue reconstruction during sleep."}
                           </p>
                         </div>
                       )}
@@ -1789,6 +1809,105 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                 ))}
               </div>
             </div>
+          </section>
+
+        ) : activeMenu === "Dashboard" ? (
+
+          /* DASHBOARD OVERVIEW (calorie + BMI calculator, weekly strip) */
+          <section className="dashboard-overview">
+            <h1>Dashboard</h1>
+            <p className="overview-description">
+              Enter your height and weight to see how many calories you need each day.
+            </p>
+
+            <div className="calorie-card">
+              <div className="calorie-inputs">
+                <label className="calorie-field">
+                  <span>Height</span>
+                  <div className="calorie-input-wrap">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="50"
+                      max="272"
+                      value={dashHeight}
+                      onChange={handleDashHeight}
+                      aria-label="Height in centimetres"
+                    />
+                    <em>cm</em>
+                  </div>
+                </label>
+
+                <label className="calorie-field">
+                  <span>Weight</span>
+                  <div className="calorie-input-wrap">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="10"
+                      max="500"
+                      value={dashWeight}
+                      onChange={handleDashWeight}
+                      aria-label="Weight in kilograms"
+                    />
+                    <em>kg</em>
+                  </div>
+                </label>
+              </div>
+
+              <div className="bmi-box">
+                <span>BMI</span>
+                <strong>{dashBmi ?? "--"}</strong>
+                <small>{dashBmiLabel}</small>
+              </div>
+
+              <div className="kcal-box">
+                <span>You need per day</span>
+                <strong>
+                  {dashCalories !== null ? dashCalories.toLocaleString("en-IN") : "--"}
+                  <small> kcal</small>
+                </strong>
+              </div>
+            </div>
+
+            <p className="calorie-note">
+              Estimate to maintain your weight, based on an adult aged 25 with light
+              activity. To lose fat eat about 400 kcal less; to gain muscle eat about
+              300 kcal more.
+            </p>
+
+            <div className="weekly-schedule">
+              {days.map(([day, label]) => (
+                <button
+                  type="button"
+                  key={day}
+                  className={dashDay === day ? "day-card active-day" : "day-card"}
+                  onClick={() => setDashDay(day)}
+                >
+                  <strong>{day}</strong>
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+
+            {dashFocus && (
+              <div className="focus-card overview-focus">
+                <div className="calendar-icon">
+                  <FiCalendar />
+                </div>
+
+                <div className="focus-details">
+                  <small>{dashDay.toUpperCase()} FOCUS</small>
+                  <h2>{dashFocus.focus}</h2>
+                </div>
+
+                <span className="exercise-count">
+                  {dashFocus.exercises.length === 0
+                    ? "Rest Day"
+                    : `${dashFocus.exercises.length} Exercises Assigned`}
+                </span>
+              </div>
+            )}
           </section>
 
         ) : (

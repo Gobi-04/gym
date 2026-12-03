@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -2381,4 +2380,221 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* ===== DASHBOARD OVERVIEW (calorie + BMI calculator) =====
+   New classes only. The weekly day buttons re-use .weekly-schedule /
+   .day-card / .active-day / .focus-card defined above. */
+
+.dashboard-overview {
+  max-width: 976px;
+  padding: 36px 24px 40px;
+  margin: 0;
+}
+
+.dashboard-overview h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.overview-description {
+  color: #8a8a8a;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.calorie-card {
+  display: flex;
+  align-items: stretch;
+  background: #121212;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.calorie-inputs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.calorie-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calorie-field > span {
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.calorie-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #080808;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 0 14px;
+  height: 44px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calorie-input-wrap:focus-within {
+  border-color: #c5ff16;
+  box-shadow: 0 0 0 2px rgba(197, 255, 22, 0.15);
+}
+
+.calorie-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.calorie-input-wrap input::-webkit-outer-spin-button,
+.calorie-input-wrap input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calorie-input-wrap em {
+  font-style: normal;
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.bmi-box {
+  width: 110px;
+  flex-shrink: 0;
+  border-left: 1px solid #292929;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.bmi-box span,
+.bmi-box small {
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.bmi-box strong {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.kcal-box {
+  width: 190px;
+  flex-shrink: 0;
+  background: #c5ff16;
+  color: #080808;
+  padding: 16px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.kcal-box span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kcal-box strong {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.kcal-box strong small {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calorie-note {
+  color: #8a8a8a;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.dashboard-overview .weekly-schedule {
+  margin-bottom: 0;
+  padding: 8px;
+  background: #121212;
+}
+
+.dashboard-overview .day-card {
+  padding: 16px 6px;
+  font-family: inherit;
+}
+
+.dashboard-overview .day-card strong {
+  font-size: 17px;
+}
+
+.dashboard-overview .overview-focus {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 850px) {
+  .calorie-card {
+    flex-wrap: wrap;
+  }
+
+  .calorie-inputs {
+    flex-basis: 100%;
+  }
+
+  .bmi-box {
+    flex: 1;
+    width: auto;
+    border-left: none;
+    border-top: 1px solid #292929;
+  }
+
+  .kcal-box {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-overview {
+    padding: 28px 13px 30px;
+  }
+
+  .dashboard-overview h1 {
+    font-size: 22px;
+  }
+
+  .calorie-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .kcal-box strong {
+    font-size: 26px;
+  }
 }
