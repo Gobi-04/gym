@@ -190,9 +190,7 @@ function Reviews() {
 
       </div>
 
-    </div>
-
-    </section >
+    </section>
   );
 }
 
