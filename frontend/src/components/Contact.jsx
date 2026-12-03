@@ -80,7 +80,7 @@ function Contact() {
           {/* Heading */}
 
           <div className="contact-heading">
-            <p>Contact</p>
+            <p>CONTACT</p>
 
             <h2>
               Our team is ready to assist you on your fitness journey.

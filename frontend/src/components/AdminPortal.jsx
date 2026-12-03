@@ -12,10 +12,12 @@ import { api } from "../services/api";
 import "../styles/AdminPortal.css";
 
 function AdminPortal() {
-  // Authentication State
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return localStorage.getItem("fitguideAdminToken") ? true : false;
-  });
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  
+  useEffect(() => {
+    localStorage.removeItem("fitguideAdminToken");
+  }, []);
 
   // Admin Profile State
   const [adminProfile, setAdminProfile] = useState(() => {

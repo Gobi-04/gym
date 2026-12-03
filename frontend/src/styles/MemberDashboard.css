@@ -2341,7 +2341,6 @@
 }
 /* ===== VIDEO PLAYER & HOVER PREVIEW ===== */
 
-/* Full player (iframe / video) card and detail page rendu layum */
 .exercise-image iframe,
 .exercise-image video,
 .detail-image iframe,
@@ -2360,7 +2359,7 @@
   cursor: pointer;
 }
 
-/* Mouse vachaa vara muted preview */
+
 .exercise-image .hover-preview {
   position: absolute;
   inset: 0;
@@ -2374,7 +2373,6 @@
   transition: opacity 0.2s ease;
 }
 
-/* Video play aagum pothu play button and DEMO VIDEO label hide */
 .exercise-image.is-playing .play-button,
 .exercise-image.is-playing .demo-label {
   opacity: 0;

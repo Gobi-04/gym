@@ -85,115 +85,114 @@ function Reviews() {
 
       <div className="reviews-container">
 
-        <div className="reviews-header-row">
-          <div className="reviews-heading">
-            <p>Public Reviews</p>
+        <div className="reviews-heading">
+          <p>Public Reviews</p>
 
-            <h2>
-              REAL <span>MEMBERS</span> REAL <span>RESULTS</span>
-            </h2>
+          <h2>
+            REAL <span>MEMBERS</span> REAL <span>RESULTS</span>
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          className="add-review-btn"
+          onClick={() => setShowForm((prev) => !prev)}
+        >
+          <span>{showForm ? 'Close' : 'Review'}</span>
+          <span className="review-btn-icon">{showForm ? '✕' : '+'}</span>
+        </button>
+      </div>
+
+      {showForm && (
+        <form className="review-form-card" onSubmit={handleSubmitReview}>
+          <div className="review-form-top">
+            <h3>Share Your Experience</h3>
+            <div className="rating-selector" aria-label="Select star rating">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  className={`star-btn ${star <= rating ? 'active' : ''}`}
+                  onClick={() => setRating(star)}
+                >
+                  ★
+                </button>
+              ))}
+            </div>
           </div>
 
-          <button
-            type="button"
-            className="add-review-btn"
-            onClick={() => setShowForm((prev) => !prev)}
-          >
-            <span>{showForm ? 'Close' : 'Review'}</span>
-            <span className="review-btn-icon">{showForm ? '✕' : '+'}</span>
-          </button>
-        </div>
+          <div className="review-form-fields">
+            <input
+              type="text"
+              placeholder="Your Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+            <textarea
+              rows="3"
+              placeholder="Write your review about trainers, equipment, or results..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              required
+            />
+          </div>
 
-        {showForm && (
-          <form className="review-form-card" onSubmit={handleSubmitReview}>
-            <div className="review-form-top">
-              <h3>Share Your Experience</h3>
-              <div className="rating-selector" aria-label="Select star rating">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    type="button"
-                    className={`star-btn ${star <= rating ? 'active' : ''}`}
-                    onClick={() => setRating(star)}
-                  >
-                    ★
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div className="review-form-actions">
+            <button
+              type="button"
+              className="review-cancel-btn"
+              onClick={() => setShowForm(false)}
+            >
+              Cancel
+            </button>
+            <button type="submit" className="review-submit-btn">
+              Submit Review
+            </button>
+          </div>
+        </form>
+      )}
 
-            <div className="review-form-fields">
-              <input
-                type="text"
-                placeholder="Your Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-              <textarea
-                rows="3"
-                placeholder="Write your review about trainers, equipment, or results..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-              />
-            </div>
+      <div className="reviews-grid">
 
-            <div className="review-form-actions">
-              <button
-                type="button"
-                className="review-cancel-btn"
-                onClick={() => setShowForm(false)}
-              >
-                Cancel
-              </button>
-              <button type="submit" className="review-submit-btn">
-                Submit Review
-              </button>
-            </div>
-          </form>
-        )}
+        {reviews.map((review) => (
 
-        <div className="reviews-grid">
+          <div className="review-card" key={review.id}>
 
-          {reviews.map((review) => (
+            <div className="review-user">
 
-            <div className="review-card" key={review.id}>
+              {review.image ? (
+                <img
+                  src={review.image}
+                  alt={review.name}
+                />
+              ) : (
+                <span className="review-avatar-fallback">
+                  {review.name.charAt(0).toUpperCase()}
+                </span>
+              )}
 
-              <div className="review-user">
-
-                {review.image ? (
-                  <img
-                    src={review.image}
-                    alt={review.name}
-                  />
-                ) : (
-                  <span className="review-avatar-fallback">
-                    {review.name.charAt(0).toUpperCase()}
-                  </span>
-                )}
-
-                <h3>{review.name}</h3>
-
-              </div>
-
-              <div className="review-stars">
-                {'★ '.repeat(review.rating || 5).trim()}
-              </div>
-
-              <p className="review-message">
-                {review.message}
-              </p>
+              <h3>{review.name}</h3>
 
             </div>
 
-          ))}
+            <div className="review-stars">
+              {'★ '.repeat(review.rating || 5).trim()}
+            </div>
 
-        </div>
+            <p className="review-message">
+              {review.message}
+            </p>
+
+          </div>
+
+        ))}
 
       </div>
 
-    </section>
+    </div>
+
+    </section >
   );
 }
 
