@@ -63,7 +63,10 @@ function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/onboarding" element={<FitnessOnboarding />} />
-      <Route path="/dashboard" element={<MemberDashboard />} />
+      <Route path="/dashboard" element={<MemberDashboard initialMenu="Dashboard" />} />
+      <Route path="/workouts" element={<MemberDashboard initialMenu="My Workouts" />} />
+      <Route path="/diet-plan" element={<MemberDashboard initialMenu="My Diet Plan" />} />
+      <Route path="/membership" element={<MemberDashboard initialMenu="Membership & Payments" />} />
       <Route path="/admin" element={<AdminPortal />} />
       <Route path="/admin/login" element={<AdminPortal defaultTab="login" />} />
       <Route path="/admin/dashboard" element={<AdminPortal defaultTab="dashboard" />} />

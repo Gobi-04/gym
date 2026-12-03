@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { api } from "../services/api";
 import { dietPlanData, dailyWorkoutSynergy, getDynamicMealOptions } from "../data/dietData";
 import {
@@ -223,9 +223,37 @@ const days = [
   ["Sun", "Rest"],
 ];
 
-function MemberDashboard() {
+const MENU_PATHS = {
+  Dashboard: "/dashboard",
+  "My Workouts": "/workouts",
+  "My Diet Plan": "/diet-plan",
+  "Membership & Payments": "/membership",
+};
+
+const PATH_TO_MENU = {
+  "/dashboard": "Dashboard",
+  "/workouts": "My Workouts",
+  "/diet-plan": "My Diet Plan",
+  "/membership": "Membership & Payments",
+};
+
+function MemberDashboard({ initialMenu = "Dashboard" }) {
   const navigate = useNavigate();
-  const [activeMenu, setActiveMenu] = useState("Dashboard");
+  const location = useLocation();
+  const [activeMenu, setActiveMenu] = useState(
+    () => PATH_TO_MENU[location.pathname] || initialMenu
+  );
+
+  useEffect(() => {
+    const matched = PATH_TO_MENU[location.pathname];
+    if (matched) {
+      setActiveMenu(matched);
+      setSelectedWorkout(null);
+      setPlayingId(null);
+      setHoverId(null);
+      setDetailPlaying(false);
+    }
+  }, [location.pathname]);
   const [activeDay, setActiveDay] = useState("Mon");
   const [activeDietDay, setActiveDietDay] = useState("Mon");
   const [selectedWorkout, setSelectedWorkout] = useState(null);
@@ -266,6 +294,7 @@ function MemberDashboard() {
   });
 
   const [selectedMealOptions, setSelectedMealOptions] = useState({});
+  const [hoveredMealOptions] = useState({});
 
   const handleWorkoutTimingChange = (timing) => {
     setWorkoutTiming(timing);
@@ -700,6 +729,7 @@ function MemberDashboard() {
               }
               onClick={() => {
                 setActiveMenu(item.name);
+                navigate(MENU_PATHS[item.name] || "/dashboard");
                 setSelectedWorkout(null);
                 setPlayingId(null);
                 setHoverId(null);
@@ -1921,7 +1951,10 @@ function MemberDashboard() {
 
             <button
               className="back-workouts"
-              onClick={() => setActiveMenu("My Workouts")}
+              onClick={() => {
+                setActiveMenu("My Workouts");
+                navigate("/workouts");
+              }}
             >
               Go to My Workouts
             </button>
