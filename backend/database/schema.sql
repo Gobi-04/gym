@@ -152,9 +152,10 @@ INSERT IGNORE INTO `users` (`name`, `email`, `phone`, `password`, `role`) VALUES
 
 -- Default Membership Plans
 INSERT IGNORE INTO `plans` (`name`, `price`, `duration_months`, `description`, `features`) VALUES
-('Monthly - 1 Month',   2499.00,  1,  'Full gym access with personalized diet schedule for 30 days.',    'Full Gym Access, Locker, General Trainer, Diet Plan'),
-('Quarterly - 3 Months',6499.00,  3,  '90-day structured transformation cycle with workout & meal plan.', 'Full Gym Access, Diet Plan, Personal Trainer (2 sessions), Steam Bath'),
-('Annual - 12 Months',  19999.00, 12, 'Complete 12-month performance membership with full portal access.', 'VIP Access, Custom Diet & Workout Plan, Unlimited Trainer, Steam Bath');
+('Monthly - 1 Month',     1499.00,  1,  'Full gym access with personalized diet schedule for 30 days.',    'Full Gym Access, Locker, General Trainer, Diet Plan'),
+('Quarterly - 3 Months',  3999.00,  3,  '90-day structured transformation cycle with workout & meal plan.', 'Full Gym Access, Diet Plan, Personal Trainer (2 sessions), Steam Bath'),
+('Half-Yearly - 6 Months',6999.00,  6,  '180-day guided transformation program with workout & nutrition coaching.', 'Full Gym Access, Custom Diet & Workout Plan, Monthly Check-in, Steam Bath'),
+('Annual - 12 Months',    11999.00, 12, 'Complete 12-month performance membership with full portal access.', 'VIP Access, Custom Diet & Workout Plan, Unlimited Trainer, Steam Bath');
 
 -- Default Workout Categories
 INSERT IGNORE INTO `workout_categories` (`name`) VALUES

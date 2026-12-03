@@ -2591,7 +2591,7 @@
   .calorie-inputs {
     grid-template-columns: 1fr;
   }
-
+/*  */
   .kcal-box strong {
     font-size: 26px;
   }
