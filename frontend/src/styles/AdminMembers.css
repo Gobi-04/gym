@@ -178,6 +178,10 @@
   color: #ef4444;
 }
 
+.member-status-indicator.status-pending {
+  color: #f59e0b;
+}
+
 .member-status-indicator .status-icon {
   font-size: 14px;
 }

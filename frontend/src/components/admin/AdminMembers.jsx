@@ -14,6 +14,7 @@ import {
   FiActivity,
   FiCoffee,
   FiAward,
+  FiClock,
 } from "react-icons/fi";
 import { api } from "../../services/api";
 import "../../styles/AdminMembers.css";
@@ -157,8 +158,14 @@ const formatDate = (value) => {
 const normalizeMember = (m, idx = 0) => {
   const isNumericId = typeof m.id === "number";
   const displayId = m.memberId || (String(m.id || "").startsWith("FG-") ? m.id : `FG-${1040 + (isNumericId ? m.id : idx + 1)}`);
-  const rawStatus = (m.membershipStatus || m.membership_status || m.status || "Active").toLowerCase();
-  const statusLabel = rawStatus === "expired" || rawStatus === "cancelled" ? "Expired" : "Active";
+  const hasMembership = Boolean(m.membershipStatus || m.membership_status || m.membershipPlan || m.plan_name || m.plan);
+  const rawStatus = (m.membershipStatus || m.membership_status || m.status || (hasMembership ? "Active" : "Pending")).toLowerCase();
+  const statusLabel =
+    rawStatus === "pending"
+      ? "Pending"
+      : rawStatus === "expired" || rawStatus === "cancelled"
+        ? "Expired"
+        : "Active";
 
   return {
     id: displayId,
@@ -168,7 +175,7 @@ const normalizeMember = (m, idx = 0) => {
     phone: m.phone || "—",
     fitnessGoal: formatGoal(m.fitnessGoal || m.goal),
     dietaryPreference: formatDiet(m.dietaryPreference || m.diet),
-    membershipPlan: m.membershipPlan || m.plan_name || m.plan || "Monthly - 1 Month",
+    membershipPlan: m.membershipPlan || m.plan_name || m.plan || "Pending Plan Selection",
     membershipStatus: statusLabel,
     expiryDate: formatDate(m.expiryDate || m.end_date),
   };
@@ -437,6 +444,7 @@ function AdminMembers({ members = [] }) {
             onChange={(e) => setSelectedPlan(e.target.value)}
           >
             <option value="All">All Plans</option>
+            <option value="Pending Plan Selection">Pending Plan Selection</option>
             <option value="Monthly - 1 Month">Monthly - 1 Month</option>
             <option value="Quarterly - 3 Months">Quarterly - 3 Months</option>
             <option value="Annual - 12 Months">Annual - 12 Months</option>
@@ -450,6 +458,7 @@ function AdminMembers({ members = [] }) {
             onChange={(e) => setSelectedStatus(e.target.value)}
           >
             <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
             <option value="Active">Active</option>
             <option value="Expired">Expired</option>
           </select>
@@ -479,6 +488,8 @@ function AdminMembers({ members = [] }) {
                 filteredMembers.map((m) => {
                   const isActive =
                     m.membershipStatus?.toLowerCase() === "active";
+                  const isPending =
+                    m.membershipStatus?.toLowerCase() === "pending";
                   return (
                     <tr key={m.id}>
                       <td className="member-id-cell">{m.id}</td>
@@ -493,11 +504,17 @@ function AdminMembers({ members = [] }) {
                       <td className="member-status-cell">
                         <span
                           className={`member-status-indicator ${
-                            isActive ? "status-active" : "status-expired"
+                            isActive
+                              ? "status-active"
+                              : isPending
+                                ? "status-pending"
+                                : "status-expired"
                           }`}
                         >
                           {isActive ? (
                             <FiCheckCircle className="status-icon" />
+                          ) : isPending ? (
+                            <FiClock className="status-icon" />
                           ) : (
                             <FiXCircle className="status-icon" />
                           )}
@@ -546,26 +563,30 @@ function AdminMembers({ members = [] }) {
 
                             {openMenuId === m.id && (
                               <div className="admin-row-dropdown-popover">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    handleToggleStatus(m.id);
-                                    setOpenMenuId(null);
-                                  }}
-                                >
-                                  {m.membershipStatus === "Active"
-                                    ? "Mark Expired"
-                                    : "Mark Active"}
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    handleQuickRenew(m.id);
-                                    setOpenMenuId(null);
-                                  }}
-                                >
-                                  Quick Renew (+30d)
-                                </button>
+                                {!isPending && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        handleToggleStatus(m.id);
+                                        setOpenMenuId(null);
+                                      }}
+                                    >
+                                      {m.membershipStatus === "Active"
+                                        ? "Mark Expired"
+                                        : "Mark Active"}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        handleQuickRenew(m.id);
+                                        setOpenMenuId(null);
+                                      }}
+                                    >
+                                      Quick Renew (+30d)
+                                    </button>
+                                  </>
+                                )}
                                 <button
                                   type="button"
                                   className="popover-danger-btn"
@@ -673,11 +694,15 @@ function AdminMembers({ members = [] }) {
                   className={`member-status-indicator ${
                     viewingMember.membershipStatus === "Active"
                       ? "status-active"
-                      : "status-expired"
+                      : viewingMember.membershipStatus === "Pending"
+                        ? "status-pending"
+                        : "status-expired"
                   }`}
                 >
                   {viewingMember.membershipStatus === "Active" ? (
                     <FiCheckCircle />
+                  ) : viewingMember.membershipStatus === "Pending" ? (
+                    <FiClock />
                   ) : (
                     <FiXCircle />
                   )}
@@ -821,6 +846,7 @@ function AdminMembers({ members = [] }) {
                     <label>Membership Plan</label>
                     <select
                       value={editingMember.membershipPlan}
+                      disabled={editingMember.membershipStatus === "Pending"}
                       onChange={(e) =>
                         setEditingMember({
                           ...editingMember,
@@ -828,6 +854,9 @@ function AdminMembers({ members = [] }) {
                         })
                       }
                     >
+                      {editingMember.membershipStatus === "Pending" && (
+                        <option value="Pending Plan Selection">Pending Plan Selection</option>
+                      )}
                       <option value="Monthly - 1 Month">Monthly - 1 Month</option>
                       <option value="Quarterly - 3 Months">
                         Quarterly - 3 Months
@@ -842,6 +871,7 @@ function AdminMembers({ members = [] }) {
                     <label>Membership Status</label>
                     <select
                       value={editingMember.membershipStatus}
+                      disabled={editingMember.membershipStatus === "Pending"}
                       onChange={(e) =>
                         setEditingMember({
                           ...editingMember,
@@ -849,6 +879,9 @@ function AdminMembers({ members = [] }) {
                         })
                       }
                     >
+                      {editingMember.membershipStatus === "Pending" && (
+                        <option value="Pending">Pending</option>
+                      )}
                       <option value="Active">Active</option>
                       <option value="Expired">Expired</option>
                     </select>
@@ -858,7 +891,8 @@ function AdminMembers({ members = [] }) {
                     <label>Expiry Date</label>
                     <input
                       type="date"
-                      value={editingMember.expiryDate}
+                      value={editingMember.expiryDate === "—" ? "" : editingMember.expiryDate}
+                      disabled={editingMember.membershipStatus === "Pending"}
                       onChange={(e) =>
                         setEditingMember({
                           ...editingMember,

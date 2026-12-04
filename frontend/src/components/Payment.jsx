@@ -47,6 +47,10 @@ function Payment({ initialTab = "signup" }) {
   const [selectedPlan, setSelectedPlan] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("UPI");
   const [paid, setPaid] = useState(false); // True after payment is completed
+  const [registeredUser, setRegisteredUser] = useState(null);
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -103,7 +107,7 @@ function Payment({ initialTab = "signup" }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
@@ -129,59 +133,78 @@ function Payment({ initialTab = "signup" }) {
       return;
     }
 
-    // New user: Proceed to plan selection
     setSignupError("");
-    setCurrentStep(2);
-  };
-
-  // Save user upon completing payment
-  const handlePay = async () => {
-    const email = formData.email.trim().toLowerCase();
-    const users = getUsers();
-
-    // 1. Try saving to MySQL Database via backend
-    let savedUser = null;
+    setIsRegistering(true);
     try {
+      const email = formData.email.trim().toLowerCase();
       const res = await api.register({
         name: formData.name.trim(),
         email,
         phone: formData.phone,
         password: formData.password,
-        plan: chosenPlan?.name || "Monthly Starter",
-        amount: chosenPlan ? parseFloat(chosenPlan.price.replace(/[^\d.]/g, "")) : 1499,
-        paymentMethod: paymentMethod,
       });
-      if (res?.user) {
-        savedUser = res.user;
+      if (!res?.user) {
+        throw new Error("The server did not return the registered member.");
       }
+
+      setRegisteredUser(res.user);
+      setCurrentStep(2);
     } catch (err) {
-      console.warn("Backend API offline, saving to localStorage:", err.message);
+      setSignupError(err.message || "Could not create your account. Please try again.");
+    } finally {
+      setIsRegistering(false);
+    }
+  };
+
+  // Activate the selected plan after the account has been registered.
+  const handlePay = async () => {
+    if (!registeredUser || !chosenPlan) {
+      setPaymentError("Please complete your account and select a membership plan.");
+      return;
     }
 
-    // 2. Local storage fallback
-    const localUserRecord = {
-      id: savedUser?.id || Date.now(),
-      name: formData.name.trim(),
-      email,
-      phone: formData.phone,
-      password: formData.password,
-      plan: chosenPlan?.name || "Monthly Starter",
-      amount: chosenPlan ? parseFloat(chosenPlan.price.replace(/[^\d.]/g, "")) : 1499,
-      paymentMethod: paymentMethod,
-    };
+    const email = formData.email.trim().toLowerCase();
+    const users = getUsers();
+    const planName = `${chosenPlan.name} - ${chosenPlan.duration}`;
+    const amount = parseFloat(chosenPlan.price.replace(/[^\d.]/g, ""));
+    setPaymentError("");
+    setIsProcessingPayment(true);
+    try {
+      await api.activateMembership({
+        userId: registeredUser.id,
+        plan: planName,
+        amount,
+        paymentMethod,
+      });
 
-    if (!users.some((u) => u.email === email || u.phone === formData.phone)) {
-      users.push(localUserRecord);
-      saveUsers(users);
+      const localUserRecord = {
+        ...registeredUser,
+        name: formData.name.trim(),
+        email,
+        phone: formData.phone,
+        password: formData.password,
+        plan: planName,
+        amount,
+        paymentMethod,
+      };
+      const updatedUsers = users.some((u) => u.email === email || u.phone === formData.phone)
+        ? users.map((u) =>
+            u.email === email || u.phone === formData.phone ? localUserRecord : u
+          )
+        : [...users, localUserRecord];
+      try {
+        saveUsers(updatedUsers);
+        localStorage.setItem("fitguideCurrentUser", JSON.stringify(localUserRecord));
+      } catch (err) {
+        console.warn("Membership was activated, but local session data could not be saved:", err.message);
+      }
+      setPaid(true);
+      setCurrentStep(4);
+    } catch (err) {
+      setPaymentError(err.message || "Could not activate the membership. Please try again.");
+    } finally {
+      setIsProcessingPayment(false);
     }
-
-    localStorage.setItem(
-      "fitguideCurrentUser",
-      JSON.stringify(savedUser || localUserRecord)
-    );
-
-    setPaid(true);
-    setCurrentStep(4);
   };
 
   /* ---------- LOGIN ---------- */
@@ -324,7 +347,7 @@ function Payment({ initialTab = "signup" }) {
             <div className="plan-selection">
               <h1 className="gym-heading">JOIN UNISEX GYM</h1>
               <div className="steps plan-steps">
-                <button type="button" className="step" onClick={() => setCurrentStep(1)}>1. Account</button>
+                <button type="button" className="step" disabled={Boolean(registeredUser)} onClick={() => setCurrentStep(1)}>1. Account</button>
                 <button type="button" className="step active">2. Plan</button>
                 <button type="button" className="step" disabled={!selectedPlan} onClick={() => setCurrentStep(3)}>3. Payment</button>
                 <button type="button" className="step" disabled={!paid} onClick={() => setCurrentStep(4)}>4. Done</button>
@@ -348,7 +371,7 @@ function Payment({ initialTab = "signup" }) {
               </div>
 
               <div className="plan-actions">
-                <button type="button" className="plan-back" onClick={() => setCurrentStep(1)}>
+                <button type="button" className="plan-back" disabled={Boolean(registeredUser)} onClick={() => setCurrentStep(1)}>
                   Back
                 </button>
                 <button
@@ -365,7 +388,7 @@ function Payment({ initialTab = "signup" }) {
             <div className="payment-selection">
               <h1 className="gym-heading">JOIN UNISEX GYM</h1>
               <div className="steps plan-steps">
-                <button type="button" className="step" onClick={() => setCurrentStep(1)}>1. Account</button>
+                <button type="button" className="step" disabled={Boolean(registeredUser)} onClick={() => setCurrentStep(1)}>1. Account</button>
                 <button type="button" className="step" onClick={() => setCurrentStep(2)}>2. Plan</button>
                 <button type="button" className="step active">3. Payment</button>
                 <button type="button" className="step" disabled={!paid} onClick={() => setCurrentStep(4)}>4. Done</button>
@@ -398,12 +421,25 @@ function Payment({ initialTab = "signup" }) {
                   Demo only: no real payment is taken and the result below is simulated. In production the payment provider collects payment details and your account activates only after the server verifies it.
                 </p>
 
+                {paymentError && (
+                  <p className="form-warning" role="alert">
+                    {paymentError}
+                  </p>
+                )}
+
                 <div className="payment-actions">
                   <button type="button" className="plan-back" onClick={() => setCurrentStep(2)}>
                     Back
                   </button>
-                  <button type="button" className="demo-pay-button" onClick={handlePay}>
-                    Pay {chosenPlan?.price} with {paymentMethod} (demo)
+                  <button
+                    type="button"
+                    className="demo-pay-button"
+                    onClick={handlePay}
+                    disabled={isProcessingPayment}
+                  >
+                    {isProcessingPayment
+                      ? "Processing..."
+                      : `Pay ${chosenPlan?.price} with ${paymentMethod} (demo)`}
                   </button>
                 </div>
               </div>
@@ -611,14 +647,16 @@ function Payment({ initialTab = "signup" }) {
                     {signupError && (
                       <p className="form-warning" role="alert">
                         {signupError}
-                        <button type="button" onClick={() => switchTab("login")}>
-                          Go to Login
-                        </button>
+                        {signupError.toLowerCase().includes("already registered") && (
+                          <button type="button" onClick={() => switchTab("login")}>
+                            Go to Login
+                          </button>
+                        )}
                       </p>
                     )}
 
-                    <button type="submit" className="continue-btn">
-                      Continue to Package Selection
+                    <button type="submit" className="continue-btn" disabled={isRegistering}>
+                      {isRegistering ? "Creating Account..." : "Continue to Package Selection"}
                       <FiArrowRight />
                     </button>
 

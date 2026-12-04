@@ -77,7 +77,8 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
   const membersList = useMemo(() => {
     const source = liveMembers.length > 0 ? liveMembers : propMembers;
     return source.map((m, idx) => {
-      const rawStatus = (m.membership_status || m.membershipStatus || m.status || "active").toLowerCase();
+      const rawStatus = (m.membership_status || m.membershipStatus || m.status || "pending").toLowerCase();
+      const isActive = rawStatus === "active";
       const isExpired = rawStatus === "expired" || rawStatus === "cancelled";
       const expiryRaw = m.end_date || m.expiryDate || m.expiry_date || null;
       const createdRaw = m.created_at || m.joinDate || m.date || null;
@@ -87,8 +88,9 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
         id: m.id ?? idx + 1,
         memberCode: m.memberId || (String(m.id).startsWith("FG-") ? m.id : `FG-${1040 + numericId}`),
         name: m.name || "Member",
-        plan: m.plan_name || m.membershipPlan || m.plan || "Monthly - 1 Month",
-        status: isExpired ? "Expired" : "Active",
+        plan: m.plan_name || m.membershipPlan || m.plan || "Pending Plan Selection",
+        status: isExpired ? "Expired" : isActive ? "Active" : "Pending",
+        isActive,
         isExpired,
         goal: formatGoal(m.goal || m.fitnessGoal),
         diet: formatDiet(m.diet || m.dietaryPreference),
@@ -129,10 +131,12 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
   // Dynamic Summary Metrics
   const stats = useMemo(() => {
     const totalMembers = membersList.length;
-    const activeCount = membersList.filter((m) => !m.isExpired).length;
+    const activeCount = membersList.filter((m) => m.isActive).length;
     const expiredCount = membersList.filter((m) => m.isExpired).length;
+    const pendingCount = membersList.filter((m) => m.status === "Pending").length;
     const activePercent = totalMembers > 0 ? Math.round((activeCount / totalMembers) * 100) : 0;
-    const expiredPercent = totalMembers > 0 ? 100 - activePercent : 0;
+    const expiredPercent = totalMembers > 0 ? Math.round((expiredCount / totalMembers) * 100) : 0;
+    const pendingPercent = Math.max(0, 100 - activePercent - expiredPercent);
 
     const verifiedPayments = paymentsList.filter((p) => p.isVerified);
     const totalRevenue = verifiedPayments.reduce((sum, p) => sum + p.amount, 0);
@@ -141,8 +145,10 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
       totalMembers,
       activeCount,
       expiredCount,
+      pendingCount,
       activePercent,
       expiredPercent,
+      pendingPercent,
       totalRevenue,
       verifiedCount: verifiedPayments.length,
     };
@@ -334,10 +340,12 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
           <div className="admin-progress-header">
             <span className="active-label">Active ({stats.activeCount})</span>
             <span className="expired-label">Expired ({stats.expiredCount})</span>
+            <span className="pending-label">Pending ({stats.pendingCount})</span>
           </div>
           <div className="admin-dual-progress">
             <div className="bar-active" style={{ width: `${stats.activePercent}%` }} />
             <div className="bar-expired" style={{ width: `${stats.expiredPercent}%` }} />
+            <div className="bar-pending" style={{ width: `${stats.pendingPercent}%` }} />
           </div>
 
           {/* Tier Rows */}
@@ -453,7 +461,7 @@ function AdminOverview({ members: propMembers = [], payments: propPayments = [],
                   </div>
                   <div className="admin-recent-meta">
                     <div className="admin-recent-date">{item.date}</div>
-                    <span className={`admin-recent-badge ${item.status === "Expired" ? "pending" : "active"}`}>
+                    <span className={`admin-recent-badge ${item.status === "Active" ? "active" : "pending"}`}>
                       {item.status}
                     </span>
                   </div>

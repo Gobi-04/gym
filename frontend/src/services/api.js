@@ -17,6 +17,17 @@ export const api = {
     return data;
   },
 
+  async activateMembership(membershipData) {
+    const res = await fetch(`${API_BASE_URL}/auth/membership`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(membershipData),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to activate membership');
+    return data;
+  },
+
   async login(loginIdentifier, password) {
     const res = await fetch(`${API_BASE_URL}/auth/login`, {
       method: 'POST',

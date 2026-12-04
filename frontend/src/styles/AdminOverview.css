@@ -186,6 +186,10 @@
   color: #ef4444;
 }
 
+.admin-progress-header .pending-label {
+  color: #f59e0b;
+}
+
 .admin-dual-progress {
   height: 6px;
   width: 100%;
@@ -203,6 +207,11 @@
 
 .admin-dual-progress .bar-expired {
   background: #ef4444;
+  height: 100%;
+}
+
+.admin-dual-progress .bar-pending {
+  background: #f59e0b;
   height: 100%;
 }
 
