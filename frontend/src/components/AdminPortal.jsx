@@ -11,13 +11,24 @@ import AdminSettings from "./admin/AdminSettings";
 import { api } from "../services/api";
 import "../styles/AdminPortal.css";
 
-function AdminPortal() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+const ADMIN_SECTIONS = [
+  "Dashboard",
+  "Member Management",
+  "Membership & Payments",
+  "Customer Enquiries",
+  "Workout Management",
+  "Diet Plan Management",
+  "Profile & Settings",
+];
 
-  
-  useEffect(() => {
-    localStorage.removeItem("fitguideAdminToken");
-  }, []);
+function AdminPortal() {
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () =>
+      Boolean(
+        localStorage.getItem("fitguideAdminToken") ||
+          sessionStorage.getItem("fitguideAdminToken")
+      )
+  );
 
   // Admin Profile State
   const [adminProfile, setAdminProfile] = useState(() => {
@@ -43,7 +54,16 @@ function AdminPortal() {
   };
 
   // Active Menu: "Dashboard" | "Member Management" | "Membership & Payments" | "Workout Management" | "Diet Plan Management" | "Profile & Settings"
-  const [activeMenu, setActiveMenu] = useState("Dashboard");
+  const [activeMenu, setActiveMenu] = useState(() => {
+    const savedMenu = localStorage.getItem("fitguideAdminActiveMenu");
+    return ADMIN_SECTIONS.includes(savedMenu) ? savedMenu : "Dashboard";
+  });
+
+  const handleSelectMenu = (menu) => {
+    if (!ADMIN_SECTIONS.includes(menu)) return;
+    setActiveMenu(menu);
+    localStorage.setItem("fitguideAdminActiveMenu", menu);
+  };
 
   // Dynamic Members & Payments List
   const [members, setMembers] = useState([]);
@@ -92,6 +112,8 @@ function AdminPortal() {
 
   const handleLogout = () => {
     localStorage.removeItem("fitguideAdminToken");
+    sessionStorage.removeItem("fitguideAdminToken");
+    localStorage.removeItem("fitguideAdminActiveMenu");
     setIsAuthenticated(false);
     setActiveMenu("Dashboard");
   };
@@ -107,7 +129,7 @@ function AdminPortal() {
       {/* 1. LEFT SIDEBAR */}
       <AdminSidebar
         activeMenu={activeMenu}
-        onSelectMenu={(menu) => setActiveMenu(menu)}
+        onSelectMenu={handleSelectMenu}
         onLogout={handleLogout}
       />
 
@@ -136,7 +158,7 @@ function AdminPortal() {
             <AdminOverview
               members={members}
               payments={payments}
-              onNavigateMenu={(menu) => setActiveMenu(menu)}
+              onNavigateMenu={handleSelectMenu}
             />
           )}
 

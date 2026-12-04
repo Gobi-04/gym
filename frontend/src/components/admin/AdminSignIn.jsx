@@ -29,6 +29,10 @@ function AdminSignIn({ onLoginSuccess }) {
     ) {
       if (rememberMe) {
         localStorage.setItem("fitguideAdminToken", "admin-verified-session-token");
+        sessionStorage.removeItem("fitguideAdminToken");
+      } else {
+        sessionStorage.setItem("fitguideAdminToken", "admin-verified-session-token");
+        localStorage.removeItem("fitguideAdminToken");
       }
       setIsLoading(false);
       onLoginSuccess();
