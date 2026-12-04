@@ -14,7 +14,7 @@ function AdminSignIn({ onLoginSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -33,7 +33,7 @@ function AdminSignIn({ onLoginSuccess }) {
       setIsLoading(false);
       onLoginSuccess();
     } else {
-      setLoginError("Invalid credentials. Please use demo credentials.");
+      setLoginError("Invalid email or password. Please try again.");
       setIsLoading(false);
     }
   };
@@ -135,15 +135,6 @@ function AdminSignIn({ onLoginSuccess }) {
               {isLoading ? "Signing in..." : "Login to Dashboard"}{" "}
               <FiArrowRight />
             </button>
-
-            <div className="admin-demo-box">
-              <span>
-                Demo Admin: <strong>admin@fitguide.club</strong>
-              </span>
-              <span>
-                <strong>FitGuide@2026</strong>
-              </span>
-            </div>
           </form>
         </div>
       </main>
