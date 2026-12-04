@@ -294,7 +294,7 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
   });
 
   const [selectedMealOptions, setSelectedMealOptions] = useState({});
-  const [hoveredMealOptions] = useState({});
+  const [hoveredMealOptions, setHoveredMealOptions] = useState({});
 
   const handleWorkoutTimingChange = (timing) => {
     setWorkoutTiming(timing);
@@ -315,6 +315,18 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
         ...prev,
         [mealKey]: (current + 1) % totalOptions,
       };
+    });
+  };
+
+  const handleHoverMealOption = (mealKey, optionIndex) => {
+    setHoveredMealOptions((prev) => {
+      const next = { ...prev };
+      if (optionIndex === undefined) {
+        delete next[mealKey];
+      } else {
+        next[mealKey] = optionIndex;
+      }
+      return next;
     });
   };
 
@@ -1499,62 +1511,6 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
               </p>
             </div>
 
-            {/* WEEKLY DIET DAYS */}
-            <div className="weekly-schedule">
-              {days.map(([day, label]) => (
-                <button
-                  type="button"
-                  key={day}
-                  className={
-                    activeDietDay === day
-                      ? "day-card active-day"
-                      : "day-card"
-                  }
-                  onClick={() => handleSelectDietDay(day)}
-                >
-                  <strong>{day}</strong>
-                  <span>{label}</span>
-                  <small className="day-water-mini">
-                    💧 {((waterIntakeByDay[day] || 0) / 1000).toFixed(2)}L
-                  </small>
-                </button>
-              ))}
-            </div>
-
-            {/* SUNDAY RECOVERY NOTE */}
-            {activeDietDay === "Sun" && (
-              <div className="rest-message" style={{ margin: "1rem 0" }}>
-                <FiCoffee />
-                <h2>Sunday: Rest &amp; Nutrition Recovery</h2>
-                <p>
-                  Hydration and cellular recovery day. Drink 3–4 liters of water, maintain steady protein intake, and allow your digestive system and muscles to recharge.
-                </p>
-              </div>
-            )}
-
-            <div className="diet-focus-card">
-              <div className="calendar-icon diet-icon">
-                <FiCoffee />
-              </div>
-
-              <div className="focus-details diet-focus-details">
-                <small>
-                  {activeDietDay.toUpperCase()} SCHEDULE &bull;{" "}
-                  {selectedGoal === "bulking"
-                    ? "BULKING PLAN"
-                    : selectedGoal === "weightLoss"
-                      ? "WEIGHT LOSS PLAN"
-                      : "STRENGTH TRAINING PLAN"}
-                  {" / "}
-                  {currentDietPlan.label.toUpperCase()}
-                </small>
-
-                <h2>{currentDietPlan.focus}</h2>
-              </div>
-
-              <span className="diet-plan-note">{currentDietPlan.description}</span>
-            </div>
-
             <div className="diet-grid">
               {currentDietPlan.meals.map((meal) => {
                 const isWorkoutMeal =
@@ -1627,6 +1583,7 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
                                 type="button"
                                 className={`option-pill ${activeOptIdx === oIdx ? "active" : ""
                                   }`}
+                                onMouseEnter={() => handleHoverMealOption(mealKey, oIdx)}
                                 onClick={() => handleSelectMealOption(mealKey, oIdx)}
                               >
                                 <span>{opt.icon}</span> {opt.label}
