@@ -386,7 +386,10 @@ const initialMeals = {
 ───────────────────────────────────────────── */
 
 function EditMealModal({ meal, onSave, onClose }) {
-  const [form, setForm] = useState({ ...meal });
+  const [form, setForm] = useState({
+  ...meal,
+  time: formatMealTime(meal.time),
+});
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -419,6 +422,8 @@ function EditMealModal({ meal, onSave, onClose }) {
     reader.readAsDataURL(file);
   };
 
+
+
   return (
     <div className="adiet-modal-backdrop" onClick={onClose}>
       <div
@@ -444,12 +449,36 @@ function EditMealModal({ meal, onSave, onClose }) {
             onChange={handleChange}
           />
 
-          <label>Time</label>
-          <input
-            name="time"
-            value={form.time || ""}
-            onChange={handleChange}
-          />
+      <label>Time</label>
+<select
+  name="time"
+  value={form.time || ""}
+  onChange={handleChange}
+>
+  <option value="">Select Time</option>
+  {[
+    "06:00 AM", "06:30 AM",
+    "07:00 AM", "07:30 AM",
+    "08:00 AM", "08:30 AM",
+    "09:00 AM", "09:30 AM",
+    "10:00 AM", "10:30 AM",
+    "11:00 AM", "11:30 AM",
+    "12:00 PM", "12:30 PM",
+    "01:00 PM", "01:30 PM",
+    "02:00 PM", "02:30 PM",
+    "03:00 PM", "03:30 PM",
+    "04:00 PM", "04:30 PM",
+    "05:00 PM", "05:30 PM",
+    "06:00 PM", "06:30 PM",
+    "07:00 PM", "07:30 PM",
+    "08:00 PM", "08:30 PM",
+    "09:00 PM"
+  ].map((time) => (
+    <option key={time} value={time}>
+      {time}
+    </option>
+  ))}
+</select>
 
           <label>Protein</label>
           <input
@@ -543,33 +572,272 @@ function EditMealModal({ meal, onSave, onClose }) {
 
 
 
-function AddMealModal({ onSave, onClose }) {
+// function AddMealModal({ onSave, onClose }) {
+//   const [form, setForm] = useState({
+//     type: "Breakfast",
+//     time: "",
+//     protein: "",
+//     name: "",
+//     portion: "",
+//     image: "",
+//   });
+
+//   const handleChange = (e) => {
+//     setForm({ ...form, [e.target.name]: e.target.value });
+//   };
+
+//   // Image upload function
+//   const handleImageUpload = (e) => {
+//     const file = e.target.files[0];
+
+//     if (!file) return;
+
+//     if (!file.type.startsWith("image/")) {
+//       alert("Please select a valid image");
+//       return;
+//     }
+
+//     if (file.size > 2 * 1024 * 1024) {
+//       alert("Image size should be below 2MB");
+//       return;
+//     }
+
+//     const reader = new FileReader();
+
+//     reader.onloadend = () => {
+//       setForm((prev) => ({
+//         ...prev,
+//         image: reader.result,
+//       }));
+//     };
+
+//     reader.readAsDataURL(file);
+//   };
+
+//   return (
+//     <div className="adiet-modal-backdrop" onClick={onClose}>
+//       <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
+//         <div className="adiet-modal-header">
+//           <h3>Add New Meal</h3>
+//           <button className="adiet-modal-close" onClick={onClose}>
+//             <FiX />
+//           </button>
+//         </div>
+
+//         <div className="adiet-modal-body">
+//           <label>Meal Type</label>
+//           <select name="type" value={form.type} onChange={handleChange}>
+//             {MEAL_TYPES.map((t) => (
+//               <option key={t}>{t}</option>
+//             ))}
+//           </select>
+
+//           <label>Meal Name</label>
+//           <input
+//             name="name"
+//             value={form.name}
+//             onChange={handleChange}
+//             placeholder="e.g. Chicken Rice Bowl"
+//           />
+
+//           <label>Time</label>
+//           <input
+//             name="time"
+//             value={form.time}
+//             onChange={handleChange}
+//             placeholder="08:00 AM"
+//           />
+
+//           <label>Protein</label>
+//           <input
+//             name="protein"
+//             value={form.protein}
+//             onChange={handleChange}
+//             placeholder="28g Protein"
+//           />
+
+//           <label>Portion / Description</label>
+//           <textarea
+//             name="portion"
+//             value={form.portion}
+//             onChange={handleChange}
+//             rows={3}
+//           />
+
+//           <label>Upload Meal Image</label>
+//           <input
+//             type="file"
+//             accept="image/*"
+//             onChange={handleImageUpload}
+//           />
+
+//           {form.image && (
+//             <img
+//               src={form.image}
+//               alt="Meal Preview"
+//               className="adiet-img-preview"
+//             />
+//           )}
+//         </div>
+
+//         <div className="adiet-modal-footer">
+//           <button className="adiet-btn-cancel" onClick={onClose}>
+//             <FiX /> Cancel
+//           </button>
+
+//           <button
+//             className="adiet-btn-save"
+//             onClick={() => onSave(form)}
+//           >
+//             <FiCheck /> Add Meal
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }
+
+
+
+
+
+
+
+const FOOD_NUTRITION = {
+  // NON-VEGETARIAN
+  "Egg White Spinach Omelette": { calories: 220, protein: 28, carbs: 15, fats: 7 },
+  "Grilled Chicken Rice Bowl": { calories: 450, protein: 42, carbs: 48, fats: 8 },
+  "Baked Fish with Broccoli": { calories: 320, protein: 35, carbs: 25, fats: 10 },
+  "Scrambled Eggs with Toast": { calories: 350, protein: 24, carbs: 30, fats: 16 },
+  "Chicken Salad Bowl": { calories: 300, protein: 38, carbs: 18, fats: 9 },
+  "Chicken Vegetable Soup": { calories: 280, protein: 32, carbs: 25, fats: 7 },
+  "Boiled Eggs and Oats": { calories: 380, protein: 25, carbs: 35, fats: 15 },
+  "Grilled Fish with Rice": { calories: 420, protein: 40, carbs: 45, fats: 9 },
+  "Chicken Stir Fry": { calories: 280, protein: 30, carbs: 15, fats: 10 },
+  "Chicken Omelette": { calories: 320, protein: 26, carbs: 8, fats: 18 },
+  "Chicken Brown Rice Bowl": { calories: 450, protein: 40, carbs: 48, fats: 9 },
+  "Fish Curry with Roti": { calories: 430, protein: 32, carbs: 42, fats: 15 },
+  "Egg and Vegetable Sandwich": { calories: 330, protein: 24, carbs: 35, fats: 11 },
+  "Grilled Chicken Quinoa Bowl": { calories: 440, protein: 42, carbs: 40, fats: 10 },
+  "Chicken Soup with Salad": { calories: 280, protein: 30, carbs: 18, fats: 9 },
+  "Boiled Eggs with Oats": { calories: 380, protein: 25, carbs: 35, fats: 15 },
+  "Fish Rice Bowl": { calories: 420, protein: 40, carbs: 45, fats: 9 },
+  "Grilled Chicken Salad": { calories: 330, protein: 32, carbs: 15, fats: 14 },
+  "Chicken Egg Sandwich": { calories: 390, protein: 26, carbs: 35, fats: 15 },
+  "Homemade Chicken Rice": { calories: 450, protein: 40, carbs: 48, fats: 9 },
+  "Steamed Fish and Vegetables": { calories: 280, protein: 30, carbs: 15, fats: 10 },
+
+  // VEGETARIAN
+  "Paneer Bhurji with Roti": { calories: 450, protein: 22, carbs: 40, fats: 20 },
+  "Soya Chunks Rice Bowl": { calories: 400, protein: 28, carbs: 55, fats: 8 },
+  "Tofu Vegetable Stir Fry": { calories: 280, protein: 20, carbs: 18, fats: 14 },
+  "Greek Yogurt Oats Bowl": { calories: 320, protein: 20, carbs: 42, fats: 8 },
+  "Paneer Brown Rice Bowl": { calories: 430, protein: 28, carbs: 45, fats: 16 },
+  "Dal with Whole Wheat Roti": { calories: 350, protein: 22, carbs: 55, fats: 7 },
+  "Moong Dal Chilla": { calories: 300, protein: 22, carbs: 35, fats: 8 },
+  "Chickpea Salad Bowl": { calories: 320, protein: 25, carbs: 45, fats: 6 },
+  "Tofu Brown Rice Bowl": { calories: 400, protein: 20, carbs: 48, fats: 12 },
+  "Paneer Sandwich": { calories: 380, protein: 20, carbs: 35, fats: 16 },
+  "Soya Vegetable Pulao": { calories: 400, protein: 28, carbs: 55, fats: 8 },
+  "Palak Paneer with Roti": { calories: 420, protein: 22, carbs: 38, fats: 18 },
+  "Oats and Greek Yogurt": { calories: 330, protein: 20, carbs: 40, fats: 10 },
+  "Rajma Brown Rice Bowl": { calories: 420, protein: 26, carbs: 65, fats: 7 },
+  "Paneer Vegetable Stir Fry": { calories: 350, protein: 22, carbs: 15, fats: 22 },
+  "Besan Chilla with Curd": { calories: 320, protein: 22, carbs: 35, fats: 10 },
+  "Soya Chunk Curry with Roti": { calories: 420, protein: 28, carbs: 50, fats: 10 },
+  "Tofu Vegetable Soup": { calories: 250, protein: 20, carbs: 18, fats: 10 },
+  "Paneer Oats Bowl": { calories: 380, protein: 22, carbs: 35, fats: 16 },
+  "Chickpea Brown Rice Bowl": { calories: 420, protein: 26, carbs: 65, fats: 7 },
+  "Dal Paneer with Roti": { calories: 430, protein: 22, carbs: 48, fats: 16 },
+};
+
+
+
+const formatMealTime = (time) => {
+  if (!time) return "";
+
+  if (/\b(AM|PM)\b/i.test(time)) {
+    return time.toUpperCase();
+  }
+
+  const [hours, minutes] = time.split(":");
+  const hour = Number(hours);
+
+  if (!Number.isFinite(hour) || !minutes) return time;
+
+  const period = hour >= 12 ? "PM" : "AM";
+  const displayHour = hour % 12 || 12;
+
+  return `${String(displayHour).padStart(2, "0")}:${minutes} ${period}`;
+};
+
+
+
+
+
+
+function AddMealModal({
+  onSave,
+  onClose,
+  mealsData,
+  initialGoal,
+  initialDiet,
+  initialDay,
+}) {
   const [form, setForm] = useState({
+    goal: initialGoal || "Fat Loss",
+    diet: initialDiet || "Non-Vegetarian",
+    day: initialDay || "Mon",
     type: "Breakfast",
+    name: "",
     time: "",
     protein: "",
-    name: "",
     portion: "",
     image: "",
   });
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "name" ? {} : {}),
+    }));
   };
 
-  // Image upload function
+  const availableFoods = [
+    ...new Set(
+      Object.values(mealsData?.[form.goal]?.[form.diet] || {})
+        .flat()
+        .filter((meal) => meal.type === form.type)
+        .map((meal) => meal.name)
+    ),
+  ];
+
+  const selectedMeal = Object.values(
+    mealsData?.[form.goal]?.[form.diet] || {}
+  )
+    .flat()
+    .find(
+      (meal) =>
+        meal.name === form.name && meal.type === form.type
+    );
+
+  const nutrition = FOOD_NUTRITION[form.name];
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select a valid image");
+      alert("Please upload an image file");
       return;
     }
 
     if (file.size > 2 * 1024 * 1024) {
-      alert("Image size should be below 2MB");
+      alert("Image size should be less than 2MB");
       return;
     }
 
@@ -585,54 +853,126 @@ function AddMealModal({ onSave, onClose }) {
     reader.readAsDataURL(file);
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!form.name) {
+      alert("Please select a food");
+      return;
+    }
+
+    onSave({
+      ...form,
+      protein: selectedMeal?.protein || "",
+      portion: form.portion || selectedMeal?.portion || "",
+      time: form.time || selectedMeal?.time || "",
+      image: form.image || selectedMeal?.image || "",
+      calories: nutrition?.calories || 0,
+      proteinGrams: nutrition?.protein || 0,
+      carbs: nutrition?.carbs || 0,
+      fats: nutrition?.fats || 0,
+    });
+  };
+
   return (
     <div className="adiet-modal-backdrop" onClick={onClose}>
-      <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="adiet-modal-header">
-          <h3>Add New Meal</h3>
-          <button className="adiet-modal-close" onClick={onClose}>
-            <FiX />
-          </button>
-        </div>
+  <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="adiet-modal-header">
+      <h3>Add New Meal</h3>
+      <button
+        type="button"
+        className="adiet-modal-close"
+        onClick={onClose}
+      >
+        <FiX />
+      </button>
+    </div>
+        <form onSubmit={handleSubmit}>
+           <div className="adiet-modal-body">
 
-        <div className="adiet-modal-body">
-          <label>Meal Type</label>
-          <select name="type" value={form.type} onChange={handleChange}>
-            {MEAL_TYPES.map((t) => (
-              <option key={t}>{t}</option>
+          <label>Fitness Goal</label>
+          <select name="goal" value={form.goal} onChange={handleChange}>
+            {FITNESS_GOALS.map((goal) => (
+              <option key={goal} value={goal}>{goal}</option>
             ))}
           </select>
 
-          <label>Meal Name</label>
-          <input
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="e.g. Chicken Rice Bowl"
-          />
+          <label>Diet Type</label>
+          <select name="diet" value={form.diet} onChange={handleChange}>
+            {DIET_TYPES.map((diet) => (
+              <option key={diet} value={diet}>{diet}</option>
+            ))}
+          </select>
 
-          <label>Time</label>
-          <input
-            name="time"
-            value={form.time}
-            onChange={handleChange}
-            placeholder="08:00 AM"
-          />
+          <label>Day</label>
+          <select name="day" value={form.day} onChange={handleChange}>
+            {DAYS.map((day) => (
+              <option key={day} value={day}>{day}</option>
+            ))}
+          </select>
 
-          <label>Protein</label>
-          <input
-            name="protein"
-            value={form.protein}
-            onChange={handleChange}
-            placeholder="28g Protein"
-          />
+          <label>Meal Type</label>
+          <select name="type" value={form.type} onChange={handleChange}>
+            {MEAL_TYPES.map((type) => (
+              <option key={type} value={type}>{type}</option>
+            ))}
+          </select>
+
+          <label>Select Food</label>
+          <select name="name" value={form.name} onChange={handleChange}>
+            <option value="">Select Food</option>
+            {availableFoods.map((food) => (
+              <option key={food} value={food}>{food}</option>
+            ))}
+          </select>
+
+          {form.name && (
+            <>
+              <h4 className="adiet-nutrition-title">
+                Nutrition Information
+              </h4>
+
+              <div className="adiet-nutrition-grid">
+                <div className="adiet-nutrition-card">
+                  <span>Calories</span>
+                  <strong>{nutrition ? `${nutrition.calories} kcal` : "Not available"}</strong>
+                </div>
+
+                <div className="adiet-nutrition-card">
+                  <span>Protein</span>
+                  <strong>{nutrition ? `${nutrition.protein}g` : "Not available"}</strong>
+                </div>
+
+                <div className="adiet-nutrition-card">
+                  <span>Carbs</span>
+                  <strong>{nutrition ? `${nutrition.carbs}g` : "Not available"}</strong>
+                </div>
+
+                <div className="adiet-nutrition-card">
+                  <span>Fats</span>
+                  <strong>{nutrition ? `${nutrition.fats}g` : "Not available"}</strong>
+                </div>
+              </div>
+            </>
+          )}
+
+          
+<label>Meal Time</label>
+<input
+  type="text"
+  name="time"
+  value={form.time}
+  onChange={handleChange}
+  placeholder="08:00 AM"
+/>
+
 
           <label>Portion / Description</label>
           <textarea
             name="portion"
             value={form.portion}
             onChange={handleChange}
-            rows={3}
+            placeholder="Enter portion details"
           />
 
           <label>Upload Meal Image</label>
@@ -645,28 +985,35 @@ function AddMealModal({ onSave, onClose }) {
           {form.image && (
             <img
               src={form.image}
-              alt="Meal Preview"
-              className="adiet-img-preview"
+              alt="Meal preview"
+              style={{
+                width: "100px",
+                height: "100px",
+                objectFit: "cover",
+                marginTop: "10px",
+                borderRadius: "8px",
+              }}
             />
           )}
-        </div>
 
-        <div className="adiet-modal-footer">
-          <button className="adiet-btn-cancel" onClick={onClose}>
-            <FiX /> Cancel
-          </button>
-
-          <button
-            className="adiet-btn-save"
-            onClick={() => onSave(form)}
-          >
-            <FiCheck /> Add Meal
-          </button>
-        </div>
+          <div className="adiet-modal-actions">
+            <button type="button" onClick={onClose}>Cancel</button>
+            <button type="submit">Add Meal</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
+  
   );
 }
+
+
+
+
+
+
+
 
 
 
@@ -750,6 +1097,10 @@ export default function AdminDiet() {
   const [editingMeal, setEditingMeal] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [savedMsg, setSavedMsg]       = useState("");
+    console.log(
+    "Meal Time:",
+    meals["Fat Loss"]["Non-Vegetarian"]["Mon"][0].time
+  );
 
   /* helpers */
   const currentMeals = () => {
@@ -782,22 +1133,60 @@ export default function AdminDiet() {
   };
 
   /* add meal */
-  const handleAddSave = (form) => {
-    const newMeal = {
-      ...form,
-      id: `custom-${Date.now()}`,
-    };
-    setMeals((prev) => {
-      const copy = JSON.parse(JSON.stringify(prev));
-      if (!copy[activeGoal]) copy[activeGoal] = {};
-      if (!copy[activeGoal][activeDiet]) copy[activeGoal][activeDiet] = {};
-      if (!copy[activeGoal][activeDiet][activeDay]) copy[activeGoal][activeDiet][activeDay] = [];
-      copy[activeGoal][activeDiet][activeDay].push(newMeal);
-      return copy;
-    });
-    setShowAddModal(false);
-    showSaved("New meal added!");
+  // const handleAddSave = (form) => {
+  //   const newMeal = {
+  //     ...form,
+  //     id: `custom-${Date.now()}`,
+  //   };
+  //   setMeals((prev) => {
+  //     const copy = JSON.parse(JSON.stringify(prev));
+  //     if (!copy[activeGoal]) copy[activeGoal] = {};
+  //     if (!copy[activeGoal][activeDiet]) copy[activeGoal][activeDiet] = {};
+  //     if (!copy[activeGoal][activeDiet][activeDay]) copy[activeGoal][activeDiet][activeDay] = [];
+  //     copy[activeGoal][activeDiet][activeDay].push(newMeal);
+  //     return copy;
+  //   });
+  //   setShowAddModal(false);
+  //   showSaved("New meal added!");
+  // };
+
+
+
+
+const handleAddSave = (form) => {
+  const { goal, diet, day, ...mealData } = form;
+
+  const newMeal = {
+    ...mealData,
+    id: `custom-${Date.now()}`,
   };
+
+  setMeals((prev) => {
+    const copy = { ...prev };
+
+    copy[goal] = {
+      ...copy[goal],
+      [diet]: {
+        ...copy[goal]?.[diet],
+        [day]: [
+          ...(copy[goal]?.[diet]?.[day] || []),
+          newMeal,
+        ],
+      },
+    };
+
+    return copy;
+  });
+
+  setShowAddModal(false);
+  showSaved("New meal added!");
+};
+
+
+
+
+
+
 
   /* delete meal */
   const handleDelete = (id) => {
@@ -956,17 +1345,28 @@ export default function AdminDiet() {
                 {meal.image && (
                   <img src={meal.image} alt={meal.name} className="adiet-meal-img" />
                 )}
-                <div className="adiet-meal-info">
-                  <div className="adiet-meal-meta">
-                    <span className="adiet-meal-time">{meal.time}</span>
-                    <span className="adiet-protein-badge">{meal.protein}</span>
-                  </div>
-                  <h3 className="adiet-meal-name">{meal.name}</h3>
-                  <p className="adiet-meal-portion">{meal.portion}</p>
-                </div>
-              </div>
+               
+<div className="adiet-meal-info">
+  <div className="adiet-meal-meta">
+   <span className="adiet-meal-time">
+  {formatMealTime(meal.time)}
+</span>
+    <span className="adiet-protein-badge">
+      {FOOD_NUTRITION[meal.name]?.protein ?? "--"}g Protein
+    </span>
+  </div>
 
-            </div>
+  <h3 className="adiet-meal-name">{meal.name}</h3>
+  <p className="adiet-meal-portion">{meal.portion}</p>
+
+  <div className="adiet-nutrition-info">
+    <span>{FOOD_NUTRITION[meal.name]?.calories ?? "--"} kcal</span>
+    <span>{FOOD_NUTRITION[meal.name]?.carbs ?? "--"}g Carbs</span>
+    <span>{FOOD_NUTRITION[meal.name]?.fats ?? "--"}g Fats</span>
+  </div>
+</div>
+</div>
+</div>
           ))}
 
           {/* Add Meal Card */}
@@ -975,6 +1375,8 @@ export default function AdminDiet() {
             <span>Add Meal</span>
           </div>
         </div>
+        
+        
       )}
 
       {/* ── MODALS ── */}
@@ -985,12 +1387,16 @@ export default function AdminDiet() {
           onClose={() => setEditingMeal(null)}
         />
       )}
-      {showAddModal && (
-        <AddMealModal
-          onSave={handleAddSave}
-          onClose={() => setShowAddModal(false)}
-        />
-      )}
+     {showAddModal && (
+  <AddMealModal
+    onSave={handleAddSave}
+    onClose={() => setShowAddModal(false)}
+    mealsData={meals}
+    initialGoal={activeGoal}
+    initialDiet={activeDiet}
+    initialDay={activeDay}
+  />
+)}
 
     </div>
   );
