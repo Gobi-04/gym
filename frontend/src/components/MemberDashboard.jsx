@@ -1441,7 +1441,7 @@ const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 
                   ? "💪 Great hydration pace! Sustained cellular volume prevents fatigue and optimizes muscle pumps."
                   : waterPercentage >= 35
                   ? "⚡ Keep hydrating! Sip water consistently between meals and peri-workout windows."
-                  : `💧 Tip: Log ${activeDietDay}'s water separately — sip at least 500ml before your training session.`}
+                  : `💧 Tip: ${activeDietDay}'s u drank little — sip at least 500ml before your training session.`}
               </p>
             </div>
 
