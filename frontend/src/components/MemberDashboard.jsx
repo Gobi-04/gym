@@ -330,20 +330,48 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
     });
   };
 
-  // Daily Water Intake Tracking with date-aware localStorage
-  const getTodayDateStr = () => new Date().toISOString().slice(0, 10);
-
-  const [waterIntake, setWaterIntake] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("fitguide-water-tracker") || "{}");
-      if (saved && saved.date === getTodayDateStr() && typeof saved.amount === "number") {
-        return saved.amount;
-      }
-    } catch {
-      // fallback
-    }
-    return 1500;
+  // Keep each weekday's intake under its calendar date for the current week.
+  const [dietDayDates] = useState(() => {
+    const monday = new Date();
+    monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+    const dates = {};
+    days.forEach(([day], index) => {
+      const date = new Date(monday);
+      date.setDate(monday.getDate() + index);
+      dates[day] = [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0"),
+      ].join("-");
+    });
+    return dates;
   });
+
+  const waterStorageKey = "fitguide-water-tracker-by-date";
+  const [waterIntakes, setWaterIntakes] = useState(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(waterStorageKey) || "{}");
+      const saved =
+        parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      const today = dietDayDates[days[(new Date().getDay() + 6) % 7][0]];
+      const legacy = JSON.parse(localStorage.getItem("fitguide-water-tracker") || "{}");
+
+      if (
+        !Object.prototype.hasOwnProperty.call(saved, today) &&
+        legacy.date === today &&
+        typeof legacy.amount === "number"
+      ) {
+        const migrated = { ...saved, [today]: legacy.amount };
+        localStorage.setItem(waterStorageKey, JSON.stringify(migrated));
+        return migrated;
+      }
+      return saved;
+    } catch {
+      return {};
+    }
+  });
+  const waterDate = dietDayDates[activeDietDay];
+  const waterIntake = waterIntakes[waterDate] || 0;
 
   const defaultWaterTarget =
     selectedGoal === "bulking"
@@ -361,7 +389,7 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
   const [customTargetInput, setCustomTargetInput] = useState(waterTarget);
 
   const [isEditingIntake, setIsEditingIntake] = useState(false);
-  const [directIntakeInput, setDirectIntakeInput] = useState(1500);
+  const [directIntakeInput, setDirectIntakeInput] = useState(0);
 
   const [customAddInput, setCustomAddInput] = useState("");
 
@@ -378,12 +406,12 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
   const handleSetExactIntake = (amount) => {
     if (isNaN(amount) || amount < 0) return;
     const clamped = Math.min(Math.max(amount, 0), 10000);
-    setWaterIntake(clamped);
+    setWaterIntakes((prev) => {
+      const next = { ...prev, [waterDate]: clamped };
+      localStorage.setItem(waterStorageKey, JSON.stringify(next));
+      return next;
+    });
     setDirectIntakeInput(clamped);
-    localStorage.setItem(
-      "fitguide-water-tracker",
-      JSON.stringify({ date: getTodayDateStr(), amount: clamped })
-    );
     setIsEditingIntake(false);
   };
 
@@ -395,31 +423,31 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
   };
 
   const handleAddWater = (delta) => {
-    setWaterIntake((prev) => {
-      const nextVal = Math.max(0, Math.min(prev + delta, 10000));
-      localStorage.setItem(
-        "fitguide-water-tracker",
-        JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
-      );
-      return nextVal;
+    setWaterIntakes((prev) => {
+      const next = {
+        ...prev,
+        [waterDate]: Math.max(0, Math.min((prev[waterDate] || 0) + delta, 10000)),
+      };
+      localStorage.setItem(waterStorageKey, JSON.stringify(next));
+      return next;
     });
   };
 
   const handleSetGlasses = (glassCount) => {
     const nextVal = glassCount * 250;
-    setWaterIntake(nextVal);
-    localStorage.setItem(
-      "fitguide-water-tracker",
-      JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
-    );
+    setWaterIntakes((prev) => {
+      const next = { ...prev, [waterDate]: nextVal };
+      localStorage.setItem(waterStorageKey, JSON.stringify(next));
+      return next;
+    });
   };
 
   const handleResetWater = () => {
-    setWaterIntake(0);
-    localStorage.setItem(
-      "fitguide-water-tracker",
-      JSON.stringify({ date: getTodayDateStr(), amount: 0 })
-    );
+    setWaterIntakes((prev) => {
+      const next = { ...prev, [waterDate]: 0 };
+      localStorage.setItem(waterStorageKey, JSON.stringify(next));
+      return next;
+    });
   };
 
   const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 100);
