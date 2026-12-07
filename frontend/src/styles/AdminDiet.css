@@ -610,3 +610,170 @@
   margin-top: 15px;
   border: 1px solid #333;
 }
+
+
+
+/* Nutrition Information */
+.adiet-nutrition-title {
+  margin: 18px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #222;
+}
+
+.adiet-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adiet-nutrition-card {
+  padding: 14px;
+  background: #f5f7f5;
+  border: 1px solid #e5e9e5;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.adiet-nutrition-card span {
+  font-size: 12px;
+  color: #777;
+}
+
+.adiet-nutrition-card strong {
+  font-size: 17px;
+  color: #222;
+}
+
+.adiet-nutrition-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.adiet-nutrition-info span {
+  background: rgba(197, 255, 22, 0.08);
+  border: 1px solid rgba(197, 255, 22, 0.25);
+  color: #c5ff16;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.adiet-modal select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.adiet-modal select:focus {
+  border-color: #c5ff16;
+}
+
+.adiet-modal select option {
+  background-color: #1e1e1e;
+  color: #fff;
+}
+.adiet-time-select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.adiet-time-select:focus {
+  border-color: #c5ff16;
+}
+
+.adiet-time-select option {
+  background-color: #1e1e1e;
+  color: #fff;
+}
+.adiet-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.adiet-modal-actions button {
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Cancel Button */
+.adiet-modal-actions button:first-child {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #666;
+}
+
+.adiet-modal-actions button:first-child:hover {
+  background: #333;
+}
+
+/* Add Meal Button */
+.adiet-modal-actions button:last-child {
+  background: #c5ff16;
+  color: #111;
+  border: 1px solid #c5ff16;
+}
+
+.adiet-modal-actions button:last-child:hover {
+  background: #b3ed00;
+  transform: translateY(-2px);
+}
+.adiet-goal-recommendation {
+  margin-top: 18px;
+  padding: 15px;
+  background: #20251a;
+  border: 1px solid #52652b;
+  border-radius: 10px;
+}
+
+.adiet-goal-recommendation h4 {
+  color: #c5ff16;
+  margin-bottom: 12px;
+}
+
+.adiet-goal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adiet-goal-tag {
+  padding: 7px 12px;
+  background: #c5ff16;
+  color: #111;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adiet-goal-recommendation p {
+  color: #ddd;
+  font-size: 13px;
+  margin-top: 12px;
+}

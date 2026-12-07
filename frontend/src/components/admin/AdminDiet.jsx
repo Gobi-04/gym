@@ -83,6 +83,100 @@ const hydrationDefaults = {
 
 
 
+// const createWeeklyMeals = (prefix, weeklyData) =>
+//   Object.fromEntries(
+//     Object.entries(weeklyData).map(([day, meals]) => [
+//       day,
+//     meals.map(([type, time, calories, protein, carbs, fat, name, portion], index) => {
+//         let image = "";
+
+//         if (prefix === "fl-nv" && day === "Mon") {
+//           if (type === "Breakfast") image = monB;
+//           if (type === "Lunch") image = monL;
+//           if (type === "Dinner") image = monD;
+//         }
+//         if (prefix === "fl-nv" && day === "Tue") {
+//   if (type === "Breakfast") image = tueNB;
+//   if (type === "Lunch") image = tueNL;
+//   if (type === "Dinner") image = tueND;
+// }
+// if (prefix === "fl-nv" && day === "Wed") {
+//   if (type === "Breakfast") image = wedNB;
+//   if (type === "Lunch") image = wedNL;
+//   if (type === "Dinner") image = wedND;
+// }
+// if (prefix === "fl-nv" && day === "Thu") {
+//   if (type === "Breakfast") image = thuNB;
+//   if (type === "Lunch") image = thuNL;
+//   if (type === "Dinner") image = thuND;
+// }
+// if (prefix === "fl-nv" && day === "Fri") {
+//   if (type === "Breakfast") image = friNB;
+//   if (type === "Lunch") image = friNL;
+//   if (type === "Dinner") image = friND;
+// }
+// if (prefix === "fl-nv" && day === "Sat") {
+//   if (type === "Breakfast") image = satNB;
+//   if (type === "Lunch") image = satNL;
+//   if (type === "Dinner") image = satND;
+// }
+// if (prefix === "fl-nv" && day === "Sun") {
+//   if (type === "Breakfast") image = sunNB;
+//   if (type === "Lunch") image = sunNL;
+//   if (type === "Dinner") image = sunND;
+// }
+// if (prefix === "fl-v" && day === "Mon") {
+//   if (type === "Breakfast") image = monVB;
+//   if (type === "Lunch") image = monVL;
+//   if (type === "Dinner") image = monLD;
+// }
+// if (prefix === "fl-v" && day === "Tue") {
+//   if (type === "Breakfast") image = tueVB;
+//   if (type === "Lunch") image = tueVL;
+//   if (type === "Dinner") image = tueVD;
+// }
+// if (prefix === "fl-v" && day === "Wed") {
+//   if (type === "Breakfast") image = wedVB;
+//   if (type === "Lunch") image = wedVL;
+//   if (type === "Dinner") image = wedVD;
+// }
+// if (prefix === "fl-v" && day === "Thu") {
+//   if (type === "Breakfast") image = thuVB;
+//   if (type === "Lunch") image = thuVL;
+//   if (type === "Dinner") image = thuVD;
+// }
+// if (prefix === "fl-v" && day === "Fri") {
+//   if (type === "Breakfast") image = friVB;
+//   if (type === "Lunch") image = friVL;
+//   if (type === "Dinner") image = friVD;
+// }
+// if (prefix === "fl-v" && day === "Sat") {
+//   if (type === "Breakfast") image = satVB;
+//   if (type === "Lunch") image = satVL;
+//   if (type === "Dinner") image = satVD;
+// }
+// if (prefix === "fl-v" && day === "Sun") {
+//   if (type === "Breakfast") image = sunVB;
+//   if (type === "Lunch") image = sunVL;
+//   if (type === "Dinner") image = sunVD;
+// }
+//        return {
+//   id: `${prefix}-${day.toLowerCase()}-${index + 1}`,
+//   type,
+//   time,
+//   calories,
+//   protein,
+//   carbs,
+//   fat,
+//   name,
+//   portion,
+//   image,
+// };
+//       }),
+//     ])
+//   );
+
+
 const createWeeklyMeals = (prefix, weeklyData) =>
   Object.fromEntries(
     Object.entries(weeklyData).map(([day, meals]) => [
@@ -90,81 +184,85 @@ const createWeeklyMeals = (prefix, weeklyData) =>
       meals.map(([type, time, protein, name, portion], index) => {
         let image = "";
 
-        if (prefix === "fl-nv" && day === "Mon") {
-          if (type === "Breakfast") image = monB;
-          if (type === "Lunch") image = monL;
-          if (type === "Dinner") image = monD;
+        // Fat Loss - Non-Vegetarian Images
+        if (prefix === "fl-nv") {
+          const images = {
+            Mon: { Breakfast: monB, Lunch: monL, Dinner: monD },
+            Tue: { Breakfast: tueNB, Lunch: tueNL, Dinner: tueND },
+            Wed: { Breakfast: wedNB, Lunch: wedNL, Dinner: wedND },
+            Thu: { Breakfast: thuNB, Lunch: thuNL, Dinner: thuND },
+            Fri: { Breakfast: friNB, Lunch: friNL, Dinner: friND },
+            Sat: { Breakfast: satNB, Lunch: satNL, Dinner: satND },
+            Sun: { Breakfast: sunNB, Lunch: sunNL, Dinner: sunND },
+          };
+
+          image = images[day]?.[type] || "";
         }
-        if (prefix === "fl-nv" && day === "Tue") {
-  if (type === "Breakfast") image = tueNB;
-  if (type === "Lunch") image = tueNL;
-  if (type === "Dinner") image = tueND;
-}
-if (prefix === "fl-nv" && day === "Wed") {
-  if (type === "Breakfast") image = wedNB;
-  if (type === "Lunch") image = wedNL;
-  if (type === "Dinner") image = wedND;
-}
-if (prefix === "fl-nv" && day === "Thu") {
-  if (type === "Breakfast") image = thuNB;
-  if (type === "Lunch") image = thuNL;
-  if (type === "Dinner") image = thuND;
-}
-if (prefix === "fl-nv" && day === "Fri") {
-  if (type === "Breakfast") image = friNB;
-  if (type === "Lunch") image = friNL;
-  if (type === "Dinner") image = friND;
-}
-if (prefix === "fl-nv" && day === "Sat") {
-  if (type === "Breakfast") image = satNB;
-  if (type === "Lunch") image = satNL;
-  if (type === "Dinner") image = satND;
-}
-if (prefix === "fl-nv" && day === "Sun") {
-  if (type === "Breakfast") image = sunNB;
-  if (type === "Lunch") image = sunNL;
-  if (type === "Dinner") image = sunND;
-}
-if (prefix === "fl-v" && day === "Mon") {
-  if (type === "Breakfast") image = monVB;
-  if (type === "Lunch") image = monVL;
-  if (type === "Dinner") image = monLD;
-}
-if (prefix === "fl-v" && day === "Tue") {
-  if (type === "Breakfast") image = tueVB;
-  if (type === "Lunch") image = tueVL;
-  if (type === "Dinner") image = tueVD;
-}
-if (prefix === "fl-v" && day === "Wed") {
-  if (type === "Breakfast") image = wedVB;
-  if (type === "Lunch") image = wedVL;
-  if (type === "Dinner") image = wedVD;
-}
-if (prefix === "fl-v" && day === "Thu") {
-  if (type === "Breakfast") image = thuVB;
-  if (type === "Lunch") image = thuVL;
-  if (type === "Dinner") image = thuVD;
-}
-if (prefix === "fl-v" && day === "Fri") {
-  if (type === "Breakfast") image = friVB;
-  if (type === "Lunch") image = friVL;
-  if (type === "Dinner") image = friVD;
-}
-if (prefix === "fl-v" && day === "Sat") {
-  if (type === "Breakfast") image = satVB;
-  if (type === "Lunch") image = satVL;
-  if (type === "Dinner") image = satVD;
-}
-if (prefix === "fl-v" && day === "Sun") {
-  if (type === "Breakfast") image = sunVB;
-  if (type === "Lunch") image = sunVL;
-  if (type === "Dinner") image = sunVD;
-}
+
+        // Fat Loss - Vegetarian Images
+        if (prefix === "fl-v") {
+          const images = {
+            Mon: { Breakfast: monVB, Lunch: monVL, Dinner: monLD },
+            Tue: { Breakfast: tueVB, Lunch: tueVL, Dinner: tueVD },
+            Wed: { Breakfast: wedVB, Lunch: wedVL, Dinner: wedVD },
+            Thu: { Breakfast: thuVB, Lunch: thuVL, Dinner: thuVD },
+            Fri: { Breakfast: friVB, Lunch: friVL, Dinner: friVD },
+            Sat: { Breakfast: satVB, Lunch: satVL, Dinner: satVD },
+            Sun: { Breakfast: sunVB, Lunch: sunVL, Dinner: sunVD },
+          };
+
+          image = images[day]?.[type] || "";
+        }
+
+        // Approximate nutrition estimates
+        const proteinValue = parseInt(protein) || 20;
+        const food = name.toLowerCase();
+
+        let carbs =
+          type === "Breakfast" ? 30 :
+          type === "Lunch" ? 45 : 25;
+
+        let fat =
+          type === "Breakfast" ? 12 :
+          type === "Lunch" ? 10 : 9;
+
+        if (
+          food.includes("rice") ||
+          food.includes("pasta") ||
+          food.includes("oats") ||
+          food.includes("millet") ||
+          food.includes("quinoa") ||
+          food.includes("chapati") ||
+          food.includes("bread") ||
+          food.includes("potato") ||
+          food.includes("paratha") ||
+          food.includes("pulao") ||
+          food.includes("dosa")
+        ) {
+          carbs += 10;
+        }
+
+        if (
+          food.includes("paneer") ||
+          food.includes("egg") ||
+          food.includes("omelette") ||
+          food.includes("stir fry")
+        ) {
+          fat += 5;
+        }
+
+        const calories = Math.round(
+          proteinValue * 4 + carbs * 4 + fat * 9
+        );
+
         return {
           id: `${prefix}-${day.toLowerCase()}-${index + 1}`,
           type,
           time,
+          calories: `${calories} kcal`,
           protein,
+          carbs: `${carbs}g Carbs`,
+          fat: `${fat}g Fat`,
           name,
           portion,
           image,
@@ -176,93 +274,324 @@ if (prefix === "fl-v" && day === "Sun") {
 
 
 
-
-
-
-
-
 const initialMeals = {
   "Fat Loss": {
-    "Non-Vegetarian":  createWeeklyMeals("fl-nv",{
-       Mon: [
-      ["Breakfast", "08:00 AM", "28g Protein", "Egg White Spinach Omelette", "4 egg whites, 1 whole egg, spinach and 1 toast."],
-      ["Lunch", "01:00 PM", "42g Protein", "Grilled Chicken Rice Bowl", "150g grilled chicken, 1 cup brown rice and vegetables."],
-      ["Dinner", "07:30 PM", "35g Protein", "Baked Fish with Broccoli", "150g fish, broccoli and 1 small portion brown rice."],
-    ],
+    "Non-Vegetarian": createWeeklyMeals("fl-nv", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "28g Protein", "Egg White Spinach Omelette", "4 egg whites, 1 whole egg, spinach and 1 toast."],
+        ["Lunch", "01:00 PM", "42g Protein", "Grilled Chicken Rice Bowl", "150g grilled chicken, brown rice and vegetables."],
+        ["Dinner", "07:30 PM", "35g Protein", "Baked Fish with Broccoli", "150g fish, broccoli and brown rice."]
+      ],
       Tue: [
-      ["Breakfast", "08:00 AM", "24g Protein", "Scrambled Eggs with Toast", "3 eggs, 2 whole wheat toast slices."],
-      ["Lunch", "01:00 PM", "38g Protein", "Chicken Salad Bowl", "150g chicken, cucumber, tomato and mixed greens."],
-      ["Dinner", "07:30 PM", "32g Protein", "Chicken Vegetable Soup", "120g chicken, mixed vegetables and 1 small roti."],
-    ],
-     Wed: [
-      ["Breakfast", "08:00 AM", "25g Protein", "Boiled Eggs and Oats", "3 boiled eggs and 1 bowl oats."],
-      ["Lunch", "01:00 PM", "40g Protein", "Grilled Fish with Rice", "150g grilled fish, 1 cup rice and vegetables."],
-      ["Dinner", "07:30 PM", "30g Protein", "Chicken Stir Fry", "120g chicken and mixed vegetables."],
-    ],
-    Thu: [
-      ["Breakfast", "08:00 AM", "26g Protein", "Chicken Omelette", "2 eggs, 80g shredded chicken and vegetables."],
-      ["Lunch", "01:00 PM", "40g Protein", "Chicken Brown Rice Bowl", "150g chicken, brown rice and salad."],
-      ["Dinner", "07:30 PM", "32g Protein", "Fish Curry with Roti", "150g fish curry and 2 small whole wheat rotis."],
-    ],
-    Fri: [
-      ["Breakfast", "08:00 AM", "24g Protein", "Egg and Vegetable Sandwich", "2 eggs, whole wheat bread and vegetables."],
-      ["Lunch", "01:00 PM", "42g Protein", "Grilled Chicken Quinoa Bowl", "150g chicken, quinoa and steamed vegetables."],
-      ["Dinner", "07:30 PM", "30g Protein", "Chicken Soup with Salad", "120g chicken soup and fresh vegetable salad."],
-    ],
-    Sat: [
-      ["Breakfast", "08:00 AM", "25g Protein", "Boiled Eggs with Oats", "3 eggs and 1 bowl oats."],
-      ["Lunch", "01:00 PM", "40g Protein", "Fish Rice Bowl", "150g fish, 1 cup rice and vegetables."],
-      ["Dinner", "07:30 PM", "32g Protein", "Grilled Chicken Salad", "150g grilled chicken and mixed salad."],
-    ],
-     Sun: [
-      ["Breakfast", "08:00 AM", "26g Protein", "Chicken Egg Sandwich", "2 eggs, 80g chicken and whole wheat bread."],
-      ["Lunch", "01:00 PM", "40g Protein", "Homemade Chicken Rice", "150g chicken, 1 cup rice and vegetables."],
-      ["Dinner", "07:30 PM", "30g Protein", "Steamed Fish and Vegetables", "150g steamed fish and mixed vegetables."],
-    ],
-  }),
- Vegetarian: createWeeklyMeals("fl-v", {
-    Mon: [
-      ["Breakfast", "08:00 AM", "22g Protein", "Paneer Bhurji with Roti", "100g paneer and 2 whole wheat rotis."],
-      ["Lunch", "01:00 PM", "28g Protein", "Soya Chunks Rice Bowl", "1 cup soya chunks, brown rice and vegetables."],
-      ["Dinner", "07:30 PM", "20g Protein", "Tofu Vegetable Stir Fry", "150g tofu and mixed vegetables."],
-    ],
-    Tue: [
-      ["Breakfast", "08:00 AM", "20g Protein", "Greek Yogurt Oats Bowl", "200g Greek yogurt, oats and chia seeds."],
-      ["Lunch", "01:00 PM", "28g Protein", "Paneer Brown Rice Bowl", "100g paneer, brown rice and vegetables."],
-      ["Dinner", "07:30 PM", "22g Protein", "Dal with Whole Wheat Roti", "1 cup dal and 2 whole wheat rotis."],
-    ],
-    Wed: [
-      ["Breakfast", "08:00 AM", "22g Protein", "Moong Dal Chilla", "2 moong dal chillas with paneer filling."],
-      ["Lunch", "01:00 PM", "25g Protein", "Chickpea Salad Bowl", "1 cup chickpeas, cucumber, tomato and curd."],
-      ["Dinner", "07:30 PM", "20g Protein", "Tofu Brown Rice Bowl", "150g tofu, brown rice and vegetables."],
-    ],
-    Thu: [
-      ["Breakfast", "08:00 AM", "20g Protein", "Paneer Sandwich", "100g paneer and 2 whole wheat bread slices."],
-      ["Lunch", "01:00 PM", "28g Protein", "Soya Vegetable Pulao", "1 cup soya chunks, rice and vegetables."],
-      ["Dinner", "07:30 PM", "22g Protein", "Palak Paneer with Roti", "100g paneer palak and 2 small rotis."],
-    ],
-    Fri: [
-      ["Breakfast", "08:00 AM", "20g Protein", "Oats and Greek Yogurt", "Oats, 200g Greek yogurt and nuts."],
-      ["Lunch", "01:00 PM", "26g Protein", "Rajma Brown Rice Bowl", "1 cup rajma, brown rice and salad."],
-      ["Dinner", "07:30 PM", "22g Protein", "Paneer Vegetable Stir Fry", "120g paneer and mixed vegetables."],
-    ],
-    Sat: [
-      ["Breakfast", "08:00 AM", "22g Protein", "Besan Chilla with Curd", "2 besan chillas and 1 bowl curd."],
-      ["Lunch", "01:00 PM", "28g Protein", "Soya Chunk Curry with Roti", "1 cup soya chunks and 2 whole wheat rotis."],
-      ["Dinner", "07:30 PM", "20g Protein", "Tofu Vegetable Soup", "150g tofu and mixed vegetable soup."],
-    ],
-    Sun: [
-      ["Breakfast", "08:00 AM", "22g Protein", "Paneer Oats Bowl", "100g paneer, oats and vegetables."],
-      ["Lunch", "01:00 PM", "26g Protein", "Chickpea Brown Rice Bowl", "1 cup chickpeas, brown rice and salad."],
-      ["Dinner", "07:30 PM", "22g Protein", "Dal Paneer with Roti", "Dal, 80g paneer and 2 small rotis."],
-    ],
-  }),
+        ["Breakfast", "08:00 AM", "25g Protein", "Boiled Eggs and Oats", "3 boiled eggs and 1/2 cup oats."],
+        ["Lunch", "01:00 PM", "40g Protein", "Chicken Quinoa Bowl", "150g chicken, quinoa and mixed vegetables."],
+        ["Dinner", "07:30 PM", "32g Protein", "Grilled Fish Salad", "150g grilled fish with fresh vegetables."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "26g Protein", "Chicken Egg Sandwich", "Whole wheat bread, egg and shredded chicken."],
+        ["Lunch", "01:00 PM", "42g Protein", "Chicken Brown Rice", "150g chicken, brown rice and cucumber."],
+        ["Dinner", "07:30 PM", "30g Protein", "Chicken Vegetable Soup", "Chicken pieces with mixed vegetable soup."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "24g Protein", "Masala Egg Omelette", "3 eggs with onion, tomato and whole wheat toast."],
+        ["Lunch", "01:00 PM", "40g Protein", "Grilled Fish Rice", "150g grilled fish, rice and vegetables."],
+        ["Dinner", "07:30 PM", "32g Protein", "Chicken Salad Bowl", "150g chicken with lettuce and vegetables."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "27g Protein", "Egg Oats Pancake", "Eggs, oats and a little curd."],
+        ["Lunch", "01:00 PM", "42g Protein", "Chicken Millet Bowl", "150g chicken with cooked millet and vegetables."],
+        ["Dinner", "07:30 PM", "30g Protein", "Steamed Fish Plate", "150g steamed fish with broccoli."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Boiled Egg Toast", "3 boiled eggs and whole wheat toast."],
+        ["Lunch", "01:00 PM", "40g Protein", "Chicken Vegetable Bowl", "150g chicken with vegetables and brown rice."],
+        ["Dinner", "07:30 PM", "32g Protein", "Fish Soup", "150g fish with mixed vegetable soup."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "26g Protein", "Chicken Omelette", "2 eggs with shredded chicken and vegetables."],
+        ["Lunch", "01:00 PM", "42g Protein", "Grilled Chicken Plate", "150g grilled chicken, rice and salad."],
+        ["Dinner", "07:30 PM", "30g Protein", "Baked Fish with Vegetables", "150g baked fish and steamed vegetables."]
+      ]
+    }),
+
+    "Vegetarian": createWeeklyMeals("fl-v", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "22g Protein", "Paneer Bhurji", "100g paneer with vegetables and 1 roti."],
+        ["Lunch", "01:00 PM", "28g Protein", "Soya Chunks Rice Bowl", "Soya chunks, brown rice and vegetables."],
+        ["Dinner", "07:30 PM", "20g Protein", "Tofu Vegetable Stir Fry", "150g tofu and mixed vegetables."]
+      ],
+      Tue: [
+        ["Breakfast", "08:00 AM", "20g Protein", "Moong Dal Chilla", "2 moong dal chillas with curd."],
+        ["Lunch", "01:00 PM", "27g Protein", "Chickpea Salad Bowl", "Chickpeas, cucumber, tomato and curd."],
+        ["Dinner", "07:30 PM", "22g Protein", "Paneer Vegetable Bowl", "100g paneer with steamed vegetables."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "21g Protein", "Oats Paneer Bowl", "Oats, paneer and low-fat milk."],
+        ["Lunch", "01:00 PM", "28g Protein", "Rajma Brown Rice", "Rajma curry, brown rice and salad."],
+        ["Dinner", "07:30 PM", "20g Protein", "Tofu Chapati", "Tofu curry with 2 whole wheat chapatis."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "22g Protein", "Paneer Sandwich", "Whole wheat bread with paneer filling."],
+        ["Lunch", "01:00 PM", "26g Protein", "Soya Vegetable Pulao", "Soya chunks, rice and mixed vegetables."],
+        ["Dinner", "07:30 PM", "20g Protein", "Dal Vegetable Soup", "Mixed dal soup with vegetables."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "20g Protein", "Besan Chilla", "2 besan chillas with curd."],
+        ["Lunch", "01:00 PM", "28g Protein", "Paneer Rice Bowl", "100g paneer with rice and vegetables."],
+        ["Dinner", "07:30 PM", "21g Protein", "Tofu Stir Fry", "150g tofu with broccoli and carrots."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "22g Protein", "Sprouts Paneer Bowl", "Mixed sprouts and paneer."],
+        ["Lunch", "01:00 PM", "27g Protein", "Chickpea Chapati", "Chickpea curry with 2 chapatis."],
+        ["Dinner", "07:30 PM", "20g Protein", "Vegetable Dal Khichdi", "Moong dal, rice and vegetables."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "21g Protein", "Paneer Oats Chilla", "Oats, paneer and vegetables."],
+        ["Lunch", "01:00 PM", "28g Protein", "Soya Curry Rice", "Soya chunks curry with brown rice."],
+        ["Dinner", "07:30 PM", "20g Protein", "Tofu Vegetable Soup", "Tofu with mixed vegetable soup."]
+      ]
+    })
+  },
+
+  "Strength Training": {
+    "Non-Vegetarian": createWeeklyMeals("st-nv", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "35g Protein", "Chicken Egg Omelette", "3 eggs and 100g chicken."],
+        ["Lunch", "01:00 PM", "45g Protein", "Grilled Chicken Rice Bowl", "180g chicken, rice and vegetables."],
+        ["Dinner", "07:30 PM", "40g Protein", "Fish Sweet Potato Plate", "180g fish with sweet potato."]
+      ],
+      Tue: [
+        ["Breakfast", "08:00 AM", "32g Protein", "Egg Chicken Sandwich", "Eggs, chicken and whole wheat bread."],
+        ["Lunch", "01:00 PM", "45g Protein", "Chicken Millet Bowl", "180g chicken with millet and vegetables."],
+        ["Dinner", "07:30 PM", "38g Protein", "Grilled Fish Rice", "180g fish with rice and salad."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "34g Protein", "Boiled Eggs and Oats", "4 eggs and oats."],
+        ["Lunch", "01:00 PM", "46g Protein", "Chicken Pasta Bowl", "180g chicken with whole wheat pasta."],
+        ["Dinner", "07:30 PM", "40g Protein", "Chicken Chapati", "180g chicken curry with 2 chapatis."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "33g Protein", "Chicken Egg Wrap", "Chicken, egg and whole wheat wrap."],
+        ["Lunch", "01:00 PM", "45g Protein", "Fish Brown Rice Bowl", "180g fish with brown rice."],
+        ["Dinner", "07:30 PM", "38g Protein", "Chicken Vegetable Stir Fry", "180g chicken and mixed vegetables."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "35g Protein", "Egg Paneer Toast", "3 eggs, paneer and whole wheat toast."],
+        ["Lunch", "01:00 PM", "46g Protein", "Grilled Chicken Quinoa", "180g chicken with quinoa."],
+        ["Dinner", "07:30 PM", "40g Protein", "Fish Potato Plate", "180g fish with boiled potatoes."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "32g Protein", "Chicken Oats Bowl", "Chicken pieces with oats."],
+        ["Lunch", "01:00 PM", "45g Protein", "Chicken Rice Plate", "180g chicken, rice and vegetables."],
+        ["Dinner", "07:30 PM", "38g Protein", "Egg Chicken Curry", "Chicken curry, eggs and chapati."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "34g Protein", "Masala Egg Chicken Bowl", "Eggs, chicken and vegetables."],
+        ["Lunch", "01:00 PM", "46g Protein", "Fish Rice Bowl", "180g fish with rice and vegetables."],
+        ["Dinner", "07:30 PM", "40g Protein", "Grilled Chicken Salad", "180g chicken with salad and potatoes."]
+      ]
+    }),
+
+    "Vegetarian": createWeeklyMeals("st-v", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "28g Protein", "Paneer Oats Bowl", "100g paneer and oats."],
+        ["Lunch", "01:00 PM", "30g Protein", "Soya Rice Bowl", "Soya chunks, rice and vegetables."],
+        ["Dinner", "07:30 PM", "25g Protein", "Tofu Paneer Stir Fry", "Tofu, paneer and vegetables."]
+      ],
+      Tue: [
+        ["Breakfast", "08:00 AM", "27g Protein", "Paneer Sandwich", "Paneer filling with whole wheat bread."],
+        ["Lunch", "01:00 PM", "30g Protein", "Rajma Rice Bowl", "Rajma curry with rice and curd."],
+        ["Dinner", "07:30 PM", "26g Protein", "Soya Chapati", "Soya curry with 2 chapatis."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "28g Protein", "Moong Dal Paneer Chilla", "Moong dal chilla with paneer filling."],
+        ["Lunch", "01:00 PM", "32g Protein", "Tofu Brown Rice", "Tofu, brown rice and vegetables."],
+        ["Dinner", "07:30 PM", "25g Protein", "Paneer Vegetable Curry", "Paneer curry with chapati."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "27g Protein", "Soya Oats Upma", "Soya chunks, oats and vegetables."],
+        ["Lunch", "01:00 PM", "30g Protein", "Chickpea Paneer Bowl", "Chickpeas, paneer and vegetables."],
+        ["Dinner", "07:30 PM", "26g Protein", "Tofu Rice Bowl", "Tofu with rice and vegetables."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "28g Protein", "Paneer Paratha", "Paneer stuffed whole wheat paratha with curd."],
+        ["Lunch", "01:00 PM", "32g Protein", "Soya Millet Bowl", "Soya chunks with millet and vegetables."],
+        ["Dinner", "07:30 PM", "25g Protein", "Dal Paneer Curry", "Dal, paneer and chapati."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "27g Protein", "Sprouts Paneer Bowl", "Mixed sprouts and paneer."],
+        ["Lunch", "01:00 PM", "30g Protein", "Paneer Pulao", "Paneer rice with vegetables."],
+        ["Dinner", "07:30 PM", "26g Protein", "Soya Vegetable Curry", "Soya chunks curry with chapati."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "28g Protein", "Tofu Besan Chilla", "Besan chilla with tofu filling."],
+        ["Lunch", "01:00 PM", "32g Protein", "Chickpea Rice Bowl", "Chickpeas, rice and curd."],
+        ["Dinner", "07:30 PM", "25g Protein", "Paneer Tofu Bowl", "Paneer, tofu and mixed vegetables."]
+      ]
+    })
+  },
+
+  "Weight Loss": {
+    "Non-Vegetarian": createWeeklyMeals("wl-nv", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Boiled Eggs and Toast", "2 boiled eggs and whole wheat toast."],
+        ["Lunch", "01:00 PM", "38g Protein", "Grilled Chicken Salad", "150g grilled chicken and fresh vegetables."],
+        ["Dinner", "07:30 PM", "32g Protein", "Fish Vegetable Soup", "150g fish and mixed vegetable soup."]
+      ],
+      Tue: [
+        ["Breakfast", "08:00 AM", "24g Protein", "Egg Vegetable Omelette", "3 eggs with vegetables."],
+        ["Lunch", "01:00 PM", "36g Protein", "Chicken Brown Rice", "150g chicken and brown rice."],
+        ["Dinner", "07:30 PM", "30g Protein", "Steamed Fish Plate", "150g fish with steamed vegetables."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Chicken Egg Sandwich", "Chicken, egg and whole wheat bread."],
+        ["Lunch", "01:00 PM", "38g Protein", "Chicken Millet Bowl", "150g chicken with millet and vegetables."],
+        ["Dinner", "07:30 PM", "30g Protein", "Chicken Soup", "Chicken pieces with vegetable soup."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "23g Protein", "Boiled Eggs and Oats", "2 boiled eggs and oats."],
+        ["Lunch", "01:00 PM", "36g Protein", "Grilled Fish Rice", "150g fish, rice and vegetables."],
+        ["Dinner", "07:30 PM", "32g Protein", "Chicken Salad", "150g chicken with fresh salad."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "24g Protein", "Egg Spinach Omelette", "3 eggs and spinach."],
+        ["Lunch", "01:00 PM", "38g Protein", "Chicken Vegetable Bowl", "150g chicken with vegetables and rice."],
+        ["Dinner", "07:30 PM", "30g Protein", "Baked Fish Plate", "150g baked fish and broccoli."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Chicken Oats Bowl", "Chicken pieces with oats."],
+        ["Lunch", "01:00 PM", "36g Protein", "Fish Salad Bowl", "150g fish with vegetables."],
+        ["Dinner", "07:30 PM", "30g Protein", "Egg Chicken Soup", "Egg, chicken and vegetable soup."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "24g Protein", "Boiled Egg Sandwich", "2 eggs and whole wheat bread."],
+        ["Lunch", "01:00 PM", "38g Protein", "Grilled Chicken Rice", "150g chicken, rice and salad."],
+        ["Dinner", "07:30 PM", "32g Protein", "Fish Vegetable Bowl", "150g fish with mixed vegetables."]
+      ]
+    }),
+
+    "Vegetarian": createWeeklyMeals("wl-v", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "20g Protein", "Moong Dal Chilla", "2 moong dal chillas with curd."],
+        ["Lunch", "01:00 PM", "25g Protein", "Chickpea Salad Bowl", "Chickpeas, cucumber, tomato and curd."],
+        ["Dinner", "07:30 PM", "22g Protein", "Tofu Vegetable Bowl", "Tofu and mixed vegetables."]
+      ],
+      Tue: [
+        ["Breakfast", "08:00 AM", "20g Protein", "Vegetable Besan Chilla", "2 besan chillas with curd."],
+        ["Lunch", "01:00 PM", "25g Protein", "Rajma Brown Rice", "Rajma curry and brown rice."],
+        ["Dinner", "07:30 PM", "22g Protein", "Paneer Vegetable Soup", "Paneer with mixed vegetable soup."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "21g Protein", "Sprouts Salad Bowl", "Mixed sprouts, curd and vegetables."],
+        ["Lunch", "01:00 PM", "25g Protein", "Soya Vegetable Rice", "Soya chunks with rice and vegetables."],
+        ["Dinner", "07:30 PM", "22g Protein", "Tofu Chapati", "Tofu curry with 2 chapatis."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "20g Protein", "Oats Curd Bowl", "Oats, curd and seeds."],
+        ["Lunch", "01:00 PM", "25g Protein", "Chickpea Chapati", "Chickpea curry with chapati."],
+        ["Dinner", "07:30 PM", "22g Protein", "Paneer Stir Fry", "Paneer with mixed vegetables."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "20g Protein", "Paneer Toast", "Paneer filling with whole wheat toast."],
+        ["Lunch", "01:00 PM", "25g Protein", "Moong Dal Rice", "Moong dal, rice and vegetables."],
+        ["Dinner", "07:30 PM", "22g Protein", "Tofu Vegetable Soup", "Tofu with vegetable soup."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "21g Protein", "Besan Vegetable Omelette", "Besan and mixed vegetables."],
+        ["Lunch", "01:00 PM", "25g Protein", "Soya Salad Bowl", "Soya chunks and fresh vegetables."],
+        ["Dinner", "07:30 PM", "22g Protein", "Dal Chapati", "Mixed dal with 2 chapatis."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "20g Protein", "Moong Dal Dosa", "2 moong dal dosas with curd."],
+        ["Lunch", "01:00 PM", "25g Protein", "Paneer Rice Bowl", "Paneer, rice and vegetables."],
+        ["Dinner", "07:30 PM", "22g Protein", "Chickpea Vegetable Bowl", "Chickpeas with mixed vegetables."]
+      ]
+    })
+  },
+
+  "Muscle Building": {
+    "Non-Vegetarian": createWeeklyMeals("mb-nv", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "32g Protein", "Boiled Eggs and Oats", "3 boiled eggs and 1 cup oats."],
+        ["Lunch", "01:00 PM", "45g Protein", "Chicken Rice Bowl", "150g grilled chicken with rice."],
+        ["Dinner", "08:00 PM", "38g Protein", "Grilled Fish", "150g grilled fish with vegetables."]
+      ],
+      Tue: [
+        ["Breakfast", "08:00 AM", "34g Protein", "Chicken Egg Sandwich", "Chicken, 3 eggs and whole wheat bread."],
+        ["Lunch", "01:00 PM", "46g Protein", "Chicken Pasta", "180g chicken with whole wheat pasta."],
+        ["Dinner", "08:00 PM", "38g Protein", "Fish Sweet Potato", "150g fish and sweet potato."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "32g Protein", "Egg Oats Pancake", "3 eggs and oats."],
+        ["Lunch", "01:00 PM", "45g Protein", "Chicken Brown Rice", "180g chicken with brown rice."],
+        ["Dinner", "08:00 PM", "40g Protein", "Chicken Chapati", "Chicken curry with 2 chapatis."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "33g Protein", "Chicken Omelette", "3 eggs with chicken pieces."],
+        ["Lunch", "01:00 PM", "46g Protein", "Fish Rice Bowl", "180g fish with rice and vegetables."],
+        ["Dinner", "08:00 PM", "38g Protein", "Grilled Chicken Plate", "150g chicken with potatoes."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "32g Protein", "Egg Paneer Toast", "Eggs, paneer and whole wheat toast."],
+        ["Lunch", "01:00 PM", "45g Protein", "Chicken Quinoa Bowl", "180g chicken with quinoa."],
+        ["Dinner", "08:00 PM", "40g Protein", "Fish Vegetable Curry", "180g fish curry with rice."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "34g Protein", "Chicken Oats Bowl", "Chicken pieces and oats."],
+        ["Lunch", "01:00 PM", "46g Protein", "Chicken Millet Bowl", "180g chicken with millet."],
+        ["Dinner", "08:00 PM", "38g Protein", "Egg Chicken Curry", "Egg and chicken curry with chapati."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "32g Protein", "Boiled Eggs and Toast", "4 boiled eggs and whole wheat toast."],
+        ["Lunch", "01:00 PM", "45g Protein", "Grilled Chicken Rice", "180g chicken with rice."],
+        ["Dinner", "08:00 PM", "40g Protein", "Baked Fish Plate", "180g baked fish with vegetables."]
+      ]
+    }),
+
+    "Vegetarian": createWeeklyMeals("mb-v", {
+      Mon: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Paneer Sandwich", "Paneer filling with whole wheat bread."],
+        ["Lunch", "01:00 PM", "28g Protein", "Paneer Rice Bowl", "Paneer with rice and vegetables."],
+        ["Dinner", "08:00 PM", "24g Protein", "Dal Chapati", "Dal with 2 chapatis."]
+      ],
+      Tue: [
+        ["Breakfast", "08:00 AM", "26g Protein", "Soya Oats Bowl", "Soya chunks and oats."],
+        ["Lunch", "01:00 PM", "30g Protein", "Tofu Brown Rice", "Tofu with brown rice and vegetables."],
+        ["Dinner", "08:00 PM", "25g Protein", "Paneer Curry", "Paneer curry with chapati."]
+      ],
+      Wed: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Moong Dal Paneer Chilla", "Moong dal chilla with paneer."],
+        ["Lunch", "01:00 PM", "30g Protein", "Soya Rice Bowl", "Soya chunks with rice and vegetables."],
+        ["Dinner", "08:00 PM", "24g Protein", "Tofu Vegetable Stir Fry", "Tofu with mixed vegetables."]
+      ],
+      Thu: [
+        ["Breakfast", "08:00 AM", "26g Protein", "Paneer Oats Bowl", "Paneer and oats with milk."],
+        ["Lunch", "01:00 PM", "30g Protein", "Rajma Rice Bowl", "Rajma curry, rice and curd."],
+        ["Dinner", "08:00 PM", "25g Protein", "Soya Chapati", "Soya chunks curry with chapati."]
+      ],
+      Fri: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Paneer Paratha", "Paneer stuffed paratha with curd."],
+        ["Lunch", "01:00 PM", "30g Protein", "Chickpea Rice Bowl", "Chickpeas, rice and vegetables."],
+        ["Dinner", "08:00 PM", "24g Protein", "Tofu Paneer Bowl", "Tofu, paneer and vegetables."]
+      ],
+      Sat: [
+        ["Breakfast", "08:00 AM", "26g Protein", "Sprouts Paneer Bowl", "Mixed sprouts and paneer."],
+        ["Lunch", "01:00 PM", "30g Protein", "Soya Millet Bowl", "Soya chunks with millet and vegetables."],
+        ["Dinner", "08:00 PM", "25g Protein", "Paneer Chapati", "Paneer curry with 2 chapatis."]
+      ],
+      Sun: [
+        ["Breakfast", "08:00 AM", "25g Protein", "Tofu Besan Chilla", "Besan chilla with tofu filling."],
+        ["Lunch", "01:00 PM", "30g Protein", "Paneer Pulao", "Paneer rice with mixed vegetables."],
+        ["Dinner", "08:00 PM", "24g Protein", "Dal Tofu Bowl", "Dal, tofu and vegetables."]
+      ]
+    })
   }
-}
-  
-       
-  
-   
+};
+
+
+
+
+
 
 
 // Each food gets its own image URL based on its name
@@ -386,7 +715,10 @@ const initialMeals = {
 ───────────────────────────────────────────── */
 
 function EditMealModal({ meal, onSave, onClose }) {
-  const [form, setForm] = useState({ ...meal });
+  const [form, setForm] = useState({
+  ...meal,
+  time: formatMealTime(meal.time),
+});
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -419,6 +751,8 @@ function EditMealModal({ meal, onSave, onClose }) {
     reader.readAsDataURL(file);
   };
 
+
+
   return (
     <div className="adiet-modal-backdrop" onClick={onClose}>
       <div
@@ -444,12 +778,36 @@ function EditMealModal({ meal, onSave, onClose }) {
             onChange={handleChange}
           />
 
-          <label>Time</label>
-          <input
-            name="time"
-            value={form.time || ""}
-            onChange={handleChange}
-          />
+      <label>Time</label>
+<select
+  name="time"
+  value={form.time || ""}
+  onChange={handleChange}
+>
+  <option value="">Select Time</option>
+  {[
+    "06:00 AM", "06:30 AM",
+    "07:00 AM", "07:30 AM",
+    "08:00 AM", "08:30 AM",
+    "09:00 AM", "09:30 AM",
+    "10:00 AM", "10:30 AM",
+    "11:00 AM", "11:30 AM",
+    "12:00 PM", "12:30 PM",
+    "01:00 PM", "01:30 PM",
+    "02:00 PM", "02:30 PM",
+    "03:00 PM", "03:30 PM",
+    "04:00 PM", "04:30 PM",
+    "05:00 PM", "05:30 PM",
+    "06:00 PM", "06:30 PM",
+    "07:00 PM", "07:30 PM",
+    "08:00 PM", "08:30 PM",
+    "09:00 PM"
+  ].map((time) => (
+    <option key={time} value={time}>
+      {time}
+    </option>
+  ))}
+</select>
 
           <label>Protein</label>
           <input
@@ -543,33 +901,398 @@ function EditMealModal({ meal, onSave, onClose }) {
 
 
 
-function AddMealModal({ onSave, onClose }) {
+// function AddMealModal({ onSave, onClose }) {
+//   const [form, setForm] = useState({
+//     type: "Breakfast",
+//     time: "",
+//     protein: "",
+//     name: "",
+//     portion: "",
+//     image: "",
+//   });
+
+//   const handleChange = (e) => {
+//     setForm({ ...form, [e.target.name]: e.target.value });
+//   };
+
+//   // Image upload function
+//   const handleImageUpload = (e) => {
+//     const file = e.target.files[0];
+
+//     if (!file) return;
+
+//     if (!file.type.startsWith("image/")) {
+//       alert("Please select a valid image");
+//       return;
+//     }
+
+//     if (file.size > 2 * 1024 * 1024) {
+//       alert("Image size should be below 2MB");
+//       return;
+//     }
+
+//     const reader = new FileReader();
+
+//     reader.onloadend = () => {
+//       setForm((prev) => ({
+//         ...prev,
+//         image: reader.result,
+//       }));
+//     };
+
+//     reader.readAsDataURL(file);
+//   };
+
+//   return (
+//     <div className="adiet-modal-backdrop" onClick={onClose}>
+//       <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
+//         <div className="adiet-modal-header">
+//           <h3>Add New Meal</h3>
+//           <button className="adiet-modal-close" onClick={onClose}>
+//             <FiX />
+//           </button>
+//         </div>
+
+//         <div className="adiet-modal-body">
+//           <label>Meal Type</label>
+//           <select name="type" value={form.type} onChange={handleChange}>
+//             {MEAL_TYPES.map((t) => (
+//               <option key={t}>{t}</option>
+//             ))}
+//           </select>
+
+//           <label>Meal Name</label>
+//           <input
+//             name="name"
+//             value={form.name}
+//             onChange={handleChange}
+//             placeholder="e.g. Chicken Rice Bowl"
+//           />
+
+//           <label>Time</label>
+//           <input
+//             name="time"
+//             value={form.time}
+//             onChange={handleChange}
+//             placeholder="08:00 AM"
+//           />
+
+//           <label>Protein</label>
+//           <input
+//             name="protein"
+//             value={form.protein}
+//             onChange={handleChange}
+//             placeholder="28g Protein"
+//           />
+
+//           <label>Portion / Description</label>
+//           <textarea
+//             name="portion"
+//             value={form.portion}
+//             onChange={handleChange}
+//             rows={3}
+//           />
+
+//           <label>Upload Meal Image</label>
+//           <input
+//             type="file"
+//             accept="image/*"
+//             onChange={handleImageUpload}
+//           />
+
+//           {form.image && (
+//             <img
+//               src={form.image}
+//               alt="Meal Preview"
+//               className="adiet-img-preview"
+//             />
+//           )}
+//         </div>
+
+//         <div className="adiet-modal-footer">
+//           <button className="adiet-btn-cancel" onClick={onClose}>
+//             <FiX /> Cancel
+//           </button>
+
+//           <button
+//             className="adiet-btn-save"
+//             onClick={() => onSave(form)}
+//           >
+//             <FiCheck /> Add Meal
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }
+
+
+
+
+
+
+
+const FOOD_NUTRITION = {
+  // NON-VEGETARIAN
+  "Egg White Spinach Omelette": {
+    calories: 220, protein: 28, carbs: 15, fats: 7,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Grilled Chicken Rice Bowl": {
+    calories: 450, protein: 42, carbs: 48, fats: 8,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Baked Fish with Broccoli": {
+    calories: 320, protein: 35, carbs: 25, fats: 10,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Scrambled Eggs with Toast": {
+    calories: 350, protein: 24, carbs: 30, fats: 16,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Chicken Salad Bowl": {
+    calories: 300, protein: 38, carbs: 18, fats: 9,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Chicken Vegetable Soup": {
+    calories: 280, protein: 32, carbs: 25, fats: 7,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Boiled Eggs and Oats": {
+    calories: 380, protein: 25, carbs: 35, fats: 15,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Grilled Fish with Rice": {
+    calories: 420, protein: 40, carbs: 45, fats: 9,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Chicken Stir Fry": {
+    calories: 280, protein: 30, carbs: 15, fats: 10,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Chicken Omelette": {
+    calories: 320, protein: 26, carbs: 8, fats: 18,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Chicken Brown Rice Bowl": {
+    calories: 450, protein: 40, carbs: 48, fats: 9,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Fish Curry with Roti": {
+    calories: 430, protein: 32, carbs: 42, fats: 15,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Egg and Vegetable Sandwich": {
+    calories: 330, protein: 24, carbs: 35, fats: 11,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Grilled Chicken Quinoa Bowl": {
+    calories: 440, protein: 42, carbs: 40, fats: 10,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Chicken Soup with Salad": {
+    calories: 280, protein: 30, carbs: 18, fats: 9,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Boiled Eggs with Oats": {
+    calories: 380, protein: 25, carbs: 35, fats: 15,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Fish Rice Bowl": {
+    calories: 420, protein: 40, carbs: 45, fats: 9,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Grilled Chicken Salad": {
+    calories: 330, protein: 32, carbs: 15, fats: 14,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Chicken Egg Sandwich": {
+    calories: 390, protein: 26, carbs: 35, fats: 15,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Homemade Chicken Rice": {
+    calories: 450, protein: 40, carbs: 48, fats: 9,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Steamed Fish and Vegetables": {
+    calories: 280, protein: 30, carbs: 15, fats: 10,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+
+  // VEGETARIAN
+  "Paneer Bhurji with Roti": {
+    calories: 450, protein: 22, carbs: 40, fats: 20,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Soya Chunks Rice Bowl": {
+    calories: 400, protein: 28, carbs: 55, fats: 8,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Tofu Vegetable Stir Fry": {
+    calories: 280, protein: 20, carbs: 18, fats: 14,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Greek Yogurt Oats Bowl": {
+    calories: 320, protein: 20, carbs: 42, fats: 8,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Paneer Brown Rice Bowl": {
+    calories: 430, protein: 28, carbs: 45, fats: 16,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Dal with Whole Wheat Roti": {
+    calories: 350, protein: 22, carbs: 55, fats: 7,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Moong Dal Chilla": {
+    calories: 300, protein: 22, carbs: 35, fats: 8,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Chickpea Salad Bowl": {
+    calories: 320, protein: 25, carbs: 45, fats: 6,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Tofu Brown Rice Bowl": {
+    calories: 400, protein: 20, carbs: 48, fats: 12,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Paneer Sandwich": {
+    calories: 380, protein: 20, carbs: 35, fats: 16,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Soya Vegetable Pulao": {
+    calories: 400, protein: 28, carbs: 55, fats: 8,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Palak Paneer with Roti": {
+    calories: 420, protein: 22, carbs: 38, fats: 18,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Oats and Greek Yogurt": {
+    calories: 330, protein: 20, carbs: 40, fats: 10,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Rajma Brown Rice Bowl": {
+    calories: 420, protein: 26, carbs: 65, fats: 7,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Paneer Vegetable Stir Fry": {
+    calories: 350, protein: 22, carbs: 15, fats: 22,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Besan Chilla with Curd": {
+    calories: 320, protein: 22, carbs: 35, fats: 10,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Soya Chunk Curry with Roti": {
+    calories: 420, protein: 28, carbs: 50, fats: 10,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Tofu Vegetable Soup": {
+    calories: 250, protein: 20, carbs: 18, fats: 10,
+    goals: ["Fat Loss", "Muscle Gain"]
+  },
+  "Paneer Oats Bowl": {
+    calories: 380, protein: 22, carbs: 35, fats: 16,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Chickpea Brown Rice Bowl": {
+    calories: 420, protein: 26, carbs: 65, fats: 7,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+  "Dal Paneer with Roti": {
+    calories: 430, protein: 22, carbs: 48, fats: 16,
+    goals: ["Muscle Gain", "Weight Gain"]
+  },
+};
+
+
+
+const formatMealTime = (time) => {
+  if (!time) return "";
+
+  if (/\b(AM|PM)\b/i.test(time)) {
+    return time.toUpperCase();
+  }
+
+  const [hours, minutes] = time.split(":");
+  const hour = Number(hours);
+
+  if (!Number.isFinite(hour) || !minutes) return time;
+
+  const period = hour >= 12 ? "PM" : "AM";
+  const displayHour = hour % 12 || 12;
+
+  return `${String(displayHour).padStart(2, "0")}:${minutes} ${period}`;
+};
+
+
+
+
+
+
+function AddMealModal({
+  onSave,
+  onClose,
+  mealsData,
+  initialGoal,
+  initialDiet,
+  initialDay,
+}) {
   const [form, setForm] = useState({
+    goal: initialGoal || "Fat Loss",
+    diet: initialDiet || "Non-Vegetarian",
+    day: initialDay || "Mon",
     type: "Breakfast",
+    name: "",
     time: "",
     protein: "",
-    name: "",
     portion: "",
     image: "",
   });
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "name" ? {} : {}),
+    }));
   };
 
-  // Image upload function
+  const availableFoods = [
+    ...new Set(
+      Object.values(mealsData?.[form.goal]?.[form.diet] || {})
+        .flat()
+        .filter((meal) => meal.type === form.type)
+        .map((meal) => meal.name)
+    ),
+  ];
+
+  const selectedMeal = Object.values(
+    mealsData?.[form.goal]?.[form.diet] || {}
+  )
+    .flat()
+    .find(
+      (meal) =>
+        meal.name === form.name && meal.type === form.type
+    );
+
+  const nutrition = FOOD_NUTRITION[form.name];
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select a valid image");
+      alert("Please upload an image file");
       return;
     }
 
     if (file.size > 2 * 1024 * 1024) {
-      alert("Image size should be below 2MB");
+      alert("Image size should be less than 2MB");
       return;
     }
 
@@ -585,54 +1308,169 @@ function AddMealModal({ onSave, onClose }) {
     reader.readAsDataURL(file);
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!form.name) {
+      alert("Please select a food");
+      return;
+    }
+
+    onSave({
+      ...form,
+      protein: selectedMeal?.protein || "",
+      portion: form.portion || selectedMeal?.portion || "",
+      time: form.time || selectedMeal?.time || "",
+      image: form.image || selectedMeal?.image || "",
+      calories: nutrition?.calories || 0,
+      proteinGrams: nutrition?.protein || 0,
+      carbs: nutrition?.carbs || 0,
+      fats: nutrition?.fats || 0,
+    });
+  };
+
+console.log("Selected Goal:", form.goal);
+console.log("Selected Diet:", form.diet);
+console.log("Selected Type:", form.type);
+console.log("Meal Data:", mealsData?.[form.goal]?.[form.diet]);
+console.log("Available Foods:", availableFoods);
+
   return (
     <div className="adiet-modal-backdrop" onClick={onClose}>
-      <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="adiet-modal-header">
-          <h3>Add New Meal</h3>
-          <button className="adiet-modal-close" onClick={onClose}>
-            <FiX />
-          </button>
-        </div>
+  <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="adiet-modal-header">
+      <h3>Add New Meal</h3>
+      <button
+        type="button"
+        className="adiet-modal-close"
+        onClick={onClose}
+      >
+        <FiX />
+      </button>
+    </div>
+        <form onSubmit={handleSubmit}>
+           <div className="adiet-modal-body">
 
-        <div className="adiet-modal-body">
-          <label>Meal Type</label>
-          <select name="type" value={form.type} onChange={handleChange}>
-            {MEAL_TYPES.map((t) => (
-              <option key={t}>{t}</option>
+          <label>Fitness Goal</label>
+          <select name="goal" value={form.goal} onChange={handleChange}>
+            {FITNESS_GOALS.map((goal) => (
+              <option key={goal} value={goal}>{goal}</option>
             ))}
           </select>
 
-          <label>Meal Name</label>
-          <input
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="e.g. Chicken Rice Bowl"
-          />
+          <label>Diet Type</label>
+          <select name="diet" value={form.diet} onChange={handleChange}>
+            {DIET_TYPES.map((diet) => (
+              <option key={diet} value={diet}>{diet}</option>
+            ))}
+          </select>
 
-          <label>Time</label>
-          <input
-            name="time"
-            value={form.time}
-            onChange={handleChange}
-            placeholder="08:00 AM"
-          />
+          <label>Day</label>
+          <select name="day" value={form.day} onChange={handleChange}>
+            {DAYS.map((day) => (
+              <option key={day} value={day}>{day}</option>
+            ))}
+          </select>
 
-          <label>Protein</label>
-          <input
-            name="protein"
-            value={form.protein}
-            onChange={handleChange}
-            placeholder="28g Protein"
-          />
+          <label>Meal Type</label>
+          <select name="type" value={form.type} onChange={handleChange}>
+            {MEAL_TYPES.map((type) => (
+              <option key={type} value={type}>{type}</option>
+            ))}
+          </select>
+
+          <label>Select Food</label>
+          <select name="name" value={form.name} onChange={handleChange}>
+            <option value="">Select Food</option>
+            {availableFoods.map((food) => (
+              <option key={food} value={food}>{food}</option>
+            ))}
+          </select>
+
+          {form.name && (
+            <>
+              <h4 className="adiet-nutrition-title">
+                Nutrition Information
+              </h4>
+
+              <div className="adiet-nutrition-grid">
+                <div className="adiet-nutrition-card">
+                  <span>Calories</span>
+                  <strong>{nutrition ? `${nutrition.calories} kcal` : "Not available"}</strong>
+                </div>
+
+                <div className="adiet-nutrition-card">
+                  <span>Protein</span>
+                  <strong>{nutrition ? `${nutrition.protein}g` : "Not available"}</strong>
+                </div>
+
+                <div className="adiet-nutrition-card">
+                  <span>Carbs</span>
+                  <strong>{nutrition ? `${nutrition.carbs}g` : "Not available"}</strong>
+                </div>
+
+                <div className="adiet-nutrition-card">
+                  <span>Fats</span>
+                  <strong>{nutrition ? `${nutrition.fats}g` : "Not available"}</strong>
+                </div>
+              </div>
+            </>
+          )}
+
+          {form.name && nutrition && (
+            <div className="adiet-goal-recommendation">
+              <h4>Suitable Fitness Goals</h4>
+
+              <div className="adiet-goal-tags">
+                {nutrition.goals?.map((goal) => (
+                  <span key={goal} className="adiet-goal-tag">
+                    {goal}
+                  </span>
+                ))}
+              </div>
+
+              <p>
+                {nutrition.goals?.includes(form.goal)
+                  ? `✓ ${form.name} is suitable for ${form.goal}.`
+                  : `${form.name} is not currently recommended for ${form.goal}.`}
+              </p>
+            </div>
+          )}
+
+
+
+          
+<label>Meal Time</label>
+<select
+  className="adiet-time-select"
+  name="time"
+  value={form.time || ""}
+  onChange={handleChange}
+>
+  <option value="">Select Time</option>
+  {Array.from({ length: 31 }, (_, i) => {
+    const totalMinutes = 6 * 60 + i * 30;
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    const period = hours >= 12 ? "PM" : "AM";
+    const displayHour = hours % 12 || 12;
+
+    const time = `${String(displayHour).padStart(2, "0")}:${String(minutes).padStart(2, "0")} ${period}`;
+
+    return (
+      <option key={time} value={time}>
+        {time}
+      </option>
+    );
+  })}
+</select>
 
           <label>Portion / Description</label>
           <textarea
             name="portion"
             value={form.portion}
             onChange={handleChange}
-            rows={3}
+            placeholder="Enter portion details"
           />
 
           <label>Upload Meal Image</label>
@@ -645,28 +1483,35 @@ function AddMealModal({ onSave, onClose }) {
           {form.image && (
             <img
               src={form.image}
-              alt="Meal Preview"
-              className="adiet-img-preview"
+              alt="Meal preview"
+              style={{
+                width: "100px",
+                height: "100px",
+                objectFit: "cover",
+                marginTop: "10px",
+                borderRadius: "8px",
+              }}
             />
           )}
-        </div>
 
-        <div className="adiet-modal-footer">
-          <button className="adiet-btn-cancel" onClick={onClose}>
-            <FiX /> Cancel
-          </button>
-
-          <button
-            className="adiet-btn-save"
-            onClick={() => onSave(form)}
-          >
-            <FiCheck /> Add Meal
-          </button>
-        </div>
+          <div className="adiet-modal-actions">
+            <button type="button" onClick={onClose}>Cancel</button>
+            <button type="submit">Add Meal</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
+  
   );
 }
+
+
+
+
+
+
+
 
 
 
@@ -750,6 +1595,10 @@ export default function AdminDiet() {
   const [editingMeal, setEditingMeal] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [savedMsg, setSavedMsg]       = useState("");
+    console.log(
+    "Meal Time:",
+    meals["Fat Loss"]["Non-Vegetarian"]["Mon"][0].time
+  );
 
   /* helpers */
   const currentMeals = () => {
@@ -782,22 +1631,60 @@ export default function AdminDiet() {
   };
 
   /* add meal */
-  const handleAddSave = (form) => {
-    const newMeal = {
-      ...form,
-      id: `custom-${Date.now()}`,
-    };
-    setMeals((prev) => {
-      const copy = JSON.parse(JSON.stringify(prev));
-      if (!copy[activeGoal]) copy[activeGoal] = {};
-      if (!copy[activeGoal][activeDiet]) copy[activeGoal][activeDiet] = {};
-      if (!copy[activeGoal][activeDiet][activeDay]) copy[activeGoal][activeDiet][activeDay] = [];
-      copy[activeGoal][activeDiet][activeDay].push(newMeal);
-      return copy;
-    });
-    setShowAddModal(false);
-    showSaved("New meal added!");
+  // const handleAddSave = (form) => {
+  //   const newMeal = {
+  //     ...form,
+  //     id: `custom-${Date.now()}`,
+  //   };
+  //   setMeals((prev) => {
+  //     const copy = JSON.parse(JSON.stringify(prev));
+  //     if (!copy[activeGoal]) copy[activeGoal] = {};
+  //     if (!copy[activeGoal][activeDiet]) copy[activeGoal][activeDiet] = {};
+  //     if (!copy[activeGoal][activeDiet][activeDay]) copy[activeGoal][activeDiet][activeDay] = [];
+  //     copy[activeGoal][activeDiet][activeDay].push(newMeal);
+  //     return copy;
+  //   });
+  //   setShowAddModal(false);
+  //   showSaved("New meal added!");
+  // };
+
+
+
+
+const handleAddSave = (form) => {
+  const { goal, diet, day, ...mealData } = form;
+
+  const newMeal = {
+    ...mealData,
+    id: `custom-${Date.now()}`,
   };
+
+  setMeals((prev) => {
+    const copy = { ...prev };
+
+    copy[goal] = {
+      ...copy[goal],
+      [diet]: {
+        ...copy[goal]?.[diet],
+        [day]: [
+          ...(copy[goal]?.[diet]?.[day] || []),
+          newMeal,
+        ],
+      },
+    };
+
+    return copy;
+  });
+
+  setShowAddModal(false);
+  showSaved("New meal added!");
+};
+
+
+
+
+
+
 
   /* delete meal */
   const handleDelete = (id) => {
@@ -956,17 +1843,28 @@ export default function AdminDiet() {
                 {meal.image && (
                   <img src={meal.image} alt={meal.name} className="adiet-meal-img" />
                 )}
-                <div className="adiet-meal-info">
-                  <div className="adiet-meal-meta">
-                    <span className="adiet-meal-time">{meal.time}</span>
-                    <span className="adiet-protein-badge">{meal.protein}</span>
-                  </div>
-                  <h3 className="adiet-meal-name">{meal.name}</h3>
-                  <p className="adiet-meal-portion">{meal.portion}</p>
-                </div>
-              </div>
+               
+<div className="adiet-meal-info">
+  <div className="adiet-meal-meta">
+   <span className="adiet-meal-time">
+  {formatMealTime(meal.time)}
+</span>
+    <span className="adiet-protein-badge">
+      {FOOD_NUTRITION[meal.name]?.protein ?? "--"}g Protein
+    </span>
+  </div>
 
-            </div>
+  <h3 className="adiet-meal-name">{meal.name}</h3>
+  <p className="adiet-meal-portion">{meal.portion}</p>
+
+  <div className="adiet-nutrition-info">
+    <span>{FOOD_NUTRITION[meal.name]?.calories ?? "--"} kcal</span>
+    <span>{FOOD_NUTRITION[meal.name]?.carbs ?? "--"}g Carbs</span>
+    <span>{FOOD_NUTRITION[meal.name]?.fats ?? "--"}g Fats</span>
+  </div>
+</div>
+</div>
+</div>
           ))}
 
           {/* Add Meal Card */}
@@ -975,6 +1873,8 @@ export default function AdminDiet() {
             <span>Add Meal</span>
           </div>
         </div>
+        
+        
       )}
 
       {/* ── MODALS ── */}
@@ -985,12 +1885,16 @@ export default function AdminDiet() {
           onClose={() => setEditingMeal(null)}
         />
       )}
-      {showAddModal && (
-        <AddMealModal
-          onSave={handleAddSave}
-          onClose={() => setShowAddModal(false)}
-        />
-      )}
+     {showAddModal && (
+  <AddMealModal
+    onSave={handleAddSave}
+    onClose={() => setShowAddModal(false)}
+    mealsData={meals}
+    initialGoal={activeGoal}
+    initialDiet={activeDiet}
+    initialDay={activeDay}
+  />
+)}
 
     </div>
   );
