@@ -1,6 +1,7 @@
 .navbar {
   width: 100%;
-  height: 50px;
+  min-height: 72px;
+  height: auto;
   top: 0;
   left: 0;
   background: #050505;
@@ -142,6 +143,7 @@
 
 @media (max-width: 768px) {
   .navbar {
+    min-height: 0;
     height: auto;
   }
 
