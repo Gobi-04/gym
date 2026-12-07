@@ -706,3 +706,41 @@
   background-color: #1e1e1e;
   color: #fff;
 }
+.adiet-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.adiet-modal-actions button {
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Cancel Button */
+.adiet-modal-actions button:first-child {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #666;
+}
+
+.adiet-modal-actions button:first-child:hover {
+  background: #333;
+}
+
+/* Add Meal Button */
+.adiet-modal-actions button:last-child {
+  background: #c5ff16;
+  color: #111;
+  border: 1px solid #c5ff16;
+}
+
+.adiet-modal-actions button:last-child:hover {
+  background: #b3ed00;
+  transform: translateY(-2px);
+}

@@ -958,14 +958,29 @@ function AddMealModal({
 
           
 <label>Meal Time</label>
-<input
-  type="text"
+<select
+  className="adiet-time-select"
   name="time"
-  value={form.time}
+  value={form.time || ""}
   onChange={handleChange}
-  placeholder="08:00 AM"
-/>
+>
+  <option value="">Select Time</option>
+  {Array.from({ length: 31 }, (_, i) => {
+    const totalMinutes = 6 * 60 + i * 30;
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    const period = hours >= 12 ? "PM" : "AM";
+    const displayHour = hours % 12 || 12;
 
+    const time = `${String(displayHour).padStart(2, "0")}:${String(minutes).padStart(2, "0")} ${period}`;
+
+    return (
+      <option key={time} value={time}>
+        {time}
+      </option>
+    );
+  })}
+</select>
 
           <label>Portion / Description</label>
           <textarea
