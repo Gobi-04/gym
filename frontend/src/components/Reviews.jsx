@@ -7,7 +7,7 @@ import nithyaImage from '../assets/Nithya.png';
 const DEFAULT_REVIEWS = [
   {
     id: 1,
-    name: 'Madhu',
+    name: 'Shuganesh',
     image: madhuImage,
     rating: 5,
     message:
@@ -15,7 +15,7 @@ const DEFAULT_REVIEWS = [
   },
   {
     id: 2,
-    name: 'Suresh',
+    name: 'Arnold',
     image: sureshImage,
     rating: 5,
     message:
@@ -23,7 +23,7 @@ const DEFAULT_REVIEWS = [
   },
   {
     id: 3,
-    name: 'Nithya',
+    name: 'Sydney ',
     image: nithyaImage,
     rating: 5,
     message:
