@@ -1504,10 +1504,10 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
                 {waterPercentage >= 100
                   ? `🏆 ${activeDietDay} hydration goal achieved! Muscle cells are fully saturated for optimal nutrient delivery & recovery.`
                   : waterPercentage >= 65
-                    ? "💪 Great hydration pace! Sustained cellular volume prevents fatigue and optimizes muscle pumps."
-                    : waterPercentage >= 35
-                      ? "⚡ Keep hydrating! Sip water consistently between meals and peri-workout windows."
-                      : "💧 Tip: Drink at least 500ml before your training session to maintain high vascular output."}
+                  ? "💪 Great hydration pace! Sustained cellular volume prevents fatigue and optimizes muscle pumps."
+                  : waterPercentage >= 35
+                  ? "⚡ Keep hydrating! Sip water consistently between meals and peri-workout windows."
+                  : `💧 Tip: Log ${activeDietDay}'s water separately — sip at least 500ml before your training session.`}
               </p>
             </div>
 
