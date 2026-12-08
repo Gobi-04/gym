@@ -193,7 +193,7 @@ const createWeeklyMeals = (prefix, weeklyData) =>
             Thu: { Breakfast: thuNB, Lunch: thuNL, Dinner: thuND },
             Fri: { Breakfast: friNB, Lunch: friNL, Dinner: friND },
             Sat: { Breakfast: satNB, Lunch: satNL, Dinner: satND },
-            Sun: { Breakfast: sunNB, Lunch: sunNL, Dinner: sunND },
+            Sun: { Breakfast: sunNB, Lunch: sunNL, Dinner: sunND },w2aq
           };
 
           image = images[day]?.[type] || "";
