@@ -1,8 +1,10 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../styles/Membership.css';
 
 function Membership() {
+  const navigate = useNavigate();
 
   const plans = [
     {
@@ -68,7 +70,7 @@ function Membership() {
   ];
 
   const handleJoin = (plan) => {
-    alert(`You selected the ${plan.name} membership plan!`);
+    navigate('/login', { state: { selectedPlan: plan.name } });
   };
 
   return (
@@ -135,6 +137,7 @@ function Membership() {
               </div>
 
               <button
+                type="button"
                 className="plan-button"
                 onClick={() => handleJoin(plan)}
               >
