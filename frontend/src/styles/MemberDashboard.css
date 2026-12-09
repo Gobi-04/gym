@@ -1709,12 +1709,17 @@
   color: #00e5ff;
 }
 
-.water-glasses-count {
+.water-glasses-count,
+.water-weekly-total {
   font-size: 11px;
   font-weight: 600;
   color: #c5d5e0;
   border-left: 1px solid rgba(0, 229, 255, 0.25);
   padding-left: 10px;
+}
+
+.water-weekly-total {
+  color: #8ceeff;
 }
 
 .water-progress-track {
@@ -1894,16 +1899,27 @@
   border-color: #555;
 }
 
-.day-water-mini {
-  font-size: 9px;
+.day-card .day-water-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
   font-weight: 700;
   color: #00e5ff;
   margin-top: 2px;
-  opacity: 0.9;
+  opacity: 0.92;
+}
+
+.day-card .day-water-mini.goal-met {
+  color: #c5ff16;
 }
 
 .day-card.active-day .day-water-mini {
-  color: #111111;
+  color: #6ef3ff;
+}
+
+.day-card.active-day .day-water-mini.goal-met {
+  color: #c5ff16;
 }
 
 .water-tip-text {

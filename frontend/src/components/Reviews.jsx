@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../styles/Reviews.css';
 import madhuImage from '../assets/Madhu.png';
 import sureshImage from '../assets/Suresh.png';
@@ -7,7 +7,7 @@ import nithyaImage from '../assets/Nithya.png';
 const DEFAULT_REVIEWS = [
   {
     id: 1,
-    name: 'Shuganesh',
+    name: 'Sugi',
     image: madhuImage,
     rating: 5,
     message:
@@ -46,8 +46,24 @@ function Reviews() {
 
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState(0);
   const [message, setMessage] = useState('');
+
+  const closeReviewModal = () => {
+    setShowForm(false);
+    setRating(0);
+  };
+
+  useEffect(() => {
+    if (!showForm) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeReviewModal();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showForm]);
 
   const handleSubmitReview = (e) => {
     e.preventDefault();
@@ -96,61 +112,87 @@ function Reviews() {
           <button
             type="button"
             className="add-review-btn"
-            onClick={() => setShowForm((prev) => !prev)}
+            onClick={() => setShowForm(true)}
           >
-            <span>{showForm ? 'Close' : 'Review'}</span>
-            <span className="review-btn-icon">{showForm ? '✕' : '+'}</span>
+            <span>Review</span>
+            <span className="review-btn-icon">+</span>
           </button>
         </div>
 
         {showForm && (
-          <form className="review-form-card" onSubmit={handleSubmitReview}>
-            <div className="review-form-top">
-              <h3>Share Your Experience</h3>
-              <div className="rating-selector" aria-label="Select star rating">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    type="button"
-                    className={`star-btn ${star <= rating ? 'active' : ''}`}
-                    onClick={() => setRating(star)}
-                  >
-                    ★
-                  </button>
-                ))}
+          <div
+            className="review-modal-backdrop"
+            onClick={closeReviewModal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="review-modal-title"
+          >
+            <form
+              className="review-form-card review-modal-card"
+              onSubmit={handleSubmitReview}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="review-modal-header">
+                <h3 id="review-modal-title">Share Your Experience</h3>
+                <button
+                  type="button"
+                  className="review-modal-close"
+                  onClick={closeReviewModal}
+                  aria-label="Close review popup"
+                >
+                  ✕
+                </button>
               </div>
-            </div>
 
-            <div className="review-form-fields">
-              <input
-                type="text"
-                placeholder="Your Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-              <textarea
-                rows="3"
-                placeholder="Write your review about trainers, equipment, or results..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-              />
-            </div>
+              <div className="review-form-top">
+                <span className="review-rating-label">Your Rating</span>
+                <div className="rating-selector" aria-label="Select star rating">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      className={`star-btn ${star <= rating ? 'active' : ''}`}
+                      onClick={() => setRating(star)}
+                      aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                    >
+                      ★
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-            <div className="review-form-actions">
-              <button
-                type="button"
-                className="review-cancel-btn"
-                onClick={() => setShowForm(false)}
-              >
-                Cancel
-              </button>
-              <button type="submit" className="review-submit-btn">
-                Submit Review
-              </button>
-            </div>
-          </form>
+              <div className="review-form-fields">
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  autoFocus
+                />
+                <textarea
+                  rows="4"
+                  placeholder="Write your review about trainers, equipment, or results..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="review-form-actions">
+                <button
+                  type="button"
+                  className="review-cancel-btn"
+                  onClick={closeReviewModal}
+                >
+                  Cancel
+                </button>
+                <button type="submit" className="review-submit-btn">
+                  Submit Review
+                </button>
+              </div>
+            </form>
+          </div>
         )}
 
         <div className="reviews-grid">
