@@ -315,6 +315,24 @@ function Payment({ initialTab = "signup" }) {
   ];
   const chosenPlan = plans.find((plan) => plan.id === selectedPlan);
 
+  const renderStepNav = (extraClass) => (
+    <div className={`steps ${extraClass}`}>
+      {[
+        { step: 1, label: "1. Account" },
+        { step: 2, label: "2. Plan" },
+        { step: 3, label: "3. Payment" },
+        { step: 4, label: "4. Done" },
+      ].map(({ step, label }) => (
+        <div
+          key={step}
+          className={`step ${currentStep === step ? "active" : ""}`}
+        >
+          {label}
+        </div>
+      ))}
+    </div>
+  );
+
   if (activeTab === "login") {
     return <UserLogin onSwitchToSignup={() => switchTab("signup")} />;
   }
@@ -346,12 +364,7 @@ function Payment({ initialTab = "signup" }) {
           {activeTab === "signup" && currentStep === 2 ? (
             <div className="plan-selection">
               <h1 className="gym-heading">JOIN UNISEX GYM</h1>
-              <div className="steps plan-steps">
-                <button type="button" className="step" disabled={Boolean(registeredUser)} onClick={() => setCurrentStep(1)}>1. Account</button>
-                <button type="button" className="step active">2. Plan</button>
-                <button type="button" className="step" disabled={!selectedPlan} onClick={() => setCurrentStep(3)}>3. Payment</button>
-                <button type="button" className="step" disabled={!paid} onClick={() => setCurrentStep(4)}>4. Done</button>
-              </div>
+              {renderStepNav("plan-steps")}
 
               <div className="plan-options" role="radiogroup" aria-label="Membership plan">
                 {plans.map((plan) => (
@@ -387,18 +400,17 @@ function Payment({ initialTab = "signup" }) {
           ) : activeTab === "signup" && currentStep === 3 ? (
             <div className="payment-selection">
               <h1 className="gym-heading">JOIN UNISEX GYM</h1>
-              <div className="steps plan-steps">
-                <button type="button" className="step" disabled={Boolean(registeredUser)} onClick={() => setCurrentStep(1)}>1. Account</button>
-                <button type="button" className="step" onClick={() => setCurrentStep(2)}>2. Plan</button>
-                <button type="button" className="step active">3. Payment</button>
-                <button type="button" className="step" disabled={!paid} onClick={() => setCurrentStep(4)}>4. Done</button>
-              </div>
+              {renderStepNav("plan-steps")}
 
               <div className="payment-panel">
                 <h2>Payment</h2>
                 <div className="payment-summary">
-                  <span>{chosenPlan?.name} Plan . {chosenPlan?.duration}</span>
-                  <strong>{chosenPlan?.price}</strong>
+                  <span>
+                    {chosenPlan
+                      ? `${chosenPlan.name} Plan . ${chosenPlan.duration}`
+                      : "No plan selected yet"}
+                  </span>
+                  <strong>{chosenPlan ? chosenPlan.price : "—"}</strong>
                 </div>
 
                 <fieldset className="payment-methods">
@@ -439,7 +451,9 @@ function Payment({ initialTab = "signup" }) {
                   >
                     {isProcessingPayment
                       ? "Processing..."
-                      : `Pay ${chosenPlan?.price} with ${paymentMethod} (demo)`}
+                      : chosenPlan
+                        ? `Pay ${chosenPlan.price} with ${paymentMethod} (demo)`
+                        : `Pay with ${paymentMethod} (demo)`}
                   </button>
                 </div>
               </div>
@@ -447,18 +461,34 @@ function Payment({ initialTab = "signup" }) {
           ) : activeTab === "signup" && currentStep === 4 ? (
             <div className="payment-success">
               <h1 className="gym-heading">JOIN UNISEX GYM</h1>
-              <div className="steps plan-steps">
-                <div className="step">1. Account</div>
-                <div className="step">2. Plan</div>
-                <div className="step">3. Payment</div>
-                <div className="step active">4. Done</div>
-              </div>
+              {renderStepNav("plan-steps")}
               <div className="success-panel">
                 <h2>Welcome to UNISEX GYM</h2>
-                <p><FiCheck /> Payment verified</p>
-                <button type="button" className="demo-pay-button" onClick={() => navigate("/onboarding")}>
-                  Next
-                </button>
+                {paid ? (
+                  <>
+                    <p><FiCheck /> Payment verified</p>
+                    <button type="button" className="demo-pay-button" onClick={() => navigate("/onboarding")}>
+                      Next
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      {!registeredUser
+                        ? "Complete your account details first to activate your membership."
+                        : !chosenPlan
+                          ? "Select a membership plan and complete payment to continue."
+                          : "Complete payment to activate your membership."}
+                    </p>
+                    <button
+                      type="button"
+                      className="demo-pay-button"
+                      onClick={() => setCurrentStep(!registeredUser ? 1 : !chosenPlan ? 2 : 3)}
+                    >
+                      {!registeredUser ? "Go to Account" : !chosenPlan ? "Go to Plan" : "Go to Payment"}
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           ) : (
@@ -484,15 +514,7 @@ function Payment({ initialTab = "signup" }) {
                 </button>
               </div>
 
-              {activeTab === "signup" && (
-                <div className="steps account-steps">
-                  <button type="button" className="step active" onClick={() => setCurrentStep(1)}>1. Account</button>
-                  {/* Plan pill lock: Continue button advances to Plan step */}
-                  <button type="button" className="step" disabled>2. Plan</button>
-                  <div className="step">3. Payment</div>
-                  <div className="step">4. Done</div>
-                </div>
-              )}
+              {activeTab === "signup" && renderStepNav("account-steps")}
 
               {activeTab === "signup" ? (
                 <>
