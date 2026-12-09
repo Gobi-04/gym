@@ -400,6 +400,7 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
       if (legacyTarget && !Number.isNaN(legacyTarget) && legacyTarget >= 500) {
         base[todayDay].target = Math.min(legacyTarget, 10000);
       }
+      return base;
     } catch {
       // fallback to empty weekly map
     }

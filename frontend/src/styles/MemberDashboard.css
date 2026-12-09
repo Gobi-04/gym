@@ -1159,6 +1159,16 @@
   display: inline-block;
 }
 
+.receipt-modal-backdrop {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.receipt-modal {
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
 @media (max-width: 900px) {
   .membership-main-row,
   .membership-header-row {
@@ -1188,6 +1198,58 @@
   .receipt-table {
     display: block;
     overflow-x: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .receipt-modal-backdrop,
+  .receipt-modal-backdrop * {
+    visibility: visible !important;
+  }
+
+  .receipt-modal-backdrop {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 194mm !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .receipt-modal {
+    width: 194mm !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .receipt-modal-header,
+  .receipt-modal .receipt-action-row {
+    display: none !important;
+  }
+
+  .receipt-card-box,
+  .receipt-modal {
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
 

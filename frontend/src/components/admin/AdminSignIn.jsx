@@ -14,7 +14,6 @@ function AdminSignIn({ onLoginSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -27,15 +26,14 @@ function AdminSignIn({ onLoginSuccess }) {
       email.trim().toLowerCase() === "admin@fitguide.club" &&
       password === "FitGuide@2026"
     ) {
-      if (rememberMe) {
-        localStorage.setItem("fitguideAdminToken", "admin-verified-session-token");
-        sessionStorage.removeItem("fitguideAdminToken");
-      } else {
-        sessionStorage.setItem("fitguideAdminToken", "admin-verified-session-token");
-        localStorage.removeItem("fitguideAdminToken");
-      }
+      localStorage.setItem("fitguideAdminToken", "admin-verified-session-token");
+      sessionStorage.removeItem("fitguideAdminToken");
       setIsLoading(false);
       onLoginSuccess();
+      navigate(
+        window.location.port === "5174" ? "/dashboard" : "/admin/dashboard",
+        { replace: true }
+      );
     } else {
       setLoginError("Invalid email or password. Please try again.");
       setIsLoading(false);
@@ -111,14 +109,6 @@ function AdminSignIn({ onLoginSuccess }) {
             </div>
 
             <div className="admin-remember-row">
-              <label className="admin-remember-label">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                />
-                Remember Me
-              </label>
               <a
                 href="#forgot"
                 className="admin-forgot-link"
