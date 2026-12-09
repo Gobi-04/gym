@@ -249,3 +249,27 @@
     justify-content: center;
   }
 }
+
+.admin-pwd-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-pwd-input-wrap input {
+  width: 100%;
+  padding-right: 2.5rem;
+}
+
+.admin-eye-icon-btn {
+  position: absolute;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #64748b;
+  cursor: pointer;
+}
