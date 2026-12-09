@@ -1200,7 +1200,7 @@ const FOOD_NUTRITION = {
     calories: 420, protein: 26, carbs: 65, fats: 7,
     goals: ["Muscle Gain", "Weight Gain"]
   },
-  "Dal Paneer with Roti": {
+  "Moong dal chilla": {
     calories: 430, protein: 22, carbs: 48, fats: 16,
     goals: ["Muscle Gain", "Weight Gain"]
   },
