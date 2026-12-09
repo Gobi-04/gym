@@ -223,6 +223,29 @@ const days = [
   ["Sun", "Rest"],
 ];
 
+const WEEK_DAYS = days.map(([day]) => day);
+
+const buildEmptyWeeklyWater = () =>
+  WEEK_DAYS.reduce((acc, day) => {
+    acc[day] = { intake: 0, target: null };
+    return acc;
+  }, {});
+
+const normalizeDayWaterEntry = (entry) => {
+  const rawIntake = Number(entry?.intake);
+  const intake =
+    !Number.isNaN(rawIntake) && rawIntake >= 0
+      ? Math.min(Math.round(rawIntake), 10000)
+      : 0;
+  const rawTarget = entry?.target;
+  const parsedTarget = rawTarget === null || rawTarget === undefined ? null : Number(rawTarget);
+  const target =
+    parsedTarget !== null && !Number.isNaN(parsedTarget) && parsedTarget >= 500
+      ? Math.min(Math.round(parsedTarget), 10000)
+      : null;
+  return { intake, target };
+};
+
 const MENU_PATHS = {
   Dashboard: "/dashboard",
   "My Workouts": "/workouts",
@@ -330,100 +353,6 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
     });
   };
 
-  // Daily Water Intake Tracking with date-aware localStorage
-  const getTodayDateStr = () => new Date().toISOString().slice(0, 10);
-
-  const [waterIntake, setWaterIntake] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("fitguide-water-tracker") || "{}");
-      if (saved && saved.date === getTodayDateStr() && typeof saved.amount === "number") {
-        return saved.amount;
-      }
-    } catch {
-      // fallback
-    }
-    return 1500;
-  });
-
-  const defaultWaterTarget =
-    selectedGoal === "bulking"
-      ? 3500
-      : selectedGoal === "strength"
-        ? 4000
-        : 3000;
-
-  const [waterTarget, setWaterTarget] = useState(() => {
-    const saved = parseInt(localStorage.getItem("fitguide-water-target"), 10);
-    return saved && !isNaN(saved) && saved >= 500 ? saved : defaultWaterTarget;
-  });
-
-  const [isEditingTarget, setIsEditingTarget] = useState(false);
-  const [customTargetInput, setCustomTargetInput] = useState(waterTarget);
-
-  const [isEditingIntake, setIsEditingIntake] = useState(false);
-  const [directIntakeInput, setDirectIntakeInput] = useState(1500);
-
-  const [customAddInput, setCustomAddInput] = useState("");
-
-  const handleSaveTarget = (newTarget) => {
-    if (!newTarget || isNaN(newTarget) || newTarget < 500) return;
-    const clamped = Math.min(Math.max(newTarget, 500), 10000);
-    setWaterTarget(clamped);
-    setCustomTargetInput(clamped);
-    localStorage.setItem("fitguide-water-target", clamped);
-    localStorage.setItem("fitguide-water-target-custom", "true");
-    setIsEditingTarget(false);
-  };
-
-  const handleSetExactIntake = (amount) => {
-    if (isNaN(amount) || amount < 0) return;
-    const clamped = Math.min(Math.max(amount, 0), 10000);
-    setWaterIntake(clamped);
-    setDirectIntakeInput(clamped);
-    localStorage.setItem(
-      "fitguide-water-tracker",
-      JSON.stringify({ date: getTodayDateStr(), amount: clamped })
-    );
-    setIsEditingIntake(false);
-  };
-
-  const handleAddCustomAmount = () => {
-    const parsed = parseInt(customAddInput, 10);
-    if (!parsed || isNaN(parsed) || parsed <= 0) return;
-    handleAddWater(parsed);
-    setCustomAddInput("");
-  };
-
-  const handleAddWater = (delta) => {
-    setWaterIntake((prev) => {
-      const nextVal = Math.max(0, Math.min(prev + delta, 10000));
-      localStorage.setItem(
-        "fitguide-water-tracker",
-        JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
-      );
-      return nextVal;
-    });
-  };
-
-  const handleSetGlasses = (glassCount) => {
-    const nextVal = glassCount * 250;
-    setWaterIntake(nextVal);
-    localStorage.setItem(
-      "fitguide-water-tracker",
-      JSON.stringify({ date: getTodayDateStr(), amount: nextVal })
-    );
-  };
-
-  const handleResetWater = () => {
-    setWaterIntake(0);
-    localStorage.setItem(
-      "fitguide-water-tracker",
-      JSON.stringify({ date: getTodayDateStr(), amount: 0 })
-    );
-  };
-
-  const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 100);
-
   // Current logged in user
   const [currentUser, setCurrentUser] = useState(() => {
     try {
@@ -441,7 +370,139 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
     };
   });
 
-  // Fetch updated user details from backend if available
+  // Per-Day-of-Week Water Intake Tracking & Storage (Mon-Sun)
+  const waterStorageKey = `fitguide-water-weekly-${currentUser?.id ?? "guest"}`;
+
+  const getTodayDateStr = () => new Date().toISOString().slice(0, 10);
+  const getTodayWeekday = () =>
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date().getDay()];
+
+  const [weeklyWater, setWeeklyWater] = useState(() => {
+    const base = buildEmptyWeeklyWater();
+    try {
+      const savedWeekly = JSON.parse(localStorage.getItem(waterStorageKey) || "null");
+      if (savedWeekly && typeof savedWeekly === "object") {
+        WEEK_DAYS.forEach((day) => {
+          if (savedWeekly[day]) {
+            base[day] = normalizeDayWaterEntry(savedWeekly[day]);
+          }
+        });
+        return base;
+      }
+
+      // Migrate legacy single-day water tracker into today's weekday if present
+      const legacyTracker = JSON.parse(localStorage.getItem("fitguide-water-tracker") || "{}");
+      const legacyTarget = parseInt(localStorage.getItem("fitguide-water-target"), 10);
+      const todayDay = getTodayWeekday();
+      if (legacyTracker && legacyTracker.date === getTodayDateStr() && typeof legacyTracker.amount === "number") {
+        base[todayDay].intake = Math.min(Math.max(Math.round(legacyTracker.amount), 0), 10000);
+      }
+      if (legacyTarget && !Number.isNaN(legacyTarget) && legacyTarget >= 500) {
+        base[todayDay].target = Math.min(legacyTarget, 10000);
+      }
+    } catch {
+      // fallback to empty weekly map
+    }
+    return base;
+  });
+
+  const defaultWaterTarget =
+    selectedGoal === "bulking"
+      ? 3500
+      : selectedGoal === "strength"
+        ? 4000
+        : 3000;
+
+  const currentDayWater = weeklyWater[activeDietDay] || { intake: 0, target: null };
+  const waterIntake = currentDayWater.intake;
+  const waterTarget = currentDayWater.target ?? defaultWaterTarget;
+
+  const [isEditingTarget, setIsEditingTarget] = useState(false);
+  const [customTargetInput, setCustomTargetInput] = useState(waterTarget);
+
+  const [isEditingIntake, setIsEditingIntake] = useState(false);
+  const [directIntakeInput, setDirectIntakeInput] = useState(waterIntake);
+
+  const [customAddInput, setCustomAddInput] = useState("");
+
+  const updateDayWater = (day, updater) => {
+    setWeeklyWater((prev) => {
+      const existing = prev[day] || { intake: 0, target: null };
+      const updatedEntry = normalizeDayWaterEntry(updater(existing));
+      const nextWeekly = { ...prev, [day]: updatedEntry };
+      localStorage.setItem(waterStorageKey, JSON.stringify(nextWeekly));
+
+      if (typeof currentUser?.id === "number") {
+        api
+          .saveDayWaterIntake(
+            currentUser.id,
+            day,
+            updatedEntry.intake,
+            updatedEntry.target ?? defaultWaterTarget
+          )
+          .catch(() => { });
+      }
+      return nextWeekly;
+    });
+  };
+
+  const handleSelectDietDay = (day) => {
+    setActiveDietDay(day);
+    const nextDayEntry = weeklyWater[day] || { intake: 0, target: null };
+    setCustomTargetInput(nextDayEntry.target ?? defaultWaterTarget);
+    setDirectIntakeInput(nextDayEntry.intake || 0);
+    setIsEditingTarget(false);
+    setIsEditingIntake(false);
+  };
+
+  const handleSaveTarget = (newTarget) => {
+    if (!newTarget || isNaN(newTarget) || newTarget < 500) return;
+    const clamped = Math.min(Math.max(Math.round(newTarget), 500), 10000);
+    updateDayWater(activeDietDay, (entry) => ({ ...entry, target: clamped }));
+    setCustomTargetInput(clamped);
+    setIsEditingTarget(false);
+  };
+
+  const handleSetExactIntake = (amount) => {
+    if (isNaN(amount) || amount < 0) return;
+    const clamped = Math.min(Math.max(Math.round(amount), 0), 10000);
+    updateDayWater(activeDietDay, (entry) => ({ ...entry, intake: clamped }));
+    setDirectIntakeInput(clamped);
+    setIsEditingIntake(false);
+  };
+
+  const handleAddCustomAmount = () => {
+    const parsed = parseInt(customAddInput, 10);
+    if (!parsed || isNaN(parsed) || parsed <= 0) return;
+    handleAddWater(parsed);
+    setCustomAddInput("");
+  };
+
+  const handleAddWater = (delta) => {
+    updateDayWater(activeDietDay, (entry) => ({
+      ...entry,
+      intake: Math.max(0, Math.min((entry.intake || 0) + delta, 10000)),
+    }));
+  };
+
+  const handleSetGlasses = (glassCount) => {
+    const nextVal = Math.min(glassCount * 250, 10000);
+    updateDayWater(activeDietDay, (entry) => ({ ...entry, intake: nextVal }));
+  };
+
+  const handleResetWater = () => {
+    updateDayWater(activeDietDay, (entry) => ({ ...entry, intake: 0 }));
+  };
+
+  const waterPercentage = Math.min(Math.round((waterIntake / waterTarget) * 100), 100);
+  const weeklyTotalWater = WEEK_DAYS.reduce(
+    (sum, day) => sum + (weeklyWater[day]?.intake || 0),
+    0
+  );
+  const formatWaterMini = (ml) =>
+    ml >= 1000 ? `${Number((ml / 1000).toFixed(2))}L` : `${ml}ml`;
+
+  // Fetch updated user details & weekly water intake from backend if available
   useEffect(() => {
     if (currentUser?.id && typeof currentUser.id === "number") {
       api.getUser(currentUser.id)
@@ -470,8 +531,25 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
           }
         })
         .catch(() => { });
+
+      api.getWeeklyWaterIntake(currentUser.id)
+        .then((res) => {
+          if (res?.days && Object.keys(res.days).length > 0) {
+            setWeeklyWater((prev) => {
+              const merged = { ...prev };
+              WEEK_DAYS.forEach((day) => {
+                if (res.days[day]) {
+                  merged[day] = normalizeDayWaterEntry(res.days[day]);
+                }
+              });
+              localStorage.setItem(waterStorageKey, JSON.stringify(merged));
+              return merged;
+            });
+          }
+        })
+        .catch(() => { });
     }
-  }, []);
+  }, [currentUser?.id, waterStorageKey]);
 
   const handleGoalChange = (goalId) => {
     setSelectedGoal(goalId);
@@ -1199,21 +1277,30 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
 
             {/* WEEKLY DIET DAYS */}
             <div className="weekly-schedule">
-              {days.map(([day, label]) => (
-                <button
-                  type="button"
-                  key={day}
-                  className={
-                    activeDietDay === day
-                      ? "day-card active-day"
-                      : "day-card"
-                  }
-                  onClick={() => setActiveDietDay(day)}
-                >
-                  <strong>{day}</strong>
-                  <span>{label}</span>
-                </button>
-              ))}
+              {days.map(([day, label]) => {
+                const dayEntry = weeklyWater[day] || { intake: 0, target: null };
+                const dayIntake = dayEntry.intake || 0;
+                const dayTarget = dayEntry.target ?? defaultWaterTarget;
+                const goalMet = dayIntake >= dayTarget;
+                return (
+                  <button
+                    type="button"
+                    key={day}
+                    className={
+                      activeDietDay === day
+                        ? "day-card active-day"
+                        : "day-card"
+                    }
+                    onClick={() => handleSelectDietDay(day)}
+                  >
+                    <strong>{day}</strong>
+                    <span>{label}</span>
+                    <span className={`day-water-mini ${goalMet ? "goal-met" : ""}`}>
+                      <FiDroplet /> {formatWaterMini(dayIntake)}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* SUNDAY RECOVERY NOTE */}
@@ -1302,6 +1389,9 @@ function MemberDashboard({ initialMenu = "Dashboard" }) {
                   <span className="water-percent">{waterPercentage}%</span>
                   <span className="water-glasses-count">
                     {Math.floor(waterIntake / 250)} / {Math.floor(waterTarget / 250)} Glasses
+                  </span>
+                  <span className="water-weekly-total">
+                    Week: {(weeklyTotalWater / 1000).toFixed(1)}L
                   </span>
                 </div>
               </div>

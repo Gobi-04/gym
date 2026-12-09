@@ -76,6 +76,24 @@ export const api = {
     return data;
   },
 
+  async getWeeklyWaterIntake(userId) {
+    const res = await fetch(`${API_BASE_URL}/fitness/water/${userId}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to fetch weekly water intake');
+    return data;
+  },
+
+  async saveDayWaterIntake(userId, day, intake, target) {
+    const res = await fetch(`${API_BASE_URL}/fitness/water`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId, day, intake, target }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to save water intake');
+    return data;
+  },
+
   // ======================================================
   // PLANS (PUBLIC)
   // ======================================================

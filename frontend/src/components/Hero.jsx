@@ -1,4 +1,4 @@
-
+ 
 import React from 'react';
 import aboutimage from "../assets/aboutimage.png";
 import '../styles/Hero.css';
