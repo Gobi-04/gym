@@ -4,14 +4,15 @@
   "description": "Gym Management Backend with MySQL",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
+    "start": "node --use-system-ca server.js",
+    "dev": "node --use-system-ca --watch server.js",
     "db:setup": "node database/init-db.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "mysql2": "^3.12.0"
+    "mysql2": "^3.12.0",
+    "nodemailer": "^10.6.6"
   }
 }

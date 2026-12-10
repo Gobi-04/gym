@@ -7,6 +7,8 @@ import {
   FiArrowRight,
   FiExternalLink,
   FiUser,
+  FiKey,
+  FiX,
 } from "react-icons/fi";
 import { useNavigate, Link } from "react-router-dom";
 import { api } from "../services/api";
@@ -34,6 +36,99 @@ function UserLogin({ onSwitchToSignup }) {
   const [rememberMe, setRememberMe] = useState(true);
   const [loginError, setLoginError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [forgotOpen, setForgotOpen] = useState(false);
+  const [forgotStep, setForgotStep] = useState("email");
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotOtp, setForgotOtp] = useState("");
+  const [forgotToken, setForgotToken] = useState("");
+  const [forgotPassword, setForgotPassword] = useState("");
+  const [forgotConfirm, setForgotConfirm] = useState("");
+  const [forgotMessage, setForgotMessage] = useState("");
+  const [forgotError, setForgotError] = useState("");
+  const [forgotLoading, setForgotLoading] = useState(false);
+
+  const openForgotPassword = () => {
+    setForgotOpen(true);
+    setForgotStep("email");
+    setForgotEmail(loginData.login.includes("@") ? loginData.login.trim() : "");
+    setForgotOtp("");
+    setForgotToken("");
+    setForgotPassword("");
+    setForgotConfirm("");
+    setForgotMessage("");
+    setForgotError("");
+  };
+
+  const closeForgotPassword = () => {
+    if (!forgotLoading) setForgotOpen(false);
+  };
+
+  const sendResetOtp = async (e) => {
+    e.preventDefault();
+    setForgotLoading(true);
+    setForgotError("");
+    setForgotMessage("");
+    try {
+      const result = await api.forgotPassword(forgotEmail);
+      setForgotToken(result.resetToken);
+      setForgotStep("otp");
+      setForgotMessage(`OTP sent to ${result.maskedEmail || forgotEmail}.`);
+    } catch (error) {
+      setForgotError(error.message);
+    } finally {
+      setForgotLoading(false);
+    }
+  };
+
+  const verifyResetOtp = async (e) => {
+    e.preventDefault();
+    setForgotLoading(true);
+    setForgotError("");
+    try {
+      await api.verifyResetOtp(forgotEmail, forgotOtp, forgotToken);
+      setForgotStep("password");
+      setForgotMessage("OTP verified. Create your new password.");
+    } catch (error) {
+      setForgotError(error.message);
+    } finally {
+      setForgotLoading(false);
+    }
+  };
+
+  const submitNewPassword = async (e) => {
+    e.preventDefault();
+    setForgotError("");
+    if (forgotPassword.length < 6) {
+      setForgotError("Password must be at least 6 characters.");
+      return;
+    }
+    if (forgotPassword !== forgotConfirm) {
+      setForgotError("Passwords do not match.");
+      return;
+    }
+
+    setForgotLoading(true);
+    try {
+      await api.resetPassword(forgotEmail, forgotToken, forgotPassword);
+      try {
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+        const updatedUsers = users.map((user) =>
+          user.email?.toLowerCase() === forgotEmail.trim().toLowerCase()
+            ? { ...user, password: forgotPassword }
+            : user
+        );
+        localStorage.setItem(USERS_KEY, JSON.stringify(updatedUsers));
+      } catch {
+        // The backend password reset is still complete if local storage is unavailable.
+      }
+      setForgotMessage("Password reset successfully. You can sign in now.");
+      setForgotStep("done");
+    } catch (error) {
+      setForgotError(error.message);
+    } finally {
+      setForgotLoading(false);
+    }
+  };
 
   const handleInputChange = (e) => {
     setLoginError("");
@@ -208,11 +303,7 @@ function UserLogin({ onSwitchToSignup }) {
                 <button
                   type="button"
                   className="forgot-password"
-                  onClick={() =>
-                    alert(
-                      "Please contact gym support at support@fitguide.club to reset your password."
-                    )
-                  }
+                  onClick={openForgotPassword}
                 >
                   Forgot Password?
                 </button>
@@ -298,6 +389,101 @@ function UserLogin({ onSwitchToSignup }) {
           </div>
         </div>
       </div>
+      {forgotOpen && (
+        <div className="forgot-modal-backdrop" role="presentation">
+          <div className="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+            <button type="button" className="forgot-modal-close" onClick={closeForgotPassword} aria-label="Close">
+              <FiX />
+            </button>
+            <div className="forgot-modal-icon"><FiKey /></div>
+            <h2 id="forgot-title">Reset Password</h2>
+
+            {forgotStep === "email" && (
+              <form onSubmit={sendResetOtp}>
+                <p>Enter the Gmail address registered with your member account.</p>
+                <label htmlFor="forgot-email">Registered Gmail</label>
+                <input
+                  id="forgot-email"
+                  className="forgot-modal-input"
+                  type="email"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  placeholder="example@gmail.com"
+                  required
+                />
+                <button className="forgot-modal-submit" type="submit" disabled={forgotLoading}>
+                  {forgotLoading ? "Sending..." : "Send OTP"}
+                </button>
+              </form>
+            )}
+
+            {forgotStep === "otp" && (
+              <form onSubmit={verifyResetOtp}>
+                <p>{forgotMessage}</p>
+                <label htmlFor="forgot-otp">6-digit OTP</label>
+                <input
+                  id="forgot-otp"
+                  className="forgot-modal-input otp-input"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength="6"
+                  value={forgotOtp}
+                  onChange={(e) => setForgotOtp(e.target.value.replace(/\D/g, ""))}
+                  placeholder="000000"
+                  required
+                />
+                <button className="forgot-modal-submit" type="submit" disabled={forgotLoading}>
+                  {forgotLoading ? "Verifying..." : "Verify OTP"}
+                </button>
+                <button type="button" className="forgot-modal-link" onClick={sendResetOtp} disabled={forgotLoading}>
+                  Resend OTP
+                </button>
+              </form>
+            )}
+
+            {forgotStep === "password" && (
+              <form onSubmit={submitNewPassword}>
+                <p>{forgotMessage}</p>
+                <label htmlFor="forgot-new-password">New password</label>
+                <input
+                  id="forgot-new-password"
+                  className="forgot-modal-input"
+                  type="password"
+                  value={forgotPassword}
+                  onChange={(e) => setForgotPassword(e.target.value)}
+                  minLength="6"
+                  required
+                />
+                <label htmlFor="forgot-confirm-password">Confirm password</label>
+                <input
+                  id="forgot-confirm-password"
+                  className="forgot-modal-input"
+                  type="password"
+                  value={forgotConfirm}
+                  onChange={(e) => setForgotConfirm(e.target.value)}
+                  minLength="6"
+                  required
+                />
+                <button className="forgot-modal-submit" type="submit" disabled={forgotLoading}>
+                  {forgotLoading ? "Saving..." : "Reset Password"}
+                </button>
+              </form>
+            )}
+
+            {forgotStep === "done" && (
+              <div>
+                <p className="forgot-success">{forgotMessage}</p>
+                <button className="forgot-modal-submit" type="button" onClick={closeForgotPassword}>
+                  Back to Login
+                </button>
+              </div>
+            )}
+
+            {forgotError && <p className="forgot-modal-error" role="alert">{forgotError}</p>}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

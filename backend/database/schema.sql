@@ -83,6 +83,21 @@ CREATE TABLE IF NOT EXISTS `fitness_profiles` (
 ) ENGINE=InnoDB;
 
 -- ======================================================
+-- 6A. PASSWORD RESET OTP REQUESTS
+-- ======================================================
+CREATE TABLE IF NOT EXISTS `password_reset_otps` (
+  `id`               INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id`          INT          NOT NULL,
+  `otp_hash`         CHAR(64)     NOT NULL,
+  `reset_token_hash` CHAR(64)     NOT NULL,
+  `expires_at`       DATETIME     NOT NULL,
+  `verified_at`      DATETIME     DEFAULT NULL,
+  `created_at`       TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `uniq_reset_user` (`user_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- ======================================================
 -- 6B. WEEKLY WATER INTAKE (per member & day of week)
 -- ======================================================
 CREATE TABLE IF NOT EXISTS `water_intake` (
