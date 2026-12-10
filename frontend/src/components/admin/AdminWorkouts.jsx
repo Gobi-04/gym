@@ -162,108 +162,51 @@ const deleteAllMedia = async (exerciseId) => {
 //   public/workouts/videos/1.mp4 ... 3.mp4   -> served as /workouts/videos/1.mp4
 // Card 1 uses image 1 + video 1, card 2 -> image 2 + video 2 ... (videos repeat if
 // you have fewer than 6). Leave DEMO_IMAGES empty ([]) to use video frames as covers.
-const DEMO_IMAGES = [
-  
-"public/images/mon/bench-Press.jpeg",
-"public/images/mon/incline-press.jpeg",
-"public/images/mon/standing Cable Fly.jpeg",
-"public/images/mon/seated Dumbbell shoulder press.jpeg",
-"public/images/mon/Triceps Rope Pushdown.jpeg",
-"public/images/mon/parallel Bar Dips.jpeg",
+const DAY_KEY = {
+  Monday: "mon", Tuesday: "tue", Wednesday: "wed",
+  Thursday: "thu", Friday: "fri", Saturday: "sat",
+};
 
+// File names only. Folder = public/images/<day>/ and public/videos/<day>/
+const DEMO_IMAGES = {
+  mon: ["bench-Press.jpeg", "incline-press.jpeg", "standing Cable Fly.jpeg",
+        "seated Dumbbell shoulder press.jpeg", "Triceps Rope Pushdown.jpeg", "parallel Bar Dips.jpeg"],
+  tue: ["lat pulldown.jpeg", "Seated Cable Row.jpeg", "Barbell Row.jpeg",
+        "Dumbbell Curl Biceps.jpeg", "Hammer Curl Biceps.jpeg", "Face Pull Rear Delts.jpeg"],
+  wed: ["Barbell Squat Legs.jpeg", "Leg Press Legs.jpeg", "Romanian Deadlift Hamstrings.jpeg",
+        "Leg Extension Quads.jpeg", "Calf Raise Calves.jpeg", "plank.jpeg"],
+  thu: ["Overhead Press.jpeg", "Lateral Raise.jpeg", "Front Raise.jpeg",
+        "Skull Crusher.jpeg", "Barbell Curl.jpeg", "Shrugs Traps.jpeg"],
+  fri: ["Deadlift.jpeg", "Push Ups.jpeg", "Pull Ups.jpeg",
+        "Walking Lunges.jpeg", "Kettlebell Swing.jpeg", "Burpees.jpeg"],
+  sat: ["Treadmill Run.jpeg", "Rowing Machine.jpeg", "Jump Rope.jpeg",
+        "Mountain Climbers.jpeg", "Hip Mobility Flow.jpeg", "Full Body Stretch.jpeg"],
+};
 
-"public/images/tue/lat pulldown.jpeg",
-"public/images/tue/Seated Cable Row.jpeg",
-"public/images/tue/Barbell Row.jpeg",
-"public/images/tue/Dumbbell Curl Biceps.jpeg",
-"public/images/tue/Hammer Curl Biceps.jpeg",
-"public/images/tue/Face Pull Rear Delts.jpeg",
+const DEMO_VIDEOS = {
+  mon: ["bench-press.mp4", "incline-press.mp4", "cable-fly.mp4",
+        "shoulder-press.mp4", "triceps-pushdown.mp4", "dips.mp4"],
+  tue: ["lat-pulldown.mp4", "cable-row.mp4", "barbell-row.mp4",
+        "dumbbell-curl.mp4", "hammer-curl.mp4", "face-pull.mp4"],
+  wed: ["squat.mp4", "leg-press.mp4", "rdl.mp4",
+        "leg-extension.mp4", "calf-raise.mp4", "plank.mp4"],
+  thu: ["overhead-press.mp4", "lateral-raise.mp4", "front-raise.mp4",
+        "skull-crusher.mp4", "barbell-curl.mp4", "shrugs.mp4"],
+  fri: ["deadlift.mp4", "push-ups.mp4", "pull-ups.mp4",
+        "lunges.mp4", "kb-swing.mp4", "burpees.mp4"],
+  sat: ["treadmill.mp4", "rowing.mp4", "jump-rope.mp4",
+        "mountain-climbers.mp4", "hip-mobility.mp4", "stretch.mp4"],
+};
 
+const demoPath = (type, day, files, slot) => {
+  const key = DAY_KEY[day];
+  const file = files[key]?.[slot];
+  return file ? encodeURI(`/${type}/${key}/${file}`) : null;
+};
 
-"public/images/wed/Barbell Squat Legs.jpeg",
-"public/images/wed/Leg Press Legs.jpeg",
-"public/images/wed/Romanian Deadlift Hamstrings.jpeg",,
-"public/images/wed/Leg Extension Quads.jpeg",
-"public/images/wed/Calf Raise Calves.jpeg",
-"public/images/wed/plank.jpeg",
-
-"public/images/thu/Overhead Press.jpeg",
-"public/images/thu/Lateral Raise.jpeg",,
-"public/images/thu/Front Raise.jpeg",
-"public/images/thu/Skull Crusher.jpeg",
-"public/images/thu/Barbell Curl.jpeg",
-"public/images/thu/Shrugs Traps.jpeg",
-
-"public/images/fri/Deadlift.jpeg",
-"public/images/fri/Push Ups.jpeg",
-"public/images/fri/Pull Ups.jpeg",
-"public/images/fri/Walking Lunges.jpeg",
-"public/images/fri/Kettlebell Swing.jpeg",
-"public/images/fri/Burpees.jpeg",
-
-"public/images/sat/Treadmill Run.jpeg",
-"public/images/sat/Rowing Machine.jpeg",
-"public/images/sat/Jump Rope.jpeg",
-"public/images/sat/Mountain Climbers.jpeg",
-"public/images/sat/Hip Mobility Flow.jpeg",
-"public/images/sat/Full Body Stretch.jpeg",
-];
-
-const DEMO_VIDEOS = [
-   // MON
-  "public/videos/mon/bench-press.mp4",
-  "public/videos/mon/incline-press.mp4",
-  "public/videos/mon/cable-fly.mp4",
-  "public/videos/mon/shoulder-press.mp4",
-  "public/videos/mon/triceps-pushdown.mp4",
-  "public/videos/mon/dips.mp4",
-
-  // TUE
-  "public/videos/tue/lat-pulldown.mp4",
-  "public/videos/tue/cable-row.mp4",
-  "public/videos/tue/barbell-row.mp4",
-  "public/videos/tue/dumbbell-curl.mp4",
-  "public/videos/tue/hammer-curl.mp4",
-  "public/videos/tue/face-pull.mp4",
-
-  // WED
-  "public/videos/wed/squat.mp4",
-  "public/videos/wed/leg-press.mp4",
-  "public/videos/wed/rdl.mp4",
-  "public/videos/wed/leg-extension.mp4",
-  "public/videos/wed/calf-raise.mp4",
-  "public/videos/wed/plank.mp4",
-
-  // THU
-  "public/videos/thu/overhead-press.mp4",
-  "public/videos/thu/lateral-raise.mp4",
-  "public/videos/thu/front-raise.mp4",
-  "public/videos/thu/skull-crusher.mp4",
-  "public/videos/thu/barbell-curl.mp4",
-  "public/videos/thu/shrugs.mp4",
-
-  // FRI
-  "public/videos/fri/deadlift.mp4",
-  "public/videos/fri/push-ups.mp4",
-  "public/videos/fri/pull-ups.mp4",
-  "public/videos/fri/lunges.mp4",
-  "public/videos/fri/kb-swing.mp4",
-  "public/videos/fri/burpees.mp4",
-
-  // SAT
-  "public/videos/sat/treadmill.mp4",
-  "public/videos/sat/rowing.mp4",
-  "public/videos/sat/jump-rope.mp4",
-  "public/videos/sat/mountain-climbers.mp4",
-  "public/videos/sat/hip-mobility.mp4",
-  "public/videos/sat/stretch.mp4",
-];
-
-// slot = position of the card in the day (0-5)
-const getDemoImage = (ex) =>
-  DEMO_IMAGES.length ? DEMO_IMAGES[(ex.slot ?? 0) % DEMO_IMAGES.length] : null;
-const getDemoVideo = (ex) =>
-  DEMO_VIDEOS.length ? DEMO_VIDEOS[(ex.slot ?? 0) % DEMO_VIDEOS.length] : null;
+// Exercises you add yourself (slot beyond the list) get no demo file
+const getDemoImage = (ex, day) => demoPath("images", day, DEMO_IMAGES, ex.slot);
+const getDemoVideo = (ex, day) => demoPath("videos", day, DEMO_VIDEOS, ex.slot);
 
 const ex = (id, name, sets, reps, i) => ({
   id,
@@ -561,11 +504,11 @@ function useMediaUrl(exerciseId, kind, enabled, version) {
 }
 
 /* One exercise card: cover = uploaded image, else video first frame, else placeholder */
-function ExerciseCard({ ex, onPlay, onEdit, onDelete }) {
+function ExerciseCard({ ex, day, onPlay, onEdit, onDelete }) {
   const imageUrl = useMediaUrl(ex.id, "image", ex.hasImage, ex.mediaVersion);
   const uploadedVideoUrl = useMediaUrl(ex.id, "video", ex.hasVideo, ex.mediaVersion);
-  const staticImage = getDemoImage(ex);
-  const videoUrl = uploadedVideoUrl || getDemoVideo(ex);
+  const staticImage = getDemoImage(ex, day);
+  const videoUrl = uploadedVideoUrl || getDemoVideo(ex, day);
 
   return (
     <div className="admin-exercise-card">
@@ -634,14 +577,16 @@ function ExerciseCard({ ex, onPlay, onEdit, onDelete }) {
 }
 
 /* Fullscreen video player modal */
-function VideoPlayerModal({ exercise, onClose }) {
+function VideoPlayerModal({ exercise, day, onClose }) 
+
+   {
   const uploaded = useMediaUrl(
     exercise.id,
     "video",
     exercise.hasVideo,
     exercise.mediaVersion
   );
-  const url = uploaded || getDemoVideo(exercise);
+ const url = uploaded || getDemoVideo(exercise, day);
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -672,7 +617,7 @@ function VideoPlayerModal({ exercise, onClose }) {
         </div>
         <div className="admin-modal-body">
           {url ? (
-            <video src={url} controls autoPlay playsInline />
+            <video src={`${videoUrl}#t=0.5`} preload="metadata" muted playsInline />
           ) : (
             <p className="admin-media-hint">Loading video…</p>
           )}
@@ -823,7 +768,7 @@ function AdminWorkouts() {
     const exercise = {
       ...data,
       ...(mode === "add"
-        ? { slot: count % 6 }
+        ? { slot: count}
         : {}),
       name: data.name.trim(),
       hasImage: data.hasImage || !!imageFile,
@@ -1013,6 +958,7 @@ function AdminWorkouts() {
               <ExerciseCard
                 key={ex.id}
                 ex={ex}
+                day={selectedDay}
                 onPlay={() => setPlayingExercise(ex)}
                 onEdit={() =>
                   setExerciseModal({
@@ -1045,6 +991,7 @@ function AdminWorkouts() {
       {playingExercise && (
         <VideoPlayerModal
           exercise={playingExercise}
+          day={selectedDay}
           onClose={() => setPlayingExercise(null)}
         />
       )}
