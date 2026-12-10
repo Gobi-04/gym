@@ -149,14 +149,15 @@
 
 .plan-button {
   width: 100%;
-  min-height: 34px;
+  min-height: 38px;
+  padding: 6px 12px;
   margin-top: auto;
   border: 1px solid #718e00;
   border-radius: 30px;
   background: transparent;
   color: #f5f8e5;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -170,7 +171,7 @@
 
 /* TABLET */
 
-@media (max-width: 1050px) {
+@media (max-width: 1120px) {
 
   .membership-container {
     padding: 0 5%;
@@ -189,7 +190,7 @@
 
 /* MOBILE */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
 
   .membership-section {
     padding: 45px 0 55px;
@@ -200,7 +201,7 @@
   }
 
   .membership-heading h2 {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .pricing-grid {
@@ -209,7 +210,7 @@
   }
 
   .pricing-card {
-    min-height: 310px;
+    min-height: auto;
     padding: 20px;
   }
 

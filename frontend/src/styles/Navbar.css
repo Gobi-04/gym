@@ -47,7 +47,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 65px;
+  gap: clamp(24px, 4vw, 65px);
 }
 
 .nav-links a,
@@ -141,6 +141,32 @@
   color: #050505;
 }
 
+@media (max-width: 1120px) {
+  .navbar-inner {
+    grid-template-columns: auto 1fr auto;
+    padding: 0 5%;
+    gap: 14px;
+  }
+
+  .nav-links {
+    gap: 22px;
+  }
+
+  .nav-links a,
+  .login-link {
+    font-size: 13px;
+  }
+
+  .nav-right {
+    gap: 18px;
+  }
+
+  .join-link {
+    width: 100px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 768px) {
   .navbar {
     min-height: 0;
@@ -148,13 +174,14 @@
   }
 
   .brand img {
+    width: auto;
     height: 42px;
   }
 
   .navbar-inner {
     grid-template-columns: 1fr auto;
     padding: 12px 5%;
-    row-gap: 15px;
+    row-gap: 12px;
   }
 
   .nav-links {
@@ -162,23 +189,37 @@
     grid-row: 2;
     justify-content: space-between;
     gap: 10px;
+    flex-wrap: wrap;
   }
 
   .nav-right {
-    gap: 15px;
+    gap: 16px;
   }
 
-  .nav-links a {
-    font-size: 9px;
-  }
-}
-
-@media (max-width: 380px) {
-  .nav-links a {
-    font-size: 8px;
+  .nav-links a,
+  .login-link {
+    font-size: 12px;
   }
 
   .join-link {
-    width: 85px;
+    width: 96px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .login-link {
+    font-size: 12px;
+  }
+
+  .join-link {
+    width: 88px;
+    height: 28px;
+    font-size: 12px;
   }
 }

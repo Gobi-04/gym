@@ -15,8 +15,15 @@
 /* SIDEBAR */
 
 .dashboard-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
   width: 215px;
   min-width: 215px;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 50;
   background: #151515;
   border-right: 1px solid #292929;
   display: flex;
@@ -93,15 +100,24 @@
 .dashboard-main {
   flex: 1;
   min-width: 0;
+  margin-left: 215px;
+  padding-top: 65px;
 }
 
 .dashboard-header {
+  position: fixed;
+  top: 0;
+  left: 215px;
+  right: 0;
+  height: 65px;
   min-height: 65px;
   padding: 0 24px;
+  background: #080808;
   border-bottom: 1px solid #252525;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  z-index: 40;
 }
 
 .portal-label {
@@ -2311,6 +2327,14 @@
     min-width: 185px;
   }
 
+  .dashboard-main {
+    margin-left: 185px;
+  }
+
+  .dashboard-header {
+    left: 185px;
+  }
+
   .workout-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2350,7 +2374,12 @@
     justify-content: space-between;
   }
 
+  .dashboard-main {
+    margin-left: 0;
+  }
+
   .dashboard-header {
+    left: 0;
     padding: 0 12px;
     gap: 10px;
   }
