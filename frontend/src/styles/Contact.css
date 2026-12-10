@@ -188,21 +188,40 @@
 
 /* TABLET */
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .contact-container {
     padding: 35px 5%;
   }
 
   .contact-content {
-    gap: 7%;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .form-group label {
+    font-size: 15px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    max-width: 100%;
+  }
+
+  .contact-info {
+    padding-top: 32px;
+    gap: 26px;
+  }
+
+  .contact-info-item {
+    gap: 14px;
   }
 
   .contact-info-item p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .opening-hours span {
-    font-size: 11px;
+    font-size: 12.5px;
   }
 }
 
@@ -219,27 +238,22 @@
   }
 
   .contact-heading {
-    margin-bottom: 30px;
+    margin-bottom: 26px;
   }
 
   .contact-heading h2 {
-    font-size: 19px;
-    line-height: 1.5;
+    font-size: 20px;
+    line-height: 1.45;
   }
 
   .contact-content {
     grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    max-width: 100%;
+    gap: 34px;
   }
 
   .contact-info {
     padding-top: 5px;
-    gap: 25px;
+    gap: 24px;
   }
 
   .contact-info-item p {
@@ -247,6 +261,13 @@
   }
 
   .opening-hours span {
-    font-size: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .opening-hours div {
+    flex-wrap: wrap;
+    gap: 4px;
   }
 }

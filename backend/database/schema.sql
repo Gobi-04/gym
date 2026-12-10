@@ -83,6 +83,20 @@ CREATE TABLE IF NOT EXISTS `fitness_profiles` (
 ) ENGINE=InnoDB;
 
 -- ======================================================
+-- 6B. WEEKLY WATER INTAKE (per member & day of week)
+-- ======================================================
+CREATE TABLE IF NOT EXISTS `water_intake` (
+  `id`          INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id`     INT NOT NULL,
+  `day_of_week` ENUM('Mon','Tue','Wed','Thu','Fri','Sat','Sun') NOT NULL,
+  `intake_ml`   INT NOT NULL DEFAULT 0,
+  `target_ml`   INT NOT NULL DEFAULT 3500,
+  `updated_at`  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY `uniq_user_day` (`user_id`, `day_of_week`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- ======================================================
 -- 7. WORKOUT CATEGORIES (Fat Loss, Strength Training, etc.)
 -- ======================================================
 CREATE TABLE IF NOT EXISTS `workout_categories` (
