@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiUpload, FiEye, FiEyeOff, FiCheck, FiLogOut, } from "react-icons/fi";
+import { FiUpload, FiEye, FiEyeOff, FiCheck, FiLogOut } from "react-icons/fi";
 import "../../styles/AdminSettings.css";
 
 function AdminSettings({ profile, onUpdateProfile, onLogout }) {
@@ -7,11 +7,14 @@ function AdminSettings({ profile, onUpdateProfile, onLogout }) {
   const [email, setEmail] = useState(profile?.email || "admin@fitguide.club");
   const [avatar, setAvatar] = useState(
     profile?.avatar ||
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
   );
 
-  const [showPassword, setShowPassword] = useState(false);
-  const [currentPassword, setCurrentPassword] = useState("••••••••");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const [currentPassword, setCurrentPassword] = useState("FitGuide@2026");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [savedMessage, setSavedMessage] = useState("");
@@ -109,43 +112,82 @@ function AdminSettings({ profile, onUpdateProfile, onLogout }) {
                 Leave blank if you do not want to update your current password.
               </p>
             </div>
-            <button
-              type="button"
-              className="admin-toggle-pwd-btn"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? <FiEyeOff /> : <FiEye />}
-              <span>{showPassword ? "Hide" : "Show"}</span>
-            </button>
           </div>
 
           <div className="admin-password-fields-row">
-            <div className="admin-field-group">
-              <label>Current Password</label>
-              <input
-                type={showPassword ? "text" : "password"}
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="••••••••"
-              />
-            </div>
+           {/* Current Password */}
+<div className="admin-field-group">
+  <label>Current Password</label>
+  <div className="admin-pwd-input-wrap">
+    <input
+      type={showCurrentPassword ? "text" : "password"}
+      value={currentPassword}
+      onChange={(e) => setCurrentPassword(e.target.value)}
+      placeholder="Enter current password"
+    />
+    <button
+      type="button"
+      className="admin-eye-icon-btn"
+      onMouseDown={() => setShowCurrentPassword(true)}
+      onMouseUp={() => setShowCurrentPassword(false)}
+      onMouseLeave={() => setShowCurrentPassword(false)}
+      onTouchStart={() => setShowCurrentPassword(true)}
+      onTouchEnd={() => setShowCurrentPassword(false)}
+      aria-label="Hold to view current password"
+    >
+      {showCurrentPassword ? <FiEye /> : <FiEyeOff />}
+    </button>
+  </div>
+</div>
+
+            {/* New Password */}
             <div className="admin-field-group">
               <label>New Password</label>
-              <input
-                type={showPassword ? "text" : "password"}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Min 6 chars"
-              />
+              <div className="admin-pwd-input-wrap">
+                <input
+                  type={showNewPassword ? "text" : "password"}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Min 6 chars"
+                />
+                <button
+                  type="button"
+                  className="admin-eye-icon-btn"
+                  onMouseDown={() => setShowNewPassword(true)}
+                  onMouseUp={() => setShowNewPassword(false)}
+                  onMouseLeave={() => setShowNewPassword(false)}
+                  onTouchStart={() => setShowNewPassword(true)}
+                  onTouchEnd={() => setShowNewPassword(false)}
+                  aria-label="Hold to view new password"
+                >
+                  {showNewPassword ? <FiEye /> : <FiEyeOff />}
+                </button>
+              </div>
             </div>
+
+            {/* Confirm New Password */}
             <div className="admin-field-group">
               <label>Confirm New Password</label>
-              <input
-                type={showPassword ? "text" : "password"}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Repeat new password"
-              />
+              <div className="admin-pwd-input-wrap">
+                <input
+                  type={showConfirmPassword ? "text" : "password"}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Repeat new password"
+                />
+                <button
+                  type="button"
+                  className="admin-eye-icon-btn"
+                  onMouseDown={() => setShowConfirmPassword(true)}
+                  onMouseUp={() => setShowConfirmPassword(false)}
+                  onMouseLeave={() => setShowConfirmPassword(false)}
+                  onTouchStart={() => setShowConfirmPassword(true)}
+                  onTouchEnd={() => setShowConfirmPassword(false)}
+                  aria-label="Hold to view confirm password"
+                >
+                  {showConfirmPassword ? <FiEye /> : <FiEyeOff />}
+                </button>
+              </div>
             </div>
           </div>
         </div>
