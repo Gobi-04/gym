@@ -326,7 +326,7 @@ const initialMeals = {
         ["Dinner", "07:30 PM", "22g Protein", "Paneer Vegetable Bowl", "100g paneer with steamed vegetables."]
       ],
       Wed: [
-        ["Breakfast", "08:00 AM", "21g Protein", "Oats Paneer Bowl", "Oats, paneer and low-fat milk."],
+        ["Breakfast", "08:00 AM", "21g Protein", "Paneer Oats Bowl", "Oats, paneer and low-fat milk."],
         ["Lunch", "01:00 PM", "28g Protein", "Rajma Brown Rice", "Rajma curry, brown rice and salad."],
         ["Dinner", "07:30 PM", "20g Protein", "Tofu Chapati", "Tofu curry with 2 whole wheat chapatis."]
       ],
@@ -864,42 +864,6 @@ function EditMealModal({ meal, onSave, onClose }) {
 /* ─────────────────────────────────────────────
    ADD MEAL MODAL
 ───────────────────────────────────────────── */
-// function AddMealModal({ onSave, onClose }) {
-//   const [form, setForm] = useState({
-//     type: "Breakfast", time: "", protein: "", name: "", portion: "", image: "",
-//   });
-//   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-
-
-
-// const handleImageUpload = (e) => {
-//   const file = e.target.files[0];
-
-//   if (!file) return;
-
-//   if (!file.type.startsWith("image/")) {
-//     alert("Please select a valid image");
-//     return;
-//   }
-
-//   if (file.size > 2 * 1024 * 1024) {
-//     alert("Image size should be below 2MB");
-//     return;
-//   }
-
-//   const reader = new FileReader();
-
-//   reader.onloadend = () => {
-//     setForm((prev) => ({
-//       ...prev,
-//       image: reader.result,
-//     }));
-//   };
-
-//   reader.readAsDataURL(file);
-// };
-
-
 
 // function AddMealModal({ onSave, onClose }) {
 //   const [form, setForm] = useState({
@@ -912,7 +876,10 @@ function EditMealModal({ meal, onSave, onClose }) {
 //   });
 
 //   const handleChange = (e) => {
-//     setForm({ ...form, [e.target.name]: e.target.value });
+//     setForm({
+//       ...form,
+//       [e.target.name]: e.target.value,
+//     });
 //   };
 
 //   // Image upload function
@@ -945,19 +912,31 @@ function EditMealModal({ meal, onSave, onClose }) {
 
 //   return (
 //     <div className="adiet-modal-backdrop" onClick={onClose}>
-//       <div className="adiet-modal" onClick={(e) => e.stopPropagation()}>
+//       <div
+//         className="adiet-modal"
+//         onClick={(e) => e.stopPropagation()}
+//       >
 //         <div className="adiet-modal-header">
 //           <h3>Add New Meal</h3>
-//           <button className="adiet-modal-close" onClick={onClose}>
+//           <button
+//             className="adiet-modal-close"
+//             onClick={onClose}
+//           >
 //             <FiX />
 //           </button>
 //         </div>
 
 //         <div className="adiet-modal-body">
 //           <label>Meal Type</label>
-//           <select name="type" value={form.type} onChange={handleChange}>
+//           <select
+//             name="type"
+//             value={form.type}
+//             onChange={handleChange}
+//           >
 //             {MEAL_TYPES.map((t) => (
-//               <option key={t}>{t}</option>
+//               <option key={t} value={t}>
+//                 {t}
+//               </option>
 //             ))}
 //           </select>
 
@@ -1010,7 +989,10 @@ function EditMealModal({ meal, onSave, onClose }) {
 //         </div>
 
 //         <div className="adiet-modal-footer">
-//           <button className="adiet-btn-cancel" onClick={onClose}>
+//           <button
+//             className="adiet-btn-cancel"
+//             onClick={onClose}
+//           >
 //             <FiX /> Cancel
 //           </button>
 
@@ -1029,183 +1011,506 @@ function EditMealModal({ meal, onSave, onClose }) {
 
 
 
-
-
-
 const FOOD_NUTRITION = {
   // NON-VEGETARIAN
+
   "Egg White Spinach Omelette": {
     calories: 220, protein: 28, carbs: 15, fats: 7,
-    goals: ["Fat Loss", "Muscle Gain"]
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
+
   "Grilled Chicken Rice Bowl": {
     calories: 450, protein: 42, carbs: 48, fats: 8,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
+
   "Baked Fish with Broccoli": {
     calories: 320, protein: 35, carbs: 25, fats: 10,
-    goals: ["Fat Loss", "Muscle Gain"]
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
-  "Scrambled Eggs with Toast": {
-    calories: 350, protein: 24, carbs: 30, fats: 16,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Chicken Salad Bowl": {
-    calories: 300, protein: 38, carbs: 18, fats: 9,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Chicken Vegetable Soup": {
-    calories: 280, protein: 32, carbs: 25, fats: 7,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
+
   "Boiled Eggs and Oats": {
     calories: 380, protein: 25, carbs: 35, fats: 15,
-    goals: ["Fat Loss", "Muscle Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
-  "Grilled Fish with Rice": {
-    calories: 420, protein: 40, carbs: 45, fats: 9,
-    goals: ["Muscle Gain", "Weight Gain"]
+
+  "Chicken Salad Bowl": {
+    calories: 300, protein: 38, carbs: 18, fats: 9,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
-  "Chicken Stir Fry": {
-    calories: 280, protein: 30, carbs: 15, fats: 10,
-    goals: ["Fat Loss", "Muscle Gain"]
+
+  "Chicken Vegetable Soup": {
+    calories: 280, protein: 32, carbs: 25, fats: 7,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
-  "Chicken Omelette": {
-    calories: 320, protein: 26, carbs: 8, fats: 18,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Chicken Brown Rice Bowl": {
-    calories: 450, protein: 40, carbs: 48, fats: 9,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Fish Curry with Roti": {
-    calories: 430, protein: 32, carbs: 42, fats: 15,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Egg and Vegetable Sandwich": {
-    calories: 330, protein: 24, carbs: 35, fats: 11,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Grilled Chicken Quinoa Bowl": {
-    calories: 440, protein: 42, carbs: 40, fats: 10,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Chicken Soup with Salad": {
-    calories: 280, protein: 30, carbs: 18, fats: 9,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Boiled Eggs with Oats": {
-    calories: 380, protein: 25, carbs: 35, fats: 15,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Fish Rice Bowl": {
-    calories: 420, protein: 40, carbs: 45, fats: 9,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Grilled Chicken Salad": {
-    calories: 330, protein: 32, carbs: 15, fats: 14,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
+
   "Chicken Egg Sandwich": {
     calories: 390, protein: 26, carbs: 35, fats: 15,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
-  "Homemade Chicken Rice": {
+
+  "Chicken Omelette": {
+    calories: 320, protein: 26, carbs: 8, fats: 18,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+
+  "Chicken Brown Rice": {
     calories: 450, protein: 40, carbs: 48, fats: 9,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
-  "Steamed Fish and Vegetables": {
+
+  "Chicken Vegetable Stir Fry": {
     calories: 280, protein: 30, carbs: 15, fats: 10,
-    goals: ["Fat Loss", "Muscle Gain"]
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
+
+  "Chicken Quinoa Bowl": {
+    calories: 440, protein: 42, carbs: 40, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+
+  "Grilled Fish Rice": {
+    calories: 420, protein: 40, carbs: 45, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+
+  "Grilled Chicken Salad": {
+    calories: 330, protein: 32, carbs: 15, fats: 14,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+
+  "Fish Rice Bowl": {
+    calories: 420, protein: 40, carbs: 45, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+
+  "Steamed Fish Plate": {
+    calories: 280, protein: 30, carbs: 15, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+"Baked Fish Plate": {
+    calories: 280, protein: 30, carbs: 15, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Baked Fish with Vegetables": {
+    calories: 300, protein: 32, carbs: 18, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Boiled Egg Sandwich": {
+    calories: 330, protein: 24, carbs: 35, fats: 11,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Boiled Egg Toast": {
+    calories: 280, protein: 20, carbs: 25, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Boiled Eggs and Toast": {
+    calories: 320, protein: 25, carbs: 30, fats: 12,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Chapati": {
+    calories: 420, protein: 38, carbs: 40, fats: 12,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Egg Omelette": {
+    calories: 380, protein: 35, carbs: 8, fats: 22,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Egg Wrap": {
+    calories: 390, protein: 32, carbs: 35, fats: 13,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Millet Bowl": {
+    calories: 430, protein: 40, carbs: 45, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Oats Bowl": {
+    calories: 380, protein: 35, carbs: 35, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Pasta": {
+    calories: 450, protein: 38, carbs: 50, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Pasta Bowl": {
+    calories: 460, protein: 40, carbs: 52, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Rice Bowl": {
+    calories: 430, protein: 40, carbs: 48, fats: 8,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Rice Plate": {
+    calories: 440, protein: 40, carbs: 48, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chicken Salad": {
+    calories: 290, protein: 35, carbs: 15, fats: 9,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Chicken Soup": {
+    calories: 250, protein: 30, carbs: 15, fats: 7,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Chicken Vegetable Bowl": {
+    calories: 350, protein: 35, carbs: 30, fats: 9,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Egg Chicken Curry": {
+    calories: 400, protein: 35, carbs: 15, fats: 20,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Egg Chicken Sandwich": {
+    calories: 390, protein: 32, carbs: 35, fats: 13,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Egg Chicken Soup": {
+    calories: 280, protein: 30, carbs: 12, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Egg Oats Pancake": {
+    calories: 340, protein: 25, carbs: 35, fats: 12,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Egg Paneer Toast": {
+    calories: 380, protein: 28, carbs: 30, fats: 16,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Egg Spinach Omelette": {
+    calories: 240, protein: 22, carbs: 8, fats: 13,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Egg Vegetable Omelette": {
+    calories: 250, protein: 20, carbs: 12, fats: 14,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Fish Brown Rice Bowl": {
+    calories: 420, protein: 38, carbs: 45, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Fish Potato Plate": {
+    calories: 380, protein: 35, carbs: 35, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Fish Salad Bowl": {
+    calories: 290, protein: 32, carbs: 15, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Fish Soup": {
+    calories: 240, protein: 30, carbs: 12, fats: 7,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Fish Sweet Potato": {
+    calories: 390, protein: 35, carbs: 38, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Fish Sweet Potato Plate": {
+    calories: 400, protein: 38, carbs: 40, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Fish Vegetable Bowl": {
+    calories: 280, protein: 32, carbs: 18, fats: 8,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Fish Vegetable Curry": {
+    calories: 380, protein: 35, carbs: 25, fats: 15,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Fish Vegetable Soup": {
+    calories: 250, protein: 30, carbs: 15, fats: 7,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Grilled Chicken Plate": {
+    calories: 400, protein: 42, carbs: 30, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Grilled Chicken Quinoa": {
+    calories: 440, protein: 42, carbs: 40, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Grilled Chicken Rice": {
+    calories: 430, protein: 40, carbs: 48, fats: 8,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Grilled Fish": {
+    calories: 260, protein: 35, carbs: 5, fats: 11,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Grilled Fish Salad": {
+    calories: 290, protein: 35, carbs: 15, fats: 9,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Masala Egg Chicken Bowl": {
+    calories: 390, protein: 35, carbs: 15, fats: 18,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Masala Egg Omelette": {
+    calories: 280, protein: 24, carbs: 10, fats: 16,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+
+
+
+
+
+
+
+
+
 
   // VEGETARIAN
-  "Paneer Bhurji with Roti": {
+
+  "Paneer Bhurji": {
     calories: 450, protein: 22, carbs: 40, fats: 20,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
+
   "Soya Chunks Rice Bowl": {
     calories: 400, protein: 28, carbs: 55, fats: 8,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
+
   "Tofu Vegetable Stir Fry": {
     calories: 280, protein: 20, carbs: 18, fats: 14,
-    goals: ["Fat Loss", "Muscle Gain"]
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
-  "Greek Yogurt Oats Bowl": {
-    calories: 320, protein: 20, carbs: 42, fats: 8,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Paneer Brown Rice Bowl": {
-    calories: 430, protein: 28, carbs: 45, fats: 16,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Dal with Whole Wheat Roti": {
-    calories: 350, protein: 22, carbs: 55, fats: 7,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
+
   "Moong Dal Chilla": {
     calories: 300, protein: 22, carbs: 35, fats: 8,
-    goals: ["Fat Loss", "Muscle Gain"]
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
+
   "Chickpea Salad Bowl": {
     calories: 320, protein: 25, carbs: 45, fats: 6,
-    goals: ["Fat Loss", "Muscle Gain"]
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
   },
-  "Tofu Brown Rice Bowl": {
-    calories: 400, protein: 20, carbs: 48, fats: 12,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
+
   "Paneer Sandwich": {
     calories: 380, protein: 20, carbs: 35, fats: 16,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
+
   "Soya Vegetable Pulao": {
     calories: 400, protein: 28, carbs: 55, fats: 8,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
-  "Palak Paneer with Roti": {
-    calories: 420, protein: 22, carbs: 38, fats: 18,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Oats and Greek Yogurt": {
-    calories: 330, protein: 20, carbs: 40, fats: 10,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Rajma Brown Rice Bowl": {
-    calories: 420, protein: 26, carbs: 65, fats: 7,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Paneer Vegetable Stir Fry": {
-    calories: 350, protein: 22, carbs: 15, fats: 22,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Besan Chilla with Curd": {
-    calories: 320, protein: 22, carbs: 35, fats: 10,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
-  "Soya Chunk Curry with Roti": {
-    calories: 420, protein: 28, carbs: 50, fats: 10,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Tofu Vegetable Soup": {
-    calories: 250, protein: 20, carbs: 18, fats: 10,
-    goals: ["Fat Loss", "Muscle Gain"]
-  },
+
   "Paneer Oats Bowl": {
     calories: 380, protein: 22, carbs: 35, fats: 16,
-    goals: ["Muscle Gain", "Weight Gain"]
+    goals: ["Strength Training", "Muscle Building"]
   },
-  "Chickpea Brown Rice Bowl": {
-    calories: 420, protein: 26, carbs: 65, fats: 7,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-  "Moong dal chilla": {
-    calories: 430, protein: 22, carbs: 48, fats: 16,
-    goals: ["Muscle Gain", "Weight Gain"]
-  },
-};
 
+  "Rajma Brown Rice": {
+    calories: 420, protein: 26, carbs: 65, fats: 7,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+
+  "Tofu Brown Rice": {
+    calories: 400, protein: 20, carbs: 48, fats: 12,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+
+  "Paneer Rice Bowl": {
+    calories: 430, protein: 28, carbs: 45, fats: 16,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+
+  "Dal Chapati": {
+    calories: 350, protein: 22, carbs: 55, fats: 7,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+
+  "Soya Chapati": {
+    calories: 420, protein: 28, carbs: 50, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+
+  "Tofu Vegetable Soup": {
+    calories: 250, protein: 20, carbs: 18, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+
+  "Besan Chilla": {
+    calories: 320, protein: 22, carbs: 35, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+
+  "Chickpea Rice Bowl": {
+    calories: 420, protein: 26, carbs: 65, fats: 7,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Sprouts Paneer Bowl": {
+  calories: 320, protein: 22, carbs: 25, fats: 12,
+  goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+},
+
+"Besan Vegetable Omelette": {
+    calories: 280, protein: 18, carbs: 32, fats: 9,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Chickpea Chapati": {
+    calories: 380, protein: 20, carbs: 55, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chickpea Paneer Bowl": {
+    calories: 390, protein: 25, carbs: 40, fats: 14,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Chickpea Vegetable Bowl": {
+    calories: 320, protein: 20, carbs: 45, fats: 8,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Dal Paneer Curry": {
+    calories: 380, protein: 25, carbs: 35, fats: 15,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Dal Tofu Bowl": {
+    calories: 330, protein: 24, carbs: 35, fats: 10,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Dal Vegetable Soup": {
+    calories: 220, protein: 15, carbs: 30, fats: 5,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Moong Dal Dosa": {
+    calories: 280, protein: 18, carbs: 38, fats: 7,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Moong Dal Paneer Chilla": {
+    calories: 350, protein: 25, carbs: 32, fats: 12,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Moong Dal Rice": {
+    calories: 350, protein: 18, carbs: 55, fats: 6,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Oats Curd Bowl": {
+    calories: 300, protein: 18, carbs: 42, fats: 8,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Paneer Chapati": {
+    calories: 400, protein: 25, carbs: 40, fats: 15,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Curry": {
+    calories: 380, protein: 24, carbs: 20, fats: 22,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Oats Chilla": {
+    calories: 340, protein: 24, carbs: 35, fats: 11,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Paratha": {
+    calories: 420, protein: 22, carbs: 48, fats: 16,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Pulao": {
+    calories: 430, protein: 25, carbs: 55, fats: 14,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Stir Fry": {
+    calories: 300, protein: 22, carbs: 15, fats: 18,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Paneer Toast": {
+    calories: 320, protein: 20, carbs: 30, fats: 13,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Tofu Bowl": {
+    calories: 350, protein: 28, carbs: 20, fats: 18,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Vegetable Bowl": {
+    calories: 320, protein: 24, carbs: 20, fats: 16,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Paneer Vegetable Curry": {
+    calories: 390, protein: 24, carbs: 25, fats: 22,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Paneer Vegetable Soup": {
+    calories: 250, protein: 18, carbs: 18, fats: 12,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Rajma Rice Bowl": {
+    calories: 420, protein: 24, carbs: 65, fats: 7,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Soya Curry Rice": {
+    calories: 420, protein: 28, carbs: 55, fats: 9,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Soya Millet Bowl": {
+    calories: 390, protein: 30, carbs: 45, fats: 8,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Soya Oats Bowl": {
+    calories: 350, protein: 28, carbs: 38, fats: 8,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Soya Oats Upma": {
+    calories: 340, protein: 25, carbs: 40, fats: 8,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Soya Rice Bowl": {
+    calories: 400, protein: 28, carbs: 55, fats: 8,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Soya Salad Bowl": {
+    calories: 280, protein: 25, carbs: 25, fats: 8,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Soya Vegetable Curry": {
+    calories: 350, protein: 28, carbs: 30, fats: 12,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Soya Vegetable Rice": {
+    calories: 390, protein: 26, carbs: 52, fats: 8,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Sprouts Salad Bowl": {
+    calories: 220, protein: 15, carbs: 30, fats: 5,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Tofu Besan Chilla": {
+    calories: 300, protein: 22, carbs: 30, fats: 11,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Tofu Chapati": {
+    calories: 350, protein: 22, carbs: 40, fats: 10,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Tofu Paneer Bowl": {
+    calories: 350, protein: 28, carbs: 20, fats: 18,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Tofu Paneer Stir Fry": {
+    calories: 320, protein: 25, carbs: 18, fats: 16,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Tofu Rice Bowl": {
+    calories: 380, protein: 22, carbs: 48, fats: 11,
+    goals: ["Strength Training", "Muscle Building"]
+  },
+  "Tofu Stir Fry": {
+    calories: 260, protein: 20, carbs: 15, fats: 13,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Tofu Vegetable Bowl": {
+    calories: 280, protein: 20, carbs: 20, fats: 12,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Vegetable Besan Chilla": {
+    calories: 280, protein: 18, carbs: 32, fats: 9,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  },
+  "Vegetable Dal Khichdi": {
+    calories: 320, protein: 16, carbs: 50, fats: 7,
+    goals: ["Fat Loss", "Strength Training", "Weight Loss", "Muscle Building"]
+  }
+
+  
+};
 
 
 const formatMealTime = (time) => {
@@ -1225,6 +1530,17 @@ const formatMealTime = (time) => {
 
   return `${String(displayHour).padStart(2, "0")}:${minutes} ${period}`;
 };
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1321,7 +1637,7 @@ function AddMealModal({
       protein: selectedMeal?.protein || "",
       portion: form.portion || selectedMeal?.portion || "",
       time: form.time || selectedMeal?.time || "",
-      image: form.image || selectedMeal?.image || "",
+      image: form.image || "",
       calories: nutrition?.calories || 0,
       proteinGrams: nutrition?.protein || 0,
       carbs: nutrition?.carbs || 0,
@@ -1329,11 +1645,6 @@ function AddMealModal({
     });
   };
 
-console.log("Selected Goal:", form.goal);
-console.log("Selected Diet:", form.diet);
-console.log("Selected Type:", form.type);
-console.log("Meal Data:", mealsData?.[form.goal]?.[form.diet]);
-console.log("Available Foods:", availableFoods);
 
   return (
     <div className="adiet-modal-backdrop" onClick={onClose}>
@@ -1899,3 +2210,6 @@ const handleAddSave = (form) => {
     </div>
   );
 }
+
+
+
