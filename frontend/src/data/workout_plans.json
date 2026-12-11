@@ -1,0 +1,241 @@
+{
+  "plans": [
+    {
+      "id": "muscle_building",
+      "name": "Muscle Building",
+      "restDay": "Sun",
+      "days": [
+        {
+          "day": "Mon",
+          "title": "Chest & Triceps Hypertrophy",
+          "videos": [
+            "Chest and Triceps Workout for Muscle Growth",
+            "Best Chest Workout for Mass Gym",
+            "Triceps Workout for Bigger Arms",
+            "Push Day Workout Hypertrophy",
+            "Dumbbell Chest and Triceps Workout",
+            "Chest Workout for Beginners Gym"
+          ]
+        },
+        {
+          "day": "Tue",
+          "title": "Back & Biceps Strength",
+          "videos": [
+            "Back and Biceps Workout Gym",
+            "Best Back Workout for Width and Thickness",
+            "Biceps Workout for Bigger Arms",
+            "Pull Day Workout Hypertrophy",
+            "Dumbbell Back and Biceps Workout",
+            "Lat Pulldown and Row Workout"
+          ]
+        },
+        {
+          "day": "Wed",
+          "title": "Legs & Core",
+          "videos": [
+            "Leg Day Workout for Mass",
+            "Quad and Hamstring Workout Gym",
+            "Glutes and Hamstrings Workout",
+            "Calf and Leg Workout Hypertrophy",
+            "Core Workout for Six Pack Abs",
+            "Leg Day for Beginners Gym"
+          ]
+        },
+        {
+          "day": "Thu",
+          "title": "Shoulders & Arms",
+          "videos": [
+            "Shoulder Workout for Boulder Shoulders",
+            "Shoulder and Arms Workout Hypertrophy",
+            "Dumbbell Shoulder Workout",
+            "Arm Day Workout Biceps and Triceps",
+            "Lateral Raise Rear Delt Workout",
+            "Big Arms Workout Gym"
+          ]
+        },
+        {
+          "day": "Fri",
+          "title": "Full Body Conditioning",
+          "videos": [
+            "Full Body Gym Workout Muscle Building",
+            "Full Body Dumbbell Workout",
+            "Full Body Hypertrophy Workout",
+            "Full Body Circuit Conditioning",
+            "Compound Lifts Full Body Workout",
+            "Full Body Workout for Beginners Gym"
+          ]
+        },
+        {
+          "day": "Sat",
+          "title": "Cardio & Mobility",
+          "videos": [
+            "30 Min Cardio and Mobility Routine",
+            "Low Impact Cardio Workout",
+            "Full Body Mobility Routine",
+            "Hip and Shoulder Mobility Workout",
+            "Treadmill Incline Walking Workout",
+            "Post Workout Stretching Routine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fat_loss",
+      "name": "Fat Loss",
+      "restDay": "Sun",
+      "days": [
+        {
+          "day": "Mon",
+          "title": "Full Body Fat Burn Circuit",
+          "videos": [
+            "Full Body Fat Burning Circuit Workout",
+            "Full Body Fat Burn Workout at Home",
+            "Dumbbell Fat Loss Circuit",
+            "Full Body Workout to Burn Belly Fat",
+            "30 Min Full Body Fat Loss Workout",
+            "Beginner Fat Burn Circuit Gym"
+          ]
+        },
+        {
+          "day": "Tue",
+          "title": "HIIT Cardio Blast",
+          "videos": [
+            "30 Min HIIT Workout for Fat Loss",
+            "HIIT Cardio No Equipment",
+            "20 Min HIIT Workout Beginner",
+            "High Intensity Cardio Home Workout",
+            "HIIT Workout Burn 500 Calories",
+            "Low Impact HIIT Workout"
+          ]
+        },
+        {
+          "day": "Wed",
+          "title": "Lower Body & Core Burn",
+          "videos": [
+            "Lower Body and Core Fat Burn Workout",
+            "Leg and Abs Workout at Home",
+            "Glute and Thigh Fat Burn Workout",
+            "Lower Belly Fat Workout",
+            "Lower Body Circuit Fat Loss",
+            "Core and Legs Workout Gym"
+          ]
+        },
+        {
+          "day": "Thu",
+          "title": "Upper Body Strength Circuit",
+          "videos": [
+            "Upper Body Circuit Workout Fat Loss",
+            "Upper Body Dumbbell Circuit",
+            "Arms and Back Fat Burn Workout",
+            "Chest Back Shoulders Circuit",
+            "Upper Body Workout at Home",
+            "Upper Body Fat Burn Gym"
+          ]
+        },
+        {
+          "day": "Fri",
+          "title": "Metabolic Conditioning (Tabata)",
+          "videos": [
+            "Tabata Workout Full Body Fat Burn",
+            "20 Min Tabata Workout",
+            "Metabolic Conditioning Workout",
+            "Kettlebell Tabata Fat Loss",
+            "Bodyweight Tabata Workout",
+            "Full Body MetCon Workout"
+          ]
+        },
+        {
+          "day": "Sat",
+          "title": "LISS Cardio & Mobility",
+          "videos": [
+            "Low Impact Cardio and Stretching Routine",
+            "30 Min Brisk Walking Workout",
+            "LISS Cardio Fat Loss",
+            "Full Body Stretching Routine",
+            "Yoga for Fat Loss Beginners",
+            "Cycling or Treadmill Steady Cardio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength_training",
+      "name": "Strength Training",
+      "restDay": "Sun",
+      "days": [
+        {
+          "day": "Mon",
+          "title": "Squat Strength (Lower Body)",
+          "videos": [
+            "Squat Strength Workout 5x5",
+            "How to Squat Heavy Properly",
+            "Lower Body Strength Program",
+            "Squat Technique for Beginners",
+            "Leg Strength Workout Barbell",
+            "Squat and Lunge Strength Session"
+          ]
+        },
+        {
+          "day": "Tue",
+          "title": "Bench Press & Upper Push",
+          "videos": [
+            "Bench Press Strength Training Program",
+            "How to Bench Press Heavier",
+            "Upper Body Push Strength Workout",
+            "Bench Press Technique Tutorial",
+            "Chest and Triceps Strength Workout",
+            "Bench Press 5x5 Program"
+          ]
+        },
+        {
+          "day": "Wed",
+          "title": "Deadlift & Back Strength",
+          "videos": [
+            "Deadlift and Back Strength Workout",
+            "How to Deadlift Properly",
+            "Deadlift Strength Program",
+            "Barbell Row Strength Workout",
+            "Back Strength Training for Lifters",
+            "Romanian Deadlift Technique"
+          ]
+        },
+        {
+          "day": "Thu",
+          "title": "Overhead Press & Accessories",
+          "videos": [
+            "Overhead Press Strength Workout",
+            "How to Overhead Press Heavier",
+            "Shoulder Strength Program Barbell",
+            "Overhead Press Technique",
+            "Push Press and Accessories Workout",
+            "Shoulder Stability and Strength"
+          ]
+        },
+        {
+          "day": "Fri",
+          "title": "Full Body Power",
+          "videos": [
+            "Full Body Power and Strength Workout",
+            "Full Body Barbell Strength Workout",
+            "Compound Lifts Strength Session",
+            "Power Clean and Deadlift Workout",
+            "Kettlebell Strength and Power",
+            "Powerlifting Full Body Session"
+          ]
+        },
+        {
+          "day": "Sat",
+          "title": "Core Stability & Mobility",
+          "videos": [
+            "Core Stability and Mobility for Lifters",
+            "Core Strength Workout for Lifters",
+            "Hip Mobility for Squats",
+            "Shoulder Mobility for Bench and Press",
+            "Foam Rolling Recovery Routine",
+            "Anti-Rotation Core Workout"
+          ]
+        }
+      ]
+    }
+  ]
+}

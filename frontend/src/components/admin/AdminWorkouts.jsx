@@ -208,6 +208,7 @@ const demoPath = (type, day, files, slot) => {
 const getDemoImage = (ex, day) => demoPath("images", day, DEMO_IMAGES, ex.slot);
 const getDemoVideo = (ex, day) => demoPath("videos", day, DEMO_VIDEOS, ex.slot);
 
+
 const ex = (id, name, sets, reps, i) => ({
   id,
   name,
@@ -617,7 +618,7 @@ function VideoPlayerModal({ exercise, day, onClose })
         </div>
         <div className="admin-modal-body">
           {url ? (
-            <video src={`${videoUrl}#t=0.5`} preload="metadata" muted playsInline />
+           <video src={url} controls autoPlay />
           ) : (
             <p className="admin-media-hint">Loading video…</p>
           )}
